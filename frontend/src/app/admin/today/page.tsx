@@ -22,7 +22,7 @@ export const metadata: Metadata = { title: "Today", robots: { index: false } };
 export const dynamic = "force-dynamic";
 
 export default async function AdminTodayPage({ searchParams }: { searchParams: Promise<{ date?: string }> }) {
-  if (!(await getAdmin())) redirect("/admin");
+  if (!(await getAdmin())) redirect("/admin?next=/admin/today");
 
   const today = todayIst();
   const { date: param } = await searchParams;

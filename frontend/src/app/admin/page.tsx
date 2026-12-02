@@ -8,17 +8,19 @@ import { AddSourceForm, ReadingListForm, RunNowButton, SignInButton, SignOutButt
 export const metadata: Metadata = { title: "Admin", robots: { index: false } };
 export const dynamic = "force-dynamic";
 
-type Props = { searchParams: Promise<{ error?: string }> };
+type Props = { searchParams: Promise<{ error?: string; next?: string }> };
 
 export default async function AdminPage({ searchParams }: Props) {
   const admin = await getAdmin();
-  const { error } = await searchParams;
+  const { error, next } = await searchParams;
+  // Only return to admin pages after sign-in.
+  const returnTo = next && /^\/admin(\/[a-z-]+)?$/.test(next) ? next : "/admin";
 
   if (!admin) {
     return (
       <section className="narrow hero">
-        <h1>Admin</h1>
-        <p className="muted">Sign in to manage the authors behind the Daily Dose.</p>
+        <h1>Private area</h1>
+        <p className="muted">Only the site owner can sign in here. Everyone else is turned away.</p>
         {error && (
           <p className="field-error">
             {error === "AccessDenied"
@@ -26,7 +28,7 @@ export default async function AdminPage({ searchParams }: Props) {
               : "Sign-in failed. Please try again."}
           </p>
         )}
-        <SignInButton />
+        <SignInButton next={returnTo} />
       </section>
     );
   }
