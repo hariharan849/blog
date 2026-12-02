@@ -74,9 +74,6 @@ export default function Footer() {
           <p>
             &copy; {year} {profile.name}
           </p>
-          <Link href="/admin" className="footer-admin">
-            Admin
-          </Link>
         </div>
       </div>
     </footer>

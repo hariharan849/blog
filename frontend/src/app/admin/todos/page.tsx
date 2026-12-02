@@ -11,7 +11,7 @@ export const metadata: Metadata = { title: "Todos", robots: { index: false } };
 export const dynamic = "force-dynamic";
 
 export default async function AdminTodosPage() {
-  if (!(await getAdmin())) redirect("/admin");
+  if (!(await getAdmin())) redirect("/admin?next=/admin/todos");
 
   let todos: Todo[] = [];
   let loadError = "";

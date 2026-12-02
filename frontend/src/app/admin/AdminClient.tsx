@@ -11,9 +11,9 @@ const PLACEHOLDER = {
   rss: "https://example.com/feed.xml",
 } as const;
 
-export function SignInButton() {
+export function SignInButton({ next = "/admin" }: { next?: string }) {
   return (
-    <button className="button" onClick={() => signIn("github", { callbackUrl: "/admin" })}>
+    <button className="button" onClick={() => signIn("github", { callbackUrl: next })}>
       Sign in with GitHub
     </button>
   );

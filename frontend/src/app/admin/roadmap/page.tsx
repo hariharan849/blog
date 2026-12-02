@@ -11,7 +11,7 @@ export const metadata: Metadata = { title: "Edit roadmap", robots: { index: fals
 export const dynamic = "force-dynamic";
 
 export default async function AdminRoadmapPage() {
-  if (!(await getAdmin())) redirect("/admin");
+  if (!(await getAdmin())) redirect("/admin?next=/admin/roadmap");
 
   // Edit the latest committed version, so saves made since the last deploy aren't lost.
   const file = await readRepoFile(ROADMAP_PATH);

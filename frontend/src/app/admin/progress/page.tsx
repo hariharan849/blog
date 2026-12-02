@@ -14,7 +14,7 @@ export const metadata: Metadata = { title: "Weekly updates", robots: { index: fa
 export const dynamic = "force-dynamic";
 
 export default async function AdminProgressPage() {
-  if (!(await getAdmin())) redirect("/admin");
+  if (!(await getAdmin())) redirect("/admin?next=/admin/progress");
   let draft: WeeklyDraft | null = null;
   let loadError = "";
   try {
