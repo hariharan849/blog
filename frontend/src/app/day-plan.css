@@ -1,0 +1,309 @@
+/* /admin/today: daily goals, time budget and time blocks. */
+.plan-daynav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin: 0.5rem 0 1rem;
+}
+.plan-daynav h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  text-align: center;
+}
+.plan-daynav-end {
+  display: flex;
+  gap: 0.5rem;
+}
+.plan-budget .card-body {
+  padding-block: 1rem;
+}
+.plan-budget-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+}
+.plan-over {
+  color: var(--danger);
+  font-weight: 700;
+}
+.plan-meter {
+  display: flex;
+  height: 10px;
+  margin-top: 0.6rem;
+  border-radius: 999px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--muted) 18%, transparent);
+}
+.plan-meter-done {
+  background: var(--success);
+}
+.plan-meter-planned {
+  background: var(--brand-2);
+}
+.plan-notice {
+  margin: 0.75rem 0 0;
+  color: var(--success);
+}
+.plan-section {
+  margin-top: 2rem;
+}
+.plan-section h2 {
+  font-size: 1.15rem;
+  margin: 0 0 0.75rem;
+}
+.plan-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-bottom: 0.75rem;
+}
+.plan-section-head h2 {
+  margin: 0;
+}
+.plan-section-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.plan-goal-form {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.plan-goal-form input {
+  flex: 1;
+  min-width: 0;
+}
+.plan-blocks {
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+.plan-block {
+  display: grid;
+  grid-template-columns: 5.5rem auto 1fr auto;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  padding: 0.75rem 0.9rem;
+  border-left: 4px solid var(--brand-2);
+}
+.plan-block:has(> form) {
+  display: block;
+  padding: 0;
+}
+.plan-kind-read {
+  border-left-color: var(--accent);
+}
+.plan-kind-build {
+  border-left-color: var(--success);
+}
+.plan-kind-other {
+  border-left-color: var(--muted);
+}
+.plan-suggested {
+  border-style: dashed;
+  border-left-style: solid;
+  background: color-mix(in srgb, var(--brand-2) 6%, var(--surface));
+}
+.plan-done .plan-block-title,
+.plan-done .plan-block-title a {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+.plan-time {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+.plan-block-body {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+.plan-block-title {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.plan-block-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+  font-size: 0.85rem;
+}
+.plan-kind,
+.plan-tag {
+  padding: 0.05rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: var(--chip-bg);
+  color: var(--chip-text);
+}
+.plan-tag {
+  background: color-mix(in srgb, var(--accent) 15%, transparent);
+  color: var(--accent);
+}
+.plan-block .todo-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+a.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+.plan-add {
+  margin-top: 0.75rem;
+}
+.plan-add summary {
+  padding: 0.85rem 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  color: var(--accent);
+}
+.plan-add[open] summary {
+  border-bottom: 1px solid var(--border);
+}
+.plan-block-form .admin-form-row + .admin-form-row {
+  margin-top: 0.75rem;
+}
+.plan-ends {
+  align-self: flex-end;
+  padding-bottom: 0.6rem;
+}
+.plan-form-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+.plan-candidates {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.plan-candidates li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.8rem 1rem;
+}
+.plan-candidates li + li {
+  border-top: 1px solid var(--border);
+}
+.plan-candidates li > div {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+.plan-candidates a {
+  font-weight: 600;
+}
+.plan-candidates button {
+  flex: none;
+}
+.plan-week {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+.plan-week a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.6rem 0.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+  text-align: center;
+}
+.plan-week a:hover {
+  border-color: var(--accent);
+}
+.plan-week .current a {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.plan-week-day {
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.plan-week-bar {
+  display: flex;
+  align-items: flex-end;
+  width: 14px;
+  height: 48px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--muted) 15%, transparent);
+  overflow: hidden;
+}
+.plan-week-bar span {
+  width: 100%;
+  background: var(--brand-2);
+}
+.plan-days {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  border: none;
+}
+.plan-days legend {
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+}
+.plan-days label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+.plan-calendar input {
+  width: 100%;
+  font-family: ui-monospace, monospace;
+  font-size: 0.85rem;
+}
+@media (max-width: 640px) {
+  .plan-daynav h2 {
+    font-size: 1.05rem;
+  }
+  .plan-block {
+    grid-template-columns: auto 1fr;
+  }
+  .plan-block .plan-time {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    gap: 0.5rem;
+  }
+  .plan-block .todo-actions {
+    grid-column: 1 / -1;
+    justify-content: flex-end;
+  }
+  .plan-candidates li {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .plan-week {
+    gap: 0.25rem;
+  }
+  .plan-week-day {
+    font-size: 0.7rem;
+  }
+}

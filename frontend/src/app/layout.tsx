@@ -12,6 +12,7 @@ import "./code-highlight.css";
 import "./article-extras.css";
 import "./pagination.css";
 import "./roadmap.css";
+import "./day-plan.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
