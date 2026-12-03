@@ -36,8 +36,21 @@ export const authOptions: NextAuthOptions = {
   },
 };
 
+/** Vercel env vars that sign-in needs and that aren't set yet (names only, never values). */
+export function missingAuthEnv() {
+  const need = ["GITHUB_ID", "GITHUB_SECRET", "NEXTAUTH_SECRET", "ADMIN_GITHUB_LOGINS"];
+  return need.filter((k) => !process.env[k]?.trim());
+}
+
 export async function getAdmin() {
-  const session = await getServerSession(authOptions);
+  if (missingAuthEnv().length) return null;
+  let session;
+  try {
+    session = await getServerSession(authOptions);
+  } catch (err) {
+    console.error("Admin session check failed", err);
+    return null;
+  }
   const login = (session?.user as { login?: string } | undefined)?.login?.toLowerCase();
   return login && admins.includes(login) ? { login, name: session?.user?.name ?? login } : null;
 }
