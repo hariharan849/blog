@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { getAdmin } from "@/lib/auth";
+import { getAdmin, missingAuthEnv } from "@/lib/auth";
+import { SITE_URL } from "@/lib/format";
 import { feedApi, feedConfigured, FeedApiError, type Source } from "@/lib/feed";
 import { lessonRunsConfigured, MAX_LINKS, recentLessonRuns, type LessonRun } from "@/lib/lessonRuns";
 import AdminTabs from "./AdminTabs";
@@ -8,6 +9,13 @@ import { AddSourceForm, ReadingListForm, RunNowButton, SignInButton, SignOutButt
 export const metadata: Metadata = { title: "Admin", robots: { index: false } };
 export const dynamic = "force-dynamic";
 
+const SETUP_HINT: Record<string, string> = {
+  GITHUB_ID: "the Client ID of a GitHub OAuth app (GitHub → Settings → Developer settings → OAuth Apps → New)",
+  GITHUB_SECRET: "a client secret generated on that OAuth app",
+  NEXTAUTH_SECRET: "any long random string, e.g. from `openssl rand -base64 32`",
+  ADMIN_GITHUB_LOGINS: "hariharan849",
+};
+
 type Props = { searchParams: Promise<{ error?: string; next?: string }> };
 
 export default async function AdminPage({ searchParams }: Props) {
@@ -15,6 +23,30 @@ export default async function AdminPage({ searchParams }: Props) {
   const { error, next } = await searchParams;
   // Only return to admin pages after sign-in.
   const returnTo = next && /^\/admin(\/[a-z-]+)?$/.test(next) ? next : "/admin";
+
+  const missing = missingAuthEnv();
+  if (!admin && missing.length) {
+    return (
+      <section className="narrow hero">
+        <h1>Private area</h1>
+        <p className="field-error">Sign-in isn&apos;t set up yet on this deployment.</p>
+        <p className="muted">
+          In Vercel, open the project&apos;s <strong>Settings → Environment Variables</strong>, add the ones below for
+          Production, then redeploy.
+        </p>
+        <ul className="admin-setup">
+          {missing.map((k) => (
+            <li key={k}>
+              <code>{k}</code>: {SETUP_HINT[k]}
+            </li>
+          ))}
+        </ul>
+        <p className="muted small">
+          GitHub OAuth app callback URL: <code>{SITE_URL}/api/auth/callback/github</code>
+        </p>
+      </section>
+    );
+  }
 
   if (!admin) {
     return (
