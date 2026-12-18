@@ -15,6 +15,7 @@ const KINDS: { id: SearchKind; label: string }[] = [
   { id: "Project", label: "Projects" },
   { id: "Article", label: "Articles" },
   { id: "Lesson", label: "Lessons" },
+  { id: "Interview", label: "Interview" },
   { id: "Blog", label: "Blog" },
 ];
 
