@@ -3,6 +3,7 @@ title: "Software factories as code: the architecture of Warp's Open Factory Spec
 date: 2026-12-18
 summary: "How the Open Factory Spec describes a team's whole system of coding agents (workers, blueprints, triggers, sandboxes, scorers and benchmarks) as version-controlled Markdown and YAML."
 tags: [agents, software-factory, specification, evals]
+topic: ai
 source_id: "github:warpdotdev/open-factory-spec"
 source_url: "https://github.com/warpdotdev/open-factory-spec"
 source_type: repo

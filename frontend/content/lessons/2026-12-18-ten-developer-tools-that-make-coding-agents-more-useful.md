@@ -3,6 +3,7 @@ title: "Ten developer tools that make coding agents more useful"
 date: 2026-12-18
 summary: "A tour of ten tools that extend coding agents such as Claude Code, Codex and Cursor, covering specs, memory, repo packing, worktrees, browser automation, testing, evals, security, cost tracking and diagrams."
 tags: [developer-tools, coding-agents, productivity]
+topic: ai
 source_id: "web:https://www.kdnuggets.com/10-ai-devtools-youll-wish-you-discovered-earlier"
 source_url: "https://www.kdnuggets.com/10-ai-devtools-youll-wish-you-discovered-earlier"
 source_type: article

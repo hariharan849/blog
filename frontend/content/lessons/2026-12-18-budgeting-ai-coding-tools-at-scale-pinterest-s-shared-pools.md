@@ -3,6 +3,7 @@ title: "Budgeting AI coding tools at scale: Pinterest's shared pools and individ
 date: 2026-12-18
 summary: "How Pinterest moved from request quotas to per-person budgets to shared team pools with individual guardrails, a rolling 28-day window and a gateway that checks spend before every model call."
 tags: [ai-platform, cost-management, llm-gateway, engineering-management]
+topic: system-design
 source_id: "web:https://medium.com/pinterest-engineering/shared-pools-individual-limits-how-pinterest-budgets-ai-tools-d2d35f4390ae"
 source_url: "https://medium.com/pinterest-engineering/shared-pools-individual-limits-how-pinterest-budgets-ai-tools-d2d35f4390ae"
 source_type: article

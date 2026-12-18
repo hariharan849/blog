@@ -5,6 +5,7 @@ import matter from "gray-matter";
 import { Marked } from "marked";
 import { markedHighlight } from "marked-highlight";
 import hljs from "highlight.js/lib/common";
+import { topicOf, type TopicId } from "./topics";
 
 /** Markdown renderer with syntax highlighting for fenced code blocks (done at build time, no client JS). */
 const marked = new Marked(
@@ -37,6 +38,8 @@ export type PostMeta = {
   sourceAuthor?: string;
   /** Lessons only: the title of the source the lesson was written from. */
   sourceTitle?: string;
+  /** Lessons only: the Daily Dose topic tab (see lib/topics.ts). */
+  topic?: TopicId;
   title: string;
   date: string;
   summary: string;
@@ -92,21 +95,23 @@ function sourceInfo(data: Record<string, unknown>, content: string): { sourceAut
   return { ...(author ? { sourceAuthor: author } : {}), ...(title ? { sourceTitle: title } : {}) };
 }
 
-function read(dir: string, file: string): Post {
+function read(dir: string, file: string, lesson = false): Post {
   const slug = file.replace(/\.mdx?$/, "");
   const raw = fs.readFileSync(path.join(dir, file), "utf8");
   const { data, content } = matter(raw);
   const words = content.split(/\s+/).filter(Boolean).length;
+  const tags = Array.isArray(data.tags) ? data.tags.map((t: unknown) => String(t).toLowerCase()) : [];
   return {
     slug,
     title: String(data.title ?? slug),
     date: toDate(data.date),
     summary: String(data.summary ?? ""),
-    tags: Array.isArray(data.tags) ? data.tags.map((t: unknown) => String(t).toLowerCase()) : [],
+    tags,
     draft: Boolean(data.draft),
     readingMinutes: Math.max(1, Math.round(words / 220)),
     ...(data.youtube_id ? { youtubeId: String(data.youtube_id) } : {}),
     ...sourceInfo(data, content),
+    ...(lesson ? { topic: topicOf(data.topic, tags) } : {}),
     ...withHeadingIds(marked.parse(content, { async: false }) as string),
   };
 }
@@ -120,7 +125,7 @@ function collection(name: string) {
     return fs
       .readdirSync(dir)
       .filter((f) => /\.mdx?$/.test(f) && SLUG_RE.test(f.replace(/\.mdx?$/, "")))
-      .map((f) => read(dir, f))
+      .map((f) => read(dir, f, name === "lessons"))
       .filter((p) => showDrafts || !p.draft)
       .sort((a, b) => b.date.localeCompare(a.date) || b.slug.localeCompare(a.slug));
   };
@@ -163,10 +168,17 @@ export const authorSlug = (name: string) =>
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
 
-/** Lesson counts per source author, most lessons first. */
-export function getLessonAuthors(): { author: string; slug: string; count: number }[] {
+/** Lesson counts per topic tab, in TOPICS order. */
+export function getLessonTopicCounts(): Record<TopicId, number> {
+  const counts = { ai: 0, ml: 0, "system-design": 0 } as Record<TopicId, number>;
+  for (const l of getLessons()) if (l.topic) counts[l.topic] += 1;
+  return counts;
+}
+
+/** Lesson counts per source author, most lessons first (optionally within one list of lessons). */
+export function getLessonAuthors(list: PostMeta[] = getLessons()): { author: string; slug: string; count: number }[] {
   const counts = new Map<string, number>();
-  for (const l of getLessons()) {
+  for (const l of list) {
     const a = l.sourceAuthor ?? "Other sources";
     counts.set(a, (counts.get(a) ?? 0) + 1);
   }

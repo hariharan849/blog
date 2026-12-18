@@ -3,6 +3,7 @@ title: "From demo agent to production system: durable pipelines, hybrid RAG and 
 date: 2026-11-28
 summary: "What it takes to build an AI system you can leave running: harness engineering, durable execution and knowledge graphs, shown through a six-step build."
 tags: [agents, durable-execution, rag, knowledge-graphs]
+topic: ai
 source_id: "web:https://www.theneuralmaze.com/p/one-free-course-to-learn-durable"
 source_url: "https://www.theneuralmaze.com/p/one-free-course-to-learn-durable"
 source_type: article
