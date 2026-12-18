@@ -1,5 +1,11 @@
 {
   "items": {
+    "github:google/elephant-goldfish-model": {
+      "at": "2026-12-18T08:06:14+00:00",
+      "file": "2026-12-18-design-with-an-elephant-review-with-a-goldfish-the.md",
+      "status": "published",
+      "title": "google/elephant-goldfish-model"
+    },
     "github:milenvk/agentic-eda": {
       "at": "2026-12-18T06:46:11+00:00",
       "file": "2026-12-18-event-driven-multi-agent-systems-the-architecture-of-agentic.md",
