@@ -2,6 +2,7 @@ import "server-only";
 import { getArticles } from "./medium";
 import { getFullLessons, getFullPosts } from "./posts";
 import { projects } from "./projects";
+import { getAnswers } from "./interview";
 
 /**
  * Site search over projects, blog posts, Daily Dose lessons and hari's own
@@ -9,7 +10,7 @@ import { projects } from "./projects";
  * build or ship to the browser. Add a new kind of content by adding its docs to
  * `documents()`.
  */
-export type SearchKind = "Project" | "Article" | "Blog" | "Lesson";
+export type SearchKind = "Project" | "Article" | "Blog" | "Lesson" | "Interview";
 
 export type SearchDoc = {
   kind: SearchKind;
@@ -78,6 +79,14 @@ async function documents(): Promise<SearchDoc[]> {
       summary: l.summary,
       tags: l.tags,
       body: stripHtml(l.html),
+    })),
+    ...getAnswers().map((a) => ({
+      kind: "Interview" as const,
+      title: a.title,
+      href: `/interview/${a.slug}`,
+      summary: a.summary,
+      tags: [a.category],
+      body: stripHtml(a.html),
     })),
   ];
 }

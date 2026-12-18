@@ -72,6 +72,9 @@ function withHeadingIds(html: string): { html: string; toc: TocEntry[] } {
   return { html: out, toc };
 }
 
+/** Markdown to HTML with highlighted code and heading ids, for collections with their own front matter. */
+export const renderMarkdown = (content: string) => withHeadingIds(marked.parse(content, { async: false }) as string);
+
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 function toDate(value: unknown): string {
