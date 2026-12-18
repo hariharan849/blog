@@ -1,5 +1,29 @@
 {
   "items": {
+    "github:milenvk/agentic-eda": {
+      "at": "2026-12-18T06:46:11+00:00",
+      "file": "2026-12-18-event-driven-multi-agent-systems-the-architecture-of-agentic.md",
+      "status": "published",
+      "title": "milenvk/agentic-eda"
+    },
+    "github:sandeep-miriyala/job-finder": {
+      "at": "2026-12-18T06:46:11+00:00",
+      "file": "2026-12-18-a-serverless-job-search-agent-rust-github-actions-and-a.md",
+      "status": "published",
+      "title": "sandeep-miriyala/job-finder"
+    },
+    "github:syedair/youtube-content/ontology-explained": {
+      "at": "2026-12-18T06:46:11+00:00",
+      "file": "2026-12-18-ontology-explained-as-code-the-architecture-of-a-hands-on.md",
+      "status": "published",
+      "title": "syedair/youtube-content: ontology-explained"
+    },
+    "github:warpdotdev/open-factory-spec": {
+      "at": "2026-12-18T06:46:11+00:00",
+      "file": "2026-12-18-software-factories-as-code-the-architecture-of-warp-s-open.md",
+      "status": "published",
+      "title": "warpdotdev/open-factory-spec"
+    },
     "web:https://www.theneuralmaze.com/p/a-practical-guide-to-context-compaction": {
       "at": "2026-11-27T19:45:39+00:00",
       "status": "baseline"
