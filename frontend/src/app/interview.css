@@ -5,6 +5,9 @@
   gap: 0.5rem;
   margin: 0 0 1.5rem;
 }
+.iq-round-section {
+  scroll-margin-top: 80px;
+}
 .iq-round-section h2 {
   margin-bottom: 0.35rem;
 }
@@ -31,6 +34,9 @@
 .iq-level-4 {
   color: #0f766e;
 }
+.iq-level-5 {
+  color: #7c3aed;
+}
 @media (prefers-color-scheme: dark) {
   .iq-level-1 {
     color: #93c5fd;
@@ -43,6 +49,9 @@
   }
   .iq-level-4 {
     color: #5eead4;
+  }
+  .iq-level-5 {
+    color: #c4b5fd;
   }
 }
 .iq-list {

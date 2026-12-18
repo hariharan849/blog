@@ -20,6 +20,7 @@ export const rounds = {
   2: { name: "Round 2", level: "Hard", topic: "AI system design at scale" },
   3: { name: "Round 3", level: "Hardest", topic: "Agents, memory, evals and AI security" },
   4: { name: "System design fundamentals", level: "Core", topic: "Classic system design building blocks, starting with caching" },
+  5: { name: "ML and AI system design", level: "Hard", topic: "Recommendation systems and end-to-end AI product design" },
 } as const;
 
 export type RoundId = keyof typeof rounds;

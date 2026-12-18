@@ -9,7 +9,7 @@ export default function QuestionList({ questions, showRound = false }: { questio
         <li key={q.slug} className="card iq-item">
           <div className="card-body">
             <p className="iq-meta">
-              {showRound && <span className="iq-round">Round {q.round === 4 ? "SD" : q.round}</span>}
+              {showRound && <span className="iq-round">{q.round <= 3 ? `Round ${q.round}` : q.round === 4 ? "System design" : "ML system design"}</span>}
               <Link href={`/interview/category/${q.categorySlug}`} className="badge badge-muted">
                 {q.category}
               </Link>
