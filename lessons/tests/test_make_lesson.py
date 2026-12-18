@@ -409,3 +409,25 @@ def test_missing_page_is_skipped_for_good(monkeypatch, tmp_path):
     state = ml.load_state(tmp_path / "s.json")
     assert run([{"type": "article", "url": "https://example.com/p/gone", "requested": True}], state, tmp_path) == []
     assert state["items"]["web:https://example.com/p/gone"]["status"] == "skipped"
+
+
+def test_pasted_text_is_used_instead_of_fetching(monkeypatch, tmp_path):
+    def blocked(url, timeout=20):
+        raise AssertionError("a link with pasted text should not be fetched")
+
+    monkeypatch.setattr(c, "_get_page", blocked)
+    state = ml.load_state(tmp_path / "s.json")
+    url = "https://www.linkedin.com/posts/someone_agents-activity-123"
+    # An earlier try without text gave up on the link; pasted text gets it written anyway.
+    state["items"][f"web:{url}"] = {"status": "skipped", "reason": "couldn't fetch the article (HTTP 999)"}
+    pasted = "How we cut agent costs by half\n\nWe cached tool results and routed easy calls to a small model."
+    link = [{"type": "article", "url": url, "requested": True, "text": True}]
+    [path] = run(link, state, tmp_path, extractor=ml.pasted_text_extractor(pasted))
+    assert 'source_title: "How we cut agent costs by half"' in path.read_text()
+    assert state["items"][f"web:{url}"]["status"] == "published"
+    assert run(link, state, tmp_path, extractor=ml.pasted_text_extractor(pasted)) == []
+
+
+def test_text_needs_exactly_one_url():
+    with pytest.raises(SystemExit):
+        ml.main(["--text", "hello", "--url", "https://a.example/x", "--url", "https://b.example/y"])

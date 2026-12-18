@@ -37,6 +37,8 @@ export type PostMeta = {
   sourceAuthor?: string;
   /** Lessons only: the title of the source the lesson was written from. */
   sourceTitle?: string;
+  /** Lessons only: link to the source the lesson was written from. */
+  sourceUrl?: string;
   title: string;
   date: string;
   summary: string;
@@ -106,6 +108,7 @@ function read(dir: string, file: string): Post {
     draft: Boolean(data.draft),
     readingMinutes: Math.max(1, Math.round(words / 220)),
     ...(data.youtube_id ? { youtubeId: String(data.youtube_id) } : {}),
+    ...(data.source_url ? { sourceUrl: String(data.source_url) } : {}),
     ...sourceInfo(data, content),
     ...withHeadingIds(marked.parse(content, { async: false }) as string),
   };

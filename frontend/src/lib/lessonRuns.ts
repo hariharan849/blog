@@ -52,11 +52,15 @@ export function parseLinks(text: string): { links: string[]; invalid: string[] }
   return { links, invalid };
 }
 
-export async function startLessonRun(links: string[]) {
+/** `text` is the page's text pasted by hand, for a single link the job can't fetch (e.g. LinkedIn). */
+export async function startLessonRun(links: string[], text = "") {
   if (!TOKEN) throw new Error("LESSONS_GITHUB_TOKEN isn't set.");
+  if (text && links.length !== 1) throw new Error("Pasted text goes with exactly one link.");
+  const inputs: Record<string, string> = { urls: links.join(" ") };
+  if (text) inputs.text = text;
   const res = await github(`/actions/workflows/${WORKFLOW}/dispatches`, {
     method: "POST",
-    body: JSON.stringify({ ref: REF, inputs: { urls: links.join(" ") } }),
+    body: JSON.stringify({ ref: REF, inputs }),
   });
   if (res.status !== 204) {
     const detail = await res.text().catch(() => "");
