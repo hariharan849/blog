@@ -213,3 +213,15 @@ mark {
     justify-content: flex-end;
   }
 }
+/* Desktop: tighten the search box and menu so all seven items and Subscribe stay on one row. */
+@media (min-width: 1181px) {
+  .header-inner {
+    gap: 0 1rem;
+  }
+  .header-search {
+    flex-basis: 150px;
+  }
+  .nav a {
+    padding: 0 0.45rem;
+  }
+}

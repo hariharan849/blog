@@ -27,6 +27,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/roadmap", undefined, 0.6),
     page("/progress", undefined, 0.6),
     page("/interview", undefined, 0.7),
+    page("/system-design", undefined, 0.7),
     ...getQuestions().map((q) => page(`/interview/${q.slug}`, undefined, 0.6)),
     ...getCategories().map((c) => page(`/interview/category/${c.slug}`, undefined, 0.4)),
     ...projects.map((p) => page(`/projects/${projectSlug(p)}`, undefined, p.featured ? 0.7 : 0.5)),
