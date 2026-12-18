@@ -19,6 +19,7 @@ DAY = dt.date(2026, 11, 27)
 REPLY = """TITLE: How Vector Databases Find Neighbours
 SUMMARY: Why approximate search is fast and when it is good enough.
 TAGS: Vector DB, RAG , search
+TOPIC: Data Science
 ---
 Vector databases store embeddings.
 
@@ -63,6 +64,14 @@ def test_parse_lesson():
     assert lesson.title == "How Vector Databases Find Neighbours"
     assert lesson.tags == ["vector-db", "rag", "search"]
     assert lesson.body.startswith("Vector databases")
+    assert lesson.topic == "ml"
+
+
+@pytest.mark.parametrize(
+    ("value", "topic"), [("ai", "ai"), ("System Design", "system-design"), ("DL", "ml"), ("", "ai"), ("??", "ai")]
+)
+def test_normalize_topic(value, topic):
+    assert ml.normalize_topic(value) == topic
 
 
 def test_parse_lesson_needs_separator():
@@ -78,6 +87,7 @@ def test_save_post_and_done_ids(tmp_path):
     assert p2.name.endswith("-2.md")
     text = p1.read_text()
     assert "tags: [vector-db, rag, search]" in text
+    assert "topic: ml" in text
     assert 'source_id: "youtube:dQw4w9WgXcQ"' in text
     assert "youtube_id: dQw4w9WgXcQ" in text
     assert "*Lesson from the video [A \"quoted\" title](https://www.youtube.com/watch?v=dQw4w9WgXcQ) by Chan.*" in text

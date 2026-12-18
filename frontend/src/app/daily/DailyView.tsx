@@ -1,7 +1,8 @@
 import Link from "next/link";
 import type { FeedDay } from "@/lib/feed";
 import type { PostMeta } from "@/lib/posts";
-import { formatDay } from "@/lib/format";
+import { formatDate, formatDay } from "@/lib/format";
+import type { TopicId } from "@/lib/topics";
 import FeedItemCard from "@/components/FeedItemCard";
 import LessonCard from "@/components/LessonCard";
 import SubscribeForm from "@/components/SubscribeForm";
@@ -13,6 +14,7 @@ export default function DailyView({
   lessonCount = 0,
   feedNote,
   lessonAuthors = [],
+  topicShelves = [],
 }: {
   feed: FeedDay | null;
   recentDays: { day: string; count: number }[];
@@ -23,6 +25,8 @@ export default function DailyView({
   feedNote?: string;
   /** Source authors of the lessons, for the "Browse lessons" sidebar card. */
   lessonAuthors?: { author: string; slug: string; count: number }[];
+  /** The newest lessons in each topic tab (AI, ML/DL/data science, system design). */
+  topicShelves?: { id: TopicId; label: string; blurb: string; count: number; lessons: PostMeta[] }[];
 }) {
   return (
     <>
@@ -44,6 +48,48 @@ export default function DailyView({
               {lessonCount > 1 && <Link href="/daily/lessons">All {lessonCount} lessons →</Link>}
             </div>
             <LessonCard lesson={lesson} featured />
+          </section>
+        )}
+
+        {topicShelves.length > 0 && (
+          <section className="section">
+            <div className="section-head">
+              <h2 className="section-title">Lessons by topic</h2>
+            </div>
+            <nav className="view-tabs" aria-label="Lesson topics">
+              {topicShelves.map((t) => (
+                <Link key={t.id} href={`/daily/lessons?topic=${t.id}`}>
+                  {t.label} <span className="chip-count">{t.count}</span>
+                </Link>
+              ))}
+            </nav>
+            <div className="topic-shelves">
+              {topicShelves.map((t) => (
+                <section key={t.id} className="card topic-shelf">
+                  <div className="card-header topic-shelf-head">
+                    <h3>{t.label}</h3>
+                    {t.count > 0 && <Link href={`/daily/lessons?topic=${t.id}`}>All {t.count} →</Link>}
+                  </div>
+                  <p className="muted small topic-shelf-blurb">{t.blurb}</p>
+                  {t.lessons.length ? (
+                    <ul className="entry-list">
+                      {t.lessons.map((l) => (
+                        <li key={l.slug}>
+                          <Link href={`/daily/lessons/${l.slug}`} className="entry-title">
+                            {l.title}
+                          </Link>
+                          <p className="entry-meta">
+                            <time dateTime={l.date}>{formatDate(l.date)}</time> · {l.readingMinutes} min read
+                          </p>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p className="muted small topic-shelf-blurb">No lessons in this topic yet.</p>
+                  )}
+                </section>
+              ))}
+            </div>
           </section>
         )}
 
@@ -82,6 +128,12 @@ export default function DailyView({
                 <Link href="/daily/lessons">Latest</Link>
                 <span className="count">{lessonCount}</span>
               </li>
+              {topicShelves.map((t) => (
+                <li key={t.id}>
+                  <Link href={`/daily/lessons?topic=${t.id}`}>{t.label}</Link>
+                  <span className="count">{t.count}</span>
+                </li>
+              ))}
               <li>
                 <Link href="/daily/lessons?view=title">By title (A–Z)</Link>
               </li>

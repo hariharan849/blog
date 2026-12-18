@@ -3,6 +3,7 @@ title: "Autofit by Prior Labs: the architecture of an agentic data scientist ins
 date: 2026-12-18
 summary: "How the Autofit plugin runs a headless Claude Code agent in a background session host, scores every TabPFN experiment on locked cross-validation folds, and lets the user steer and approve through MCP tools, hooks and a sidebar."
 tags: [agents, claude-code, tabular-ml, mcp]
+topic: ml
 source_id: "github:priorlabs/autofit"
 source_url: "https://github.com/PriorLabs/autofit"
 source_type: repo

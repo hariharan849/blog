@@ -3,6 +3,7 @@ title: "A serverless job-search agent: Rust, GitHub Actions and a static PWA"
 date: 2026-12-18
 summary: "How job-finder runs a scheduled Rust agent on GitHub Actions, uses Groq web search and LLM scoring, and keeps all its data in one JSON file served from GitHub Pages."
 tags: [agents, rust, github-actions, serverless]
+topic: ai
 source_id: "github:sandeep-miriyala/job-finder"
 source_url: "https://github.com/sandeep-miriyala/job-finder"
 source_type: repo

@@ -1585,3 +1585,35 @@ button:disabled {
 .inbox-row .admin-reading-form {
   margin-top: 0.75rem;
 }
+
+/* ---------- Daily Dose topic shelves ---------- */
+.topic-shelves {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1rem;
+}
+.topic-shelf-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+.topic-shelf-head h3 {
+  margin: 0;
+  font-size: inherit;
+}
+.topic-shelf-head a {
+  font-size: 0.78rem;
+  text-transform: none;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+.topic-shelf-blurb {
+  margin: 0.75rem 1.25rem 0.25rem;
+}
+.topic-shelf .entry-list {
+  margin: 0 1.25rem 0.5rem;
+}
+.topic-shelf .entry-list li:first-child {
+  border-top: 0;
+}

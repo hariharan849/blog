@@ -3,6 +3,7 @@ title: "Event-driven multi-agent systems: the architecture of agentic_eda and it
 date: 2026-12-18
 summary: "How the agentic-eda repository attaches agents from five frameworks to Kafka through one small library of ports, typed event contracts and an activator that owns validation, state and ordering."
 tags: [agents, event-driven, kafka, architecture]
+topic: system-design
 source_id: "github:milenvk/agentic-eda"
 source_url: "https://github.com/milenvk/agentic-eda"
 source_type: repo
