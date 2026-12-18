@@ -6,6 +6,12 @@
       "status": "published",
       "title": "milenvk/agentic-eda"
     },
+    "github:priorlabs/autofit": {
+      "at": "2026-12-18T06:56:58+00:00",
+      "file": "2026-12-18-autofit-by-prior-labs-the-architecture-of-an-agentic-data.md",
+      "status": "published",
+      "title": "PriorLabs/autofit"
+    },
     "github:sandeep-miriyala/job-finder": {
       "at": "2026-12-18T06:46:11+00:00",
       "file": "2026-12-18-a-serverless-job-search-agent-rust-github-actions-and-a.md",
@@ -23,6 +29,30 @@
       "file": "2026-12-18-software-factories-as-code-the-architecture-of-warp-s-open.md",
       "status": "published",
       "title": "warpdotdev/open-factory-spec"
+    },
+    "web:https://medium.com/pinterest-engineering/shared-pools-individual-limits-how-pinterest-budgets-ai-tools-d2d35f4390ae": {
+      "at": "2026-12-18T06:56:58+00:00",
+      "file": "2026-12-18-budgeting-ai-coding-tools-at-scale-pinterest-s-shared-pools.md",
+      "status": "published",
+      "title": "Shared Pools, Individual Limits: How Pinterest Budgets AI Tools"
+    },
+    "web:https://strandsagents.com/blog/introducing-strands-factory": {
+      "at": "2026-12-18T06:56:58+00:00",
+      "file": "2026-12-18-inside-strands-factory-how-the-strands-team-runs-an.md",
+      "status": "published",
+      "title": "Strands Factory: how we build software with autonomous agents"
+    },
+    "web:https://www.dailydoseofds.com/p/anatomy-of-an-ai-software-factory": {
+      "at": "2026-12-18T06:56:58+00:00",
+      "file": "2026-12-18-anatomy-of-an-ai-software-factory-eight-stations-around.md",
+      "status": "published",
+      "title": "Anatomy of an AI Software Factory"
+    },
+    "web:https://www.kdnuggets.com/10-ai-devtools-youll-wish-you-discovered-earlier": {
+      "at": "2026-12-18T06:56:58+00:00",
+      "file": "2026-12-18-ten-developer-tools-that-make-coding-agents-more-useful.md",
+      "status": "published",
+      "title": "10 AI DevTools You'll Wish You Discovered Earlier"
     },
     "web:https://www.theneuralmaze.com/p/a-practical-guide-to-context-compaction": {
       "at": "2026-11-27T19:45:39+00:00",
