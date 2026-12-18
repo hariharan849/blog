@@ -3,6 +3,7 @@ title: "Anatomy of an AI software factory: eight stations around ordinary coding
 date: 2026-12-18
 summary: "How to turn several parallel coding agents into a repeatable process with tickets, specs, isolated worktrees, an independent evaluator, merge gates and a record that improves the line."
 tags: [agents, software-factory, claude-code, workflow]
+topic: ai
 source_id: "web:https://www.dailydoseofds.com/p/anatomy-of-an-ai-software-factory"
 source_url: "https://www.dailydoseofds.com/p/anatomy-of-an-ai-software-factory"
 source_type: article

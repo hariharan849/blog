@@ -3,6 +3,7 @@ title: "Ontology explained as code: the architecture of a hands-on knowledge-gra
 date: 2026-12-18
 summary: "How the ontology-explained lab turns one story about a family and a company into nine runnable steps, from scattered facts to RDF, OWL, SHACL, SPARQL, GraphRAG and an MCP server for agents."
 tags: [knowledge-graphs, ontology, graphrag, mcp]
+topic: ai
 source_id: "github:syedair/youtube-content/ontology-explained"
 source_url: "https://github.com/syedair/youtube-content/tree/main/ontology-explained"
 source_type: repo

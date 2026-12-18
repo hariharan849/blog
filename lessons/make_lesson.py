@@ -53,6 +53,20 @@ class Lesson:
     summary: str
     tags: list[str]
     body: str
+    topic: str = "ai"
+
+
+# Daily Dose topic tabs: ai, ml, system-design (same ids as frontend/src/lib/topics.ts).
+TOPIC_ALIASES = {
+    "ml": "ml", "dl": "ml", "data-science": "ml", "datascience": "ml", "machine-learning": "ml",
+    "deep-learning": "ml", "ml-dl-data-science": "ml", "system-design": "system-design",
+    "systems": "system-design", "architecture": "system-design", "ai": "ai", "genai": "ai", "llm": "ai",
+}
+
+
+def normalize_topic(value: str) -> str:
+    key = re.sub(r"[^a-z0-9]+", "-", value.strip().lower()).strip("-")
+    return TOPIC_ALIASES.get(key, "ai")
 
 
 # ---------------------------------------------------------------- Claude
@@ -63,6 +77,10 @@ Reply in exactly this format and nothing else:
 TITLE: <a clear lesson title, not clickbait>
 SUMMARY: <one sentence saying what the reader will learn>
 TAGS: <2 to 4 lowercase topic tags, comma separated>
+TOPIC: <exactly one of: ai (LLMs, agents, RAG, AI tooling and AI products), \
+ml (machine learning, deep learning, data science, model training), \
+system-design (distributed systems, scaling, databases, queues, infrastructure \
+architecture that is not mainly about AI)>
 ---
 <the lesson in Markdown, without a top-level # heading>"""
 
@@ -122,6 +140,7 @@ def parse_lesson(text: str) -> Lesson:
         summary=fields.get("SUMMARY", ""),
         tags=[t for t in tags if t][:4],
         body=body.strip(),
+        topic=normalize_topic(fields.get("TOPIC", "")),
     )
 
 
@@ -203,6 +222,7 @@ def render_post(item: Item, lesson: Lesson, date: dt.date) -> str:
         f"date: {date.isoformat()}",
         f"summary: {yaml_str(lesson.summary)}",
         f"tags: [{', '.join(lesson.tags)}]",
+        f"topic: {lesson.topic}",
         f"source_id: {yaml_str(item.key)}",
         f"source_url: {yaml_str(item.url)}",
         f"source_type: {item.kind}",

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { PostMeta } from "@/lib/posts";
 import { formatDate } from "@/lib/format";
+import { topicLabel } from "@/lib/topics";
 import Cover from "./Cover";
 
 /** A Daily Dose lesson. `featured` draws the wide, cover-first spotlight card. */
@@ -16,6 +17,11 @@ export default function LessonCard({ lesson, featured = false }: { lesson: PostM
       <div className="card-body row-card-body">
         <p className="meta">
           {featured && <span className="badge">Today&apos;s lesson</span>}
+          {lesson.topic && (
+            <Link href={`/daily/lessons?topic=${lesson.topic}`} className="badge badge-muted">
+              {topicLabel(lesson.topic)}
+            </Link>
+          )}
           <time dateTime={lesson.date}>{formatDate(lesson.date)}</time> · {lesson.readingMinutes} min read
         </p>
         <h3 className="tile-title">

@@ -3,6 +3,7 @@ title: "Inside Strands Factory: how the Strands team runs an autonomous software
 date: 2026-12-18
 summary: "How Strands Factory splits credentials from a persistent sandbox, lets one orchestrator delegate to fresh-context subagents, uses a critic to decide when work is done, and built a Rust SDK from a well-defined spec."
 tags: [agents, software-factory, security, aws]
+topic: ai
 source_id: "web:https://strandsagents.com/blog/introducing-strands-factory"
 source_url: "https://strandsagents.com/blog/introducing-strands-factory"
 source_type: article

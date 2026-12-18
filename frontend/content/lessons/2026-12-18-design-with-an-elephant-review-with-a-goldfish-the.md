@@ -3,6 +3,7 @@ title: "Design with an elephant, review with a goldfish: the architecture of Goo
 date: 2026-12-18
 summary: "How the Elephant-Goldfish Model splits spec-driven development between a deep-context drafting agent and fresh-context reviewer subagents, built entirely from Markdown skills, personas and rubrics shared across many coding-agent hosts."
 tags: [agents, spec-driven-development, code-review, claude-code]
+topic: ai
 source_id: "github:google/elephant-goldfish-model"
 source_url: "https://github.com/google/elephant-goldfish-model"
 source_type: repo
