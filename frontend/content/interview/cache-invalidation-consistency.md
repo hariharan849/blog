@@ -42,7 +42,9 @@ Invalidation is hard because the same data is often cached under many keys, writ
 - Most caches give **eventual consistency**. Say how long "eventual" is (the TTL or event lag) and whether the product can accept it.
 - **Read-your-writes** for the user who made the change: bypass or refresh the cache for that user's next read.
 
-## Further reading
+## Credits and further reading
+
+This answer draws on the sources below. Credit for the original ideas goes to their authors.
 
 - [Redis caching patterns interview questions](https://vibhuagwl.github.io/vibhu-tech-blog/redis-interview/redis-caching-patterns-interview/)
 - [Caching guidance](https://learn.microsoft.com/en-us/azure/architecture/best-practices/caching) (Azure Architecture Center)

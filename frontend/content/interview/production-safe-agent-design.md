@@ -57,7 +57,9 @@ request ─> [security: auth, input screening, injection checks — fail closed]
 - *What if the safety classifier is down?* Fail closed for risky tools; allow read-only answers if the product accepts that.
 - *How do you stop runaway loops?* Step and cost limits plus repeated-call detection; see [the 3 AM loop question](/interview/agent-stuck-in-loop).
 
-## Further reading
+## Credits and further reading
+
+This answer draws on the sources below. Credit for the original ideas goes to their authors.
 
 - [Start here: ship a production-safe AI agent in 5 days](https://aiamastery.substack.com/p/start-here) (Hands On AI Agent Mastery, Substack)
 - Related: [Indirect prompt injection](/interview/indirect-prompt-injection), [Least-privilege tools and agent authorization](/interview/least-privilege-agent-auth)

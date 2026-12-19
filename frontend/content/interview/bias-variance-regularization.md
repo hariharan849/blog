@@ -45,6 +45,8 @@ The L1 penalty's constraint region is a diamond with corners on the axes; the lo
 
 Very large neural networks can show **double descent**: test error falls again past the point where the model can fit the training data perfectly. In practice large models are still regularized with weight decay, dropout and lots of data.
 
-## Further reading
+## Credits and further reading
+
+This answer draws on the sources below. Credit for the original ideas goes to their authors.
 
 - [ML fundamentals sample questions](https://github.com/alirezadir/AIMLInterviews/blob/main/src/ml-fundamental.md) (AIMLInterviews)

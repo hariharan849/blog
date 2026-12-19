@@ -42,7 +42,9 @@ hit ratio = keyspace_hits / (keyspace_hits + keyspace_misses)    # from INFO sta
 
 A low hit ratio with high `evicted_keys` means either the cache is too small or the policy is evicting the wrong keys. Also watch memory fragmentation and the size of your largest keys.
 
-## Further reading
+## Credits and further reading
+
+This answer draws on the sources below. Credit for the original ideas goes to their authors.
 
 - [Key eviction](https://redis.io/docs/latest/develop/reference/eviction/) (Redis docs)
 - [Caching chapter](https://www.systemdesigninterview.com/guides/system-design-interview-handbook/23-caching) (System Design Interview Handbook)

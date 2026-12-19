@@ -65,7 +65,9 @@ User ─> gateway (auth, rate limit) ─> query rewrite ─> hybrid retrieval �
 - Prompt injection hidden in user-submitted content or tickets.
 - Model provider outage: fall back to a second model or to search results only.
 
-## Further reading
+## Credits and further reading
+
+This answer draws on the sources below. Credit for the original ideas goes to their authors.
 
 - [RAG system design interview: building an AI support assistant at scale](https://codefarm0.medium.com/rag-system-design-interview-building-an-ai-support-assistant-at-scale-145fcaed74f4) (Medium)
 - Related: [Hybrid search, reranking and HyDE](/interview/hybrid-search-reranking-hyde), [Recall@k, MRR and nDCG](/interview/retrieval-metrics)

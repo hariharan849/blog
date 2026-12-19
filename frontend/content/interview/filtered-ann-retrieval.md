@@ -41,6 +41,8 @@ Real retrieval queries come with hard filters: in stock, ships in 24 hours, in t
 - **Freshness**: static base index plus a small mutable delta index and a deletion bitset.
 - The same problem appears in RAG with access-control filters; see [HNSW vs IVF indexes at scale](/interview/hnsw-vs-ivf).
 
-## Further reading
+## Credits and further reading
+
+This answer draws on the sources below. Credit for the original ideas goes to their authors.
 
 - [Recommendation Systems, Part 1: retrieval and candidate generation](https://github.com/jyotipmahes/ML-Interview-Prep/blob/main/System_Design/01_Recommendation_Systems/Part_1_Retrieval_and_Candidate_Generation.md) (ML Interview Prep on GitHub)
