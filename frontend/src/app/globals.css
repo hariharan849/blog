@@ -1,7 +1,7 @@
 /* =====================================================================
    Theme tokens: Cyberpunk UI (neon cyan + magenta on near-black).
-   Dark is the primary look; light is a "daylight" variant with the same
-   accents darkened to keep 4.5:1 text contrast. Every component reads
+   The site is always dark; the light values below are the unused base the
+   dark block overrides (kept so a light variant can return). Every component reads
    these semantic tokens; landing.css maps its --lp-* tokens onto them.
    ===================================================================== */
 :root {
@@ -108,8 +108,8 @@
   --cat-6: #be185d;
 }
 
-/* Dark palette values, kept once here. The dark colour scheme below maps the semantic tokens onto them,
-   and a page that is always dark (system-design.css) maps them the same way. */
+/* Dark palette values, kept once here. The whole site is always dark (hari, 2026-12-19): the block
+   below maps the semantic tokens onto them in both colour schemes, so every tab matches System Design. */
 :root {
   --dark-bg: #05060d;
   --dark-surface: #0c0e1a;
@@ -151,47 +151,47 @@
   --dark-cat-6: #f9a8d4;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: var(--dark-bg);
-    --surface: var(--dark-surface);
-    --surface-2: var(--dark-surface-2);
-    --text: var(--dark-text);
-    --muted: var(--dark-muted);
-    --border: var(--dark-border);
-    --border-strong: var(--dark-border-strong);
-    --brand: var(--dark-brand);
-    --brand-2: var(--dark-brand-2);
-    --accent: var(--dark-accent);
-    --accent-hover: var(--dark-accent-hover);
-    --accent-2: var(--dark-accent-2);
-    --accent-3: var(--dark-accent-3);
-    --highlight: var(--dark-highlight);
-    --button: var(--dark-button);
-    --button-hover: var(--dark-button-hover);
-    --on-button: var(--dark-on-button);
-    --on-button-hover: var(--dark-on-button-hover);
-    --danger: var(--dark-danger);
-    --success: var(--dark-success);
-    --shadow: var(--dark-shadow);
-    --shadow-hover: var(--dark-shadow-hover);
-    --glow: var(--dark-glow);
-    --text-glow: var(--dark-text-glow);
-    --focus-ring: var(--dark-focus-ring);
-    --header-bg: var(--dark-header-bg);
-    --chip-bg: var(--dark-chip-bg);
-    --chip-text: var(--dark-chip-text);
-    --hero-bg: var(--dark-hero-bg);
-    --hero-glow: var(--dark-hero-glow);
-    --grid-line: var(--dark-grid-line);
-    --scanline-opacity: var(--dark-scanline-opacity);
-    --cat-1: var(--dark-cat-1);
-    --cat-2: var(--dark-cat-2);
-    --cat-3: var(--dark-cat-3);
-    --cat-4: var(--dark-cat-4);
-    --cat-5: var(--dark-cat-5);
-    --cat-6: var(--dark-cat-6);
-  }
+/* Always dark, whatever the visitor's colour scheme. */
+:root {
+  color-scheme: dark;
+  --bg: var(--dark-bg);
+  --surface: var(--dark-surface);
+  --surface-2: var(--dark-surface-2);
+  --text: var(--dark-text);
+  --muted: var(--dark-muted);
+  --border: var(--dark-border);
+  --border-strong: var(--dark-border-strong);
+  --brand: var(--dark-brand);
+  --brand-2: var(--dark-brand-2);
+  --accent: var(--dark-accent);
+  --accent-hover: var(--dark-accent-hover);
+  --accent-2: var(--dark-accent-2);
+  --accent-3: var(--dark-accent-3);
+  --highlight: var(--dark-highlight);
+  --button: var(--dark-button);
+  --button-hover: var(--dark-button-hover);
+  --on-button: var(--dark-on-button);
+  --on-button-hover: var(--dark-on-button-hover);
+  --danger: var(--dark-danger);
+  --success: var(--dark-success);
+  --shadow: var(--dark-shadow);
+  --shadow-hover: var(--dark-shadow-hover);
+  --glow: var(--dark-glow);
+  --text-glow: var(--dark-text-glow);
+  --focus-ring: var(--dark-focus-ring);
+  --header-bg: var(--dark-header-bg);
+  --chip-bg: var(--dark-chip-bg);
+  --chip-text: var(--dark-chip-text);
+  --hero-bg: var(--dark-hero-bg);
+  --hero-glow: var(--dark-hero-glow);
+  --grid-line: var(--dark-grid-line);
+  --scanline-opacity: var(--dark-scanline-opacity);
+  --cat-1: var(--dark-cat-1);
+  --cat-2: var(--dark-cat-2);
+  --cat-3: var(--dark-cat-3);
+  --cat-4: var(--dark-cat-4);
+  --cat-5: var(--dark-cat-5);
+  --cat-6: var(--dark-cat-6);
 }
 
 * {

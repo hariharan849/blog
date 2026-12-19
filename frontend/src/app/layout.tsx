@@ -15,6 +15,7 @@ import "./pagination.css";
 import "./roadmap.css";
 import "./day-plan.css";
 import "./interview.css";
+import "./site-style.css";
 
 // Cyberpunk theme fonts, self-hosted by next/font and exposed as CSS variables
 // that the --font, --font-heading and --font-mono tokens in globals.css read.
