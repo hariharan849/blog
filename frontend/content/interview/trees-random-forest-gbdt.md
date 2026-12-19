@@ -50,7 +50,9 @@ XGBoost adds second-order (Hessian) information and explicit regularization; Lig
 - Trees cannot extrapolate beyond the range of training targets.
 - Deep learning beats trees on images, text and audio; on tabular data trees usually win or tie unless the data is huge or has rich sequences.
 
-## Further reading
+## Credits and further reading
+
+This answer draws on the sources below. Credit for the original ideas goes to their authors.
 
 - [ML fundamentals sample questions](https://github.com/alirezadir/AIMLInterviews/blob/main/src/ml-fundamental.md) (AIMLInterviews)
 - [ML coding: decision-tree split, gradient-boosting step](https://github.com/alirezadir/AIMLInterviews/blob/main/src/MLC/ml-coding.md) (AIMLInterviews)

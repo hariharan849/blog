@@ -62,6 +62,8 @@ It cannot use context (time, device), recent session behaviour or feature crosse
 - Treating missing implicit data as true negatives with full weight.
 - Using RMSE to evaluate a ranking problem; use Recall@K or nDCG.
 
-## Further reading
+## Credits and further reading
+
+This answer draws on the sources below. Credit for the original ideas goes to their authors.
 
 - [Recommendation Systems, Part 1: retrieval and candidate generation](https://github.com/jyotipmahes/ML-Interview-Prep/blob/main/System_Design/01_Recommendation_Systems/Part_1_Retrieval_and_Candidate_Generation.md) (ML Interview Prep on GitHub)

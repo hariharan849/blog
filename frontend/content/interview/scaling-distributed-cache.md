@@ -36,7 +36,9 @@ Scale **capacity and write throughput** by sharding keys across nodes, scale **r
 - Watch memory, evictions, hit ratio, latency percentiles, replication lag, and big keys.
 - Do not share one Redis cluster across every domain; isolate critical paths (sessions, rate limits) from bulk caching.
 
-## Further reading
+## Credits and further reading
+
+This answer draws on the sources below. Credit for the original ideas goes to their authors.
 
 - [Cache layer architecture guide](https://redis.io/blog/cache-layer-architecture-guide/) (Redis)
 - [Caching guidance](https://learn.microsoft.com/en-us/azure/architecture/best-practices/caching) (Azure Architecture Center)

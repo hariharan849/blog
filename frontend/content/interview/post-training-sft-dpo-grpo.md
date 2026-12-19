@@ -49,6 +49,8 @@ It raises the likelihood of the chosen answer relative to the reference model an
 - **Data quality** dominates: a few thousand excellent SFT examples beat many noisy ones.
 - Evaluate every stage on held-out tasks, safety sets and general capability to catch regressions.
 
-## Further reading
+## Credits and further reading
+
+This answer draws on the sources below. Credit for the original ideas goes to their authors.
 
 - [ML fundamentals: post-training algorithms](https://github.com/alirezadir/AIMLInterviews/blob/main/src/ml-fundamental.md) (AIMLInterviews)

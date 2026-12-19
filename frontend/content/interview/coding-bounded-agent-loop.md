@@ -107,7 +107,9 @@ assert run_agent(always_add, tools, "guest", "r4", Budget(max_steps=2))["status"
 - Edge case: in Python `bool` is a subclass of `int`, so a strict schema check should reject `True` for an integer field.
 - Production extras: a token and cost budget, human approval for risky tools, tracing every step, and running tools in a sandbox.
 
-## Further reading
+## Credits and further reading
+
+This answer draws on the sources below. Credit for the original ideas goes to their authors.
 
 - [ML coding: agentic AI coding problems](https://github.com/alirezadir/AIMLInterviews/blob/main/src/MLC/ml-coding.md) (AIMLInterviews)
 - Related: ["Your agent is stuck in a loop at 3 AM"](/interview/agent-stuck-in-loop), [Least-privilege tools](/interview/least-privilege-agent-auth)

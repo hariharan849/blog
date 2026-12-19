@@ -50,6 +50,8 @@ A real model flags 2,000, of which 800 are fraud:
 
 Macro averaging treats every class equally (good for rare classes); micro averaging weights by frequency; also report a per-class confusion matrix.
 
-## Further reading
+## Credits and further reading
+
+This answer draws on the sources below. Credit for the original ideas goes to their authors.
 
 - [ML coding: binary metrics and ROC-AUC](https://github.com/alirezadir/AIMLInterviews/blob/main/src/MLC/ml-coding.md) (AIMLInterviews)

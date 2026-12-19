@@ -49,7 +49,9 @@ each query head attends with its group's K and V
 - *Does GQA reduce attention FLOPs?* Barely. Query heads still compute scores; the gain is memory and bandwidth.
 - *Why not always MQA?* One shared KV head limits what different query heads can attend to; quality drops, especially at scale.
 
-## Further reading
+## Credits and further reading
+
+This answer draws on the sources below. Credit for the original ideas goes to their authors.
 
 - [ML fundamentals, LLM sample questions](https://github.com/alirezadir/AIMLInterviews/blob/main/src/ml-fundamental.md) (AIMLInterviews)
 - Related: [KV cache math](/interview/kv-cache-math)

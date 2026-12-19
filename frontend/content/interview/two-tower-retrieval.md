@@ -64,6 +64,8 @@ An alternative is **mixed negative sampling**: add uniformly sampled catalogue i
 - **Version drift**: never query an index built with item tower v1 using user tower v2. Pin index shards to a model version and switch with blue-green deploys.
 - **Freshness**: combine a daily rebuilt base index with a small real-time delta index and a tombstone set for deletions.
 
-## Further reading
+## Credits and further reading
+
+This answer draws on the sources below. Credit for the original ideas goes to their authors.
 
 - [Recommendation Systems, Part 1: retrieval and candidate generation](https://github.com/jyotipmahes/ML-Interview-Prep/blob/main/System_Design/01_Recommendation_Systems/Part_1_Retrieval_and_Candidate_Generation.md) (ML Interview Prep on GitHub)
