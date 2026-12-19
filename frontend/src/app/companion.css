@@ -1,0 +1,258 @@
+/* /admin/companion: roadmap companion (milestones, pace, check-ins, Slack alerts). */
+.companion {
+  display: grid;
+  gap: 1.5rem;
+}
+.companion h2 {
+  font-size: 1.15rem;
+  margin: 0 0 0.75rem;
+}
+.companion-notice {
+  margin: 0;
+  color: var(--success);
+  font-weight: 600;
+}
+.companion-eyebrow {
+  margin: 0 0 0.35rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--brand-2);
+}
+.companion-today .companion-focus {
+  font-size: 1.35rem;
+  line-height: 1.3;
+  margin: 0 0 0.35rem;
+}
+.companion-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.9rem;
+}
+.companion-checkin,
+.companion-add {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.5rem 0.75rem;
+  margin-top: 1.25rem;
+}
+.companion-checkin label {
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.companion-checkin .grow,
+.companion-add input:first-child {
+  flex: 1 1 16rem;
+}
+.companion-add {
+  margin-top: 0.75rem;
+}
+.companion-starter {
+  border-color: var(--brand-2);
+}
+.companion-goals {
+  display: grid;
+  gap: 1rem;
+}
+.companion-goals > h2 {
+  margin-bottom: 0;
+}
+.companion-goal {
+  scroll-margin-top: 6rem;
+  border-left: 4px solid var(--goal-accent, var(--border));
+}
+.health-on-track {
+  --goal-accent: var(--success);
+}
+.health-behind {
+  --goal-accent: #f59e0b;
+}
+.health-at-risk {
+  --goal-accent: var(--danger);
+}
+.health-stale {
+  --goal-accent: var(--warn);
+}
+.health-done {
+  --goal-accent: var(--success);
+  opacity: 0.8;
+}
+.health-paused,
+.health-not-started {
+  --goal-accent: var(--muted);
+}
+
+.companion-health {
+  flex: none;
+  padding: 0.15rem 0.55rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--goal-accent, var(--muted));
+  background: color-mix(in srgb, var(--goal-accent, var(--muted)) 16%, transparent);
+}
+.companion-pace {
+  position: relative;
+  height: 10px;
+  margin-top: 0.5rem;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--muted) 18%, transparent);
+}
+.companion-pace-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: inherit;
+  background: var(--goal-accent, var(--brand-2));
+}
+.companion-pace-mark {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--text);
+}
+.companion-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin: 0.5rem 0 0;
+  color: var(--muted);
+}
+.companion-meta strong {
+  color: var(--text);
+}
+.companion-reasons {
+  margin: 0.4rem 0 0;
+  color: var(--goal-accent, var(--muted));
+  font-weight: 600;
+}
+.companion-target {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  color: var(--muted);
+}
+.companion-milestones {
+  list-style: none;
+  margin: 0.9rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.15rem;
+}
+.companion-milestones li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.35rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.companion-ms-title {
+  flex: 1;
+  min-width: 0;
+}
+.companion-milestones .is-done .companion-ms-title {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+.companion-reads {
+  margin-top: 0.9rem;
+}
+.companion-reads ul {
+  margin: 0.3rem 0 0;
+  padding-left: 1.1rem;
+}
+.companion-toggles {
+  display: grid;
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+}
+.companion-history {
+  margin-top: 1rem;
+}
+.companion-history ul {
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0 0;
+  display: grid;
+  gap: 0.75rem;
+}
+.companion-history pre {
+  margin: 0.25rem 0 0;
+  padding: 0.75rem;
+  white-space: pre-wrap;
+  font-size: 0.82rem;
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--muted) 10%, transparent);
+}
+.companion-log ul {
+  list-style: none;
+  margin: 0;
+  padding: 0.25rem 1rem;
+}
+.companion-log li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.1rem 0.75rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.companion-log li:last-child {
+  border-bottom: 0;
+}
+.companion-log li > span:first-child {
+  grid-column: 1;
+}
+.companion-log li > span:nth-child(2) {
+  grid-column: 1;
+}
+.companion-log li > button {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+}
+
+/* Inputs are full width site-wide; size them to fit these rows. */
+.companion input[type="checkbox"] {
+  width: auto;
+  flex: none;
+  padding: 0;
+  margin: 0;
+  accent-color: var(--brand-2);
+}
+.companion-add input,
+.companion-checkin input,
+.companion-checkin select {
+  width: auto;
+}
+.companion-add input[type="text"],
+.companion-add input:not([type]) {
+  flex: 1 1 14rem;
+  width: auto;
+  min-width: 0;
+}
+.companion-checkin .grow input {
+  width: 100%;
+}
+.companion-target input {
+  width: auto;
+  padding-block: 0.3rem;
+}
+.companion-toggles label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.companion-actions .button {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
