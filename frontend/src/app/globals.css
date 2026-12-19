@@ -108,53 +108,89 @@
   --cat-6: #be185d;
 }
 
+/* Dark palette values, kept once here. The dark colour scheme below maps the semantic tokens onto them,
+   and a page that is always dark (system-design.css) maps them the same way. */
+:root {
+  --dark-bg: #05060d;
+  --dark-surface: #0c0e1a;
+  --dark-surface-2: #131731;
+  --dark-text: #e8f0ff;
+  --dark-muted: #97a6c4;
+  --dark-border: #1e2445;
+  --dark-border-strong: rgba(34, 211, 238, 0.55);
+  --dark-brand: #131731;
+  --dark-brand-2: #22d3ee;
+  --dark-accent: #22d3ee;
+  --dark-accent-hover: #67e8f9;
+  --dark-accent-2: #ff3ea5;
+  --dark-accent-3: #fde047;
+  --dark-highlight: #a21caf;
+  --dark-button: #22d3ee;
+  --dark-button-hover: #ff3ea5;
+  --dark-on-button: #03121a;
+  --dark-on-button-hover: #12020b;
+  --dark-danger: #f87171;
+  --dark-success: #4ade80;
+  --dark-shadow: 0 0 0 1px rgba(34, 211, 238, 0.04), 0 8px 24px rgba(0, 0, 0, 0.45);
+  --dark-shadow-hover: 0 0 0 1px rgba(34, 211, 238, 0.6), 0 0 22px rgba(34, 211, 238, 0.22), 0 14px 32px rgba(0, 0, 0, 0.5);
+  --dark-glow: 0 0 0 1px rgba(34, 211, 238, 0.6), 0 0 18px rgba(34, 211, 238, 0.25);
+  --dark-text-glow: 0 0 12px rgba(34, 211, 238, 0.45);
+  --dark-focus-ring: #ff3ea5;
+  --dark-header-bg: rgba(5, 6, 13, 0.88);
+  --dark-chip-bg: rgba(34, 211, 238, 0.1);
+  --dark-chip-text: #a5f3fc;
+  --dark-hero-bg: #0a0c1c;
+  --dark-hero-glow: rgba(255, 62, 165, 0.14);
+  --dark-grid-line: rgba(34, 211, 238, 0.06);
+  --dark-scanline-opacity: 0.035;
+  --dark-cat-1: #67e8f9;
+  --dark-cat-2: #fde047;
+  --dark-cat-3: #fca5a5;
+  --dark-cat-4: #5eead4;
+  --dark-cat-5: #d8b4fe;
+  --dark-cat-6: #f9a8d4;
+}
+
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #05060d;
-    --surface: #0c0e1a;
-    --surface-2: #131731;
-    --text: #e8f0ff;
-    --muted: #97a6c4;
-    --border: #1e2445;
-    --border-strong: rgba(34, 211, 238, 0.55);
-
-    --brand: #131731;
-    --brand-2: #22d3ee;
-    --accent: #22d3ee;
-    --accent-hover: #67e8f9;
-    --accent-2: #ff3ea5;
-    --accent-3: #fde047;
-    --highlight: #a21caf;
-
-    --button: #22d3ee;
-    --button-hover: #ff3ea5;
-    --on-button: #03121a;
-    --on-button-hover: #12020b;
-
-    --danger: #f87171;
-    --success: #4ade80;
-
-    --shadow: 0 0 0 1px rgba(34, 211, 238, 0.04), 0 8px 24px rgba(0, 0, 0, 0.45);
-    --shadow-hover: 0 0 0 1px rgba(34, 211, 238, 0.6), 0 0 22px rgba(34, 211, 238, 0.22), 0 14px 32px rgba(0, 0, 0, 0.5);
-    --glow: 0 0 0 1px rgba(34, 211, 238, 0.6), 0 0 18px rgba(34, 211, 238, 0.25);
-    --text-glow: 0 0 12px rgba(34, 211, 238, 0.45);
-
-    --focus-ring: #ff3ea5;
-
-    --header-bg: rgba(5, 6, 13, 0.88);
-    --chip-bg: rgba(34, 211, 238, 0.1);
-    --chip-text: #a5f3fc;
-    --hero-bg: #0a0c1c;
-    --hero-glow: rgba(255, 62, 165, 0.14);
-    --grid-line: rgba(34, 211, 238, 0.06);
-    --scanline-opacity: 0.035;
-
-    --cat-1: #67e8f9;
-    --cat-2: #fde047;
-    --cat-3: #fca5a5;
-    --cat-4: #5eead4;
-    --cat-5: #d8b4fe;
-    --cat-6: #f9a8d4;
+    --bg: var(--dark-bg);
+    --surface: var(--dark-surface);
+    --surface-2: var(--dark-surface-2);
+    --text: var(--dark-text);
+    --muted: var(--dark-muted);
+    --border: var(--dark-border);
+    --border-strong: var(--dark-border-strong);
+    --brand: var(--dark-brand);
+    --brand-2: var(--dark-brand-2);
+    --accent: var(--dark-accent);
+    --accent-hover: var(--dark-accent-hover);
+    --accent-2: var(--dark-accent-2);
+    --accent-3: var(--dark-accent-3);
+    --highlight: var(--dark-highlight);
+    --button: var(--dark-button);
+    --button-hover: var(--dark-button-hover);
+    --on-button: var(--dark-on-button);
+    --on-button-hover: var(--dark-on-button-hover);
+    --danger: var(--dark-danger);
+    --success: var(--dark-success);
+    --shadow: var(--dark-shadow);
+    --shadow-hover: var(--dark-shadow-hover);
+    --glow: var(--dark-glow);
+    --text-glow: var(--dark-text-glow);
+    --focus-ring: var(--dark-focus-ring);
+    --header-bg: var(--dark-header-bg);
+    --chip-bg: var(--dark-chip-bg);
+    --chip-text: var(--dark-chip-text);
+    --hero-bg: var(--dark-hero-bg);
+    --hero-glow: var(--dark-hero-glow);
+    --grid-line: var(--dark-grid-line);
+    --scanline-opacity: var(--dark-scanline-opacity);
+    --cat-1: var(--dark-cat-1);
+    --cat-2: var(--dark-cat-2);
+    --cat-3: var(--dark-cat-3);
+    --cat-4: var(--dark-cat-4);
+    --cat-5: var(--dark-cat-5);
+    --cat-6: var(--dark-cat-6);
   }
 }
 

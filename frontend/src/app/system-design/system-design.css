@@ -1,0 +1,234 @@
+/* Hallmark · shape: index-first · genre: editorial · theme: brand (Cyberpunk tokens from globals.css) · redesign: full · job: read
+ * paper: var(--bg) · accent: var(--accent) · display: JetBrains Mono · body: IBM Plex Sans · surface: always dark · hero: Index (/system-design) · nav: kept · footer: kept · signature: a system diagram of the page's own rounds and categories, each box a live link
+ * axes: tinted/mono/neon-cyan · posture: Restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: P, the content is the owner's list, so the argument is carried by the diagram: system design shown as a system */
+/* Hallmark · reworded "How real systems are built, and how to explain them" to "How real systems are built" · 58 names a ten word head */
+/* Hallmark · reworded the 27 word hero paragraph to "Daily Dose architecture lessons, next to the interview questions I prepare." · 58 names the hero sentence */
+/* Hallmark · dropped the "System Design" eyebrow over the head · 54 names it, the nav already says where you are */
+/* Hallmark · waive 49b · the wrapping links are lesson and question titles set as headings, a real phrase that cannot shorten · titles are the owner's words */
+/* Hallmark · reworded the h2 "Daily Dose lessons" to the latest lesson's own title over "More from the Daily Dose" · 54 and 78, the list now opens on its lead item */
+/* Hallmark · reworded the three round h2s to tab labels with each round's full topic as the panel's first line · gate 8, three head-then-list blocks became one switcher */
+/* Hallmark · dismissed 77 · the four sections sit inside one route wrapper inside the site's shared main, so the count sees one */
+/* Hallmark · dropped the per card topic badge and the repeated "Read the lesson" links on earlier lessons · each pointed where the title or "See all 9 lessons" already points */
+
+/* Always dark (hari, 2026-12-19): while this page is open, the site's tokens take their dark values in
+   both colour schemes, so the header, page and footer all match. The values live once in globals.css (--dark-*). */
+:root:has(.sd) {
+  color-scheme: dark;
+  --bg: var(--dark-bg);
+  --surface: var(--dark-surface);
+  --surface-2: var(--dark-surface-2);
+  --text: var(--dark-text);
+  --muted: var(--dark-muted);
+  --border: var(--dark-border);
+  --border-strong: var(--dark-border-strong);
+  --brand: var(--dark-brand);
+  --brand-2: var(--dark-brand-2);
+  --accent: var(--dark-accent);
+  --accent-hover: var(--dark-accent-hover);
+  --accent-2: var(--dark-accent-2);
+  --accent-3: var(--dark-accent-3);
+  --highlight: var(--dark-highlight);
+  --button: var(--dark-button);
+  --button-hover: var(--dark-button-hover);
+  --on-button: var(--dark-on-button);
+  --on-button-hover: var(--dark-on-button-hover);
+  --danger: var(--dark-danger);
+  --success: var(--dark-success);
+  --shadow: var(--dark-shadow);
+  --shadow-hover: var(--dark-shadow-hover);
+  --glow: var(--dark-glow);
+  --text-glow: var(--dark-text-glow);
+  --focus-ring: var(--dark-focus-ring);
+  --header-bg: var(--dark-header-bg);
+  --chip-bg: var(--dark-chip-bg);
+  --chip-text: var(--dark-chip-text);
+  --hero-bg: var(--dark-hero-bg);
+  --hero-glow: var(--dark-hero-glow);
+  --grid-line: var(--dark-grid-line);
+  --scanline-opacity: var(--dark-scanline-opacity);
+  --cat-1: var(--dark-cat-1);
+  --cat-2: var(--dark-cat-2);
+  --cat-3: var(--dark-cat-3);
+  --cat-4: var(--dark-cat-4);
+  --cat-5: var(--dark-cat-5);
+  --cat-6: var(--dark-cat-6);
+}
+
+/* Theme block: the route's tokens, mapped onto the site's semantic tokens (dark on this page, see above). */
+.sd {
+  --color-paper: var(--bg);
+  --color-paper-2: var(--surface-2);
+  --color-paper-3: var(--surface);
+  --color-ink: var(--text);
+  --color-muted: var(--muted);
+  --color-rule: var(--border);
+  --color-rule-strong: var(--border-strong);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-button: var(--button);
+  --color-button-hover: var(--button-hover);
+  --color-accent-ink: var(--on-button);
+  --color-accent-ink-hover: var(--on-button-hover);
+  --color-focus: var(--focus-ring);
+  --font-display: var(--font-heading);
+  --font-body: var(--font);
+  --font-num: var(--font-mono);
+
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.25rem;
+  --text-display: clamp(2.5rem, 3vw + 1rem, 3.75rem);
+  --text-statement: clamp(1.75rem, 2.4vw + 0.5rem, 2.75rem);
+  --text-section: clamp(2rem, 2.5vw + 1rem, 3.25rem);
+  --text-title: clamp(1.125rem, 0.6vw + 0.875rem, 1.5rem);
+  --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-micro: 120ms; --dur-short: 220ms;
+  --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px;
+  --sd-chrome: 5.75rem; /* site header plus main's top padding */
+  --sd-radius: var(--radius-sm);
+  --sd-radius-well: var(--radius);
+}
+
+html, body { overflow-x: clip; }
+
+.sd { color: var(--color-ink); font-family: var(--font-body); }
+.sd p { margin: 0; text-wrap: pretty; }
+.sd h1, .sd h2, .sd h3 { margin: 0; font-family: var(--font-display); font-weight: 700; overflow-wrap: break-word; min-width: 0; text-wrap: balance; text-shadow: none; }
+.sd .num { font-family: var(--font-num); font-variant-numeric: tabular-nums; }
+.sd a { color: inherit; text-decoration: none; }
+.sd a:focus-visible, .sd button:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; transition: none; }
+
+/* ---------- Controls ---------- */
+.sd .sd-btn, .sd .sd-btn-quiet {
+  display: inline-flex; align-items: center; min-height: 48px; padding-inline: var(--space-md);
+  border-radius: var(--sd-radius); border: 1px solid var(--color-button);
+  font-family: var(--font-display); font-weight: 700; font-size: var(--text-md); white-space: nowrap;
+  transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+.sd .sd-btn { background: var(--color-button); color: var(--color-accent-ink); }
+.sd .sd-btn:hover { background: var(--color-button-hover); border-color: var(--color-button-hover); color: var(--color-accent-ink-hover); text-decoration: none; }
+.sd .sd-btn-quiet { background: transparent; color: var(--color-ink); border-color: var(--color-rule-strong); }
+.sd .sd-btn-quiet:hover { border-color: var(--color-accent); color: var(--color-accent); text-decoration: none; }
+.sd .sd-btn:active, .sd .sd-btn-quiet:active { transform: translateY(1px); }
+
+.sd .sd-link { color: var(--color-accent); font-weight: 600; white-space: nowrap; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 0.2em; transition: text-decoration-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out); }
+.sd .sd-link:hover { color: var(--color-accent-hover); text-decoration-color: currentColor; }
+.sd .sd-link:active { color: var(--color-ink); }
+
+/* ---------- Hero: the head beside a diagram of the page ---------- */
+.sd-hero {
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-2xl); align-items: center;
+  min-height: calc(100svh - var(--sd-chrome) - var(--space-3xl));
+  padding-block: var(--space-xl);
+}
+.sd-hero h1 { font-size: var(--text-display); line-height: 1.04; letter-spacing: -0.04em; max-width: 12ch; }
+.sd .sd-lead { margin-top: var(--space-lg); font-size: var(--text-lead); line-height: 1.45; color: var(--color-muted); max-width: 34ch; }
+.sd .sd-actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-xl); }
+
+.sd-map { margin: 0; display: grid; gap: var(--space-xl); }
+.sd-map figcaption { font-size: var(--text-sm); color: var(--color-muted); }
+.sd-node {
+  display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-sm);
+  min-height: 112px; padding: var(--space-sm) var(--space-md);
+  background: var(--color-paper-3); border: 1px solid var(--color-rule-strong); border-radius: var(--sd-radius);
+  font-size: var(--text-sm); line-height: 1.35;
+  transition: border-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+.sd .sd-node:hover { border-color: var(--color-accent); color: var(--color-accent); text-decoration: none; }
+.sd .sd-node:active { transform: translateY(1px); }
+.sd-node-name { font-weight: 600; min-width: 0; }
+.sd-node-count { color: var(--color-muted); font-size: var(--text-title); line-height: 1; align-self: flex-end; }
+.sd-node-root { position: relative; justify-self: center; width: min(100%, 20rem); min-height: 64px; flex-direction: row; align-items: center; border-color: var(--color-accent); }
+.sd-node-root::after { content: ""; position: absolute; left: 50%; top: 100%; height: var(--space-xl); border-left: 1px solid var(--color-rule-strong); }
+
+.sd-lanes { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-md); padding-top: var(--space-lg); }
+.sd-lanes::before { content: ""; position: absolute; top: 0; left: calc((100% - 2 * var(--space-md)) / 6); right: calc((100% - 2 * var(--space-md)) / 6); border-top: 1px solid var(--color-rule-strong); }
+.sd-lane { position: relative; display: grid; align-content: start; gap: var(--space-sm); }
+.sd-lane::before { content: ""; position: absolute; left: 50%; bottom: 100%; height: var(--space-lg); border-left: 1px solid var(--color-rule-strong); }
+.sd-lane-head { display: flex; justify-content: space-between; gap: var(--space-xs); padding-bottom: var(--space-xs); border-bottom: 1px solid var(--color-rule); font-family: var(--font-display); font-weight: 700; font-size: var(--text-sm); }
+.sd-lane-nodes { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-sm); }
+
+/* ---------- The latest lesson, set as a statement ---------- */
+.sd-latest { padding: var(--space-2xl); background: var(--color-paper-2); border-radius: var(--sd-radius-well); display: grid; gap: var(--space-lg); }
+.sd-latest-date { font-size: var(--text-sm); color: var(--color-muted); }
+.sd-latest-title { font-size: var(--text-statement); line-height: 1.12; letter-spacing: -0.03em; max-width: 34ch; }
+.sd .sd-latest-title a:hover { color: var(--color-accent); text-decoration: none; }
+.sd-latest-body { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gap-columns); align-items: end; margin-top: var(--space-md); }
+.sd-latest-summary { font-size: var(--text-lead); line-height: 1.5; color: var(--color-muted); max-width: 52ch; }
+.sd-latest-side { display: grid; gap: var(--space-lg); justify-items: start; }
+.sd-facts { display: grid; gap: var(--space-xs); font-size: var(--text-sm); color: var(--color-muted); }
+.sd-tags { display: flex; flex-wrap: wrap; column-gap: var(--space-sm); row-gap: var(--space-2xs); }
+.sd-empty { color: var(--color-muted); }
+
+/* ---------- Earlier lessons as an index ---------- */
+.sd-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-md); margin-bottom: var(--space-xl); }
+.sd-head h2 { font-size: var(--text-section); line-height: 1.08; letter-spacing: -0.035em; max-width: 24ch; }
+
+.sd-more { padding-top: var(--section-gap); }
+.sd-index { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--color-ink); }
+.sd-row { display: grid; grid-template-columns: 8rem minmax(0, 1fr) 13rem; gap: var(--gap-columns); padding-block: var(--space-lg); border-bottom: 1px solid var(--color-rule); }
+.sd-row-date, .sd-row-side { font-size: var(--text-sm); color: var(--color-muted); padding-top: var(--space-2xs); }
+.sd-row-side { display: grid; align-content: start; gap: var(--space-xs); }
+.sd-row-main { display: grid; gap: var(--space-xs); }
+.sd-row-title { font-size: var(--text-title); line-height: 1.3; letter-spacing: -0.02em; max-width: 44ch; }
+.sd .sd-row-title a:hover { color: var(--color-accent); text-decoration: none; }
+.sd-row-summary { color: var(--color-muted); max-width: 65ch; line-height: 1.55; }
+
+/* ---------- Interview rounds behind one tab strip ---------- */
+.sd-rounds { margin-top: var(--section-gap-s); padding-top: var(--space-2xl); padding-bottom: var(--section-gap-s); border-top: 2px solid var(--color-ink); }
+.sd-tabs { display: flex; flex-wrap: wrap; gap: var(--space-2xs); border-bottom: 1px solid var(--color-rule); }
+.sd .sd-tab {
+  display: inline-flex; align-items: center; gap: var(--space-sm); min-height: 48px; padding-inline: var(--space-md);
+  background: transparent; color: var(--color-muted); border: 0; border-radius: var(--sd-radius) var(--sd-radius) 0 0; box-shadow: none;
+  font-family: var(--font-display); font-weight: 700; font-size: var(--text-md); white-space: nowrap; cursor: pointer;
+  transition: color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+}
+.sd .sd-tab:hover { color: var(--color-ink); background: var(--color-paper-2); border: 0; box-shadow: none; }
+.sd .sd-tab:active { background: var(--color-paper-2); color: var(--color-accent); }
+.sd .sd-tab[aria-selected="true"] { color: var(--color-ink); box-shadow: inset 0 -2px 0 var(--color-accent); }
+.sd .sd-tab:disabled { cursor: not-allowed; opacity: 0.5; }
+.sd-tab-count { font-weight: 400; color: var(--color-muted); }
+
+.sd-panel-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-md); padding-block: var(--space-lg); }
+.sd-panel-topic { font-size: var(--text-lead); color: var(--color-muted); max-width: 52ch; }
+
+.sd-questions { list-style: none; margin: 0; padding: 0; counter-reset: q; }
+.sd-q {
+  counter-increment: q; display: grid; grid-template-columns: 3rem minmax(0, 5fr) minmax(0, 5fr) 11rem; gap: var(--space-lg);
+  padding-block: var(--space-lg); border-top: 1px solid var(--color-rule);
+}
+.sd-q::before { content: counter(q, decimal-leading-zero); font-family: var(--font-num); font-variant-numeric: tabular-nums; color: var(--color-muted); font-size: var(--text-sm); padding-top: var(--space-2xs); }
+.sd-q-title { font-size: var(--text-lg); line-height: 1.3; letter-spacing: -0.015em; }
+.sd .sd-q-title a:hover { color: var(--color-accent); text-decoration: none; }
+.sd-q-summary { color: var(--color-muted); line-height: 1.55; }
+.sd .sd-q-cat { font-size: var(--text-sm); color: var(--color-muted); padding-top: var(--space-2xs); text-decoration: underline; text-decoration-color: var(--color-rule); text-underline-offset: 0.2em; transition: color var(--dur-short) var(--ease-out); }
+.sd .sd-q-cat:hover { color: var(--color-accent); text-decoration-color: currentColor; }
+
+/* ---------- Narrow screens ---------- */
+@media (max-width: 60rem) {
+  .sd-hero { grid-template-columns: minmax(0, 1fr); min-height: 0; gap: var(--space-xl); padding-block: var(--space-lg) var(--space-2xl); }
+  .sd-latest { padding: var(--space-xl) var(--space-lg); }
+  .sd-latest-body { grid-template-columns: minmax(0, 1fr); }
+  .sd-row { grid-template-columns: minmax(0, 1fr); gap: var(--space-xs); }
+  .sd-row-date { order: -1; padding-top: 0; }
+  .sd-row-side { padding-top: 0; }
+  .sd-q { grid-template-columns: 2rem minmax(0, 1fr); row-gap: var(--space-xs); }
+  .sd-q > :not(:first-child) { grid-column: 2; }
+  .sd-more { padding-top: var(--space-3xl); }
+}
+@media (max-width: 40rem) {
+  .sd-lanes { grid-template-columns: minmax(0, 1fr); padding-top: 0; }
+  .sd-lanes::before, .sd-lane::before, .sd-node-root::after { display: none; }
+  .sd-node-root { justify-self: stretch; width: 100%; }
+  .sd-map { gap: var(--space-lg); }
+  .sd-tab { flex: 1 1 auto; }
+  .sd .sd-link { white-space: normal; }
+  .sd-node { min-height: 0; flex-direction: row; align-items: center; }
+  .sd-node-count { align-self: center; font-size: var(--text-lg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sd .sd-btn, .sd .sd-btn-quiet, .sd .sd-node, .sd .sd-link, .sd .sd-tab, .sd .sd-q-cat { transition: none; }
+  .sd .sd-btn:active, .sd .sd-btn-quiet:active, .sd .sd-node:active { transform: none; }
+}
