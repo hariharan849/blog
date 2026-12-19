@@ -55,8 +55,11 @@ function fold(line: string) {
   return out.join("\r\n ");
 }
 
-/** An iCalendar feed of every block in the given days. Suggestions show as tentative. */
-export function buildIcs(days: DayPlan[], host: string) {
+/** An all-day event, used for roadmap milestone due dates. */
+export type AllDayEvent = { id: string; date: string; title: string; description?: string };
+
+/** An iCalendar feed of every block in the given days, plus all-day events. Suggestions show as tentative. */
+export function buildIcs(days: DayPlan[], host: string, allDay: AllDayEvent[] = []) {
   const stamp = `${new Date().toISOString().slice(0, 19).replace(/[-:]/g, "")}Z`;
   const lines = [
     "BEGIN:VCALENDAR",
@@ -88,6 +91,21 @@ export function buildIcs(days: DayPlan[], host: string) {
       if (absoluteUrl(b.url)) lines.push(`URL:${absoluteUrl(b.url)}`);
       lines.push("END:VEVENT");
     }
+  }
+  for (const ev of allDay) {
+    const start = ev.date.replace(/-/g, "");
+    const end = new Date(Date.parse(`${ev.date}T00:00:00Z`) + 86400_000).toISOString().slice(0, 10).replace(/-/g, "");
+    lines.push(
+      "BEGIN:VEVENT",
+      `UID:${ev.id}@${host}`,
+      `DTSTAMP:${stamp}`,
+      `DTSTART;VALUE=DATE:${start}`,
+      `DTEND;VALUE=DATE:${end}`,
+      `SUMMARY:${esc(ev.title)}`,
+      "TRANSP:TRANSPARENT",
+    );
+    if (ev.description) lines.push(`DESCRIPTION:${esc(ev.description)}`);
+    lines.push("END:VEVENT");
   }
   lines.push("END:VCALENDAR");
   return lines.map(fold).join("\r\n") + "\r\n";

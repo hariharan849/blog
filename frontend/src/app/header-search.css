@@ -9,11 +9,11 @@
   flex: 1;
   font-size: 1.05rem;
   padding: 0.7rem 1rem;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
 }
 .search-form .button {
   padding: 0.7rem 1.3rem;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   font-weight: 700;
 }
 .search-results {
@@ -43,23 +43,36 @@ mark {
   margin-left: 0.25rem;
 }
 
-/* ---------- Header ---------- */
+/* ---------- Header ----------
+   The header is a raised panel, one step lighter than the page (surface-2 vs bg), so the bar and
+   its tabs read as their own layer on the always-dark site. Neon edge on top, a cyan hairline and a
+   drop shadow underneath. The tabs sit in an inset track; the current tab is a filled cyan chip. */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: var(--header-bg);
-  backdrop-filter: saturate(180%) blur(10px);
-  -webkit-backdrop-filter: saturate(180%) blur(10px);
-  border-top: 2px solid var(--brand-2);
-  border-bottom: 1px solid var(--border);
+  background:
+    linear-gradient(180deg, rgba(34, 211, 238, 0.07), rgba(34, 211, 238, 0) 70%),
+    var(--header-bg);
+  backdrop-filter: saturate(180%) blur(12px);
+  -webkit-backdrop-filter: saturate(180%) blur(12px);
+  border-bottom: 1px solid rgba(34, 211, 238, 0.35);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55), 0 1px 14px rgba(34, 211, 238, 0.12);
+}
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2) 55%, var(--accent));
+  pointer-events: none;
 }
 .header-inner {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 0 1.25rem;
-  min-height: 56px;
+  min-height: 64px;
 }
 .brand {
   display: flex;
@@ -77,15 +90,19 @@ mark {
   place-items: center;
   width: 32px;
   height: 32px;
-  border-radius: 8px;
-  background: linear-gradient(135deg, var(--brand), var(--brand-2));
-  color: #fff;
+  border-radius: var(--radius-sm);
+  background: var(--button);
+  color: var(--on-button);
+  box-shadow: var(--glow);
+  font-family: var(--font-mono);
   font-weight: 800;
   font-size: 0.85rem;
   letter-spacing: 0.02em;
 }
 .brand-name {
-  font-weight: 750;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  letter-spacing: -0.02em;
   font-size: 1.02rem;
   white-space: nowrap;
 }
@@ -93,27 +110,44 @@ mark {
 .nav {
   order: 2;
   display: flex;
-  align-self: stretch;
+  align-items: center;
+  gap: 2px;
   margin-left: auto;
+  padding: 3px;
+  background: rgba(5, 6, 13, 0.6);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
 }
 .nav a {
   display: flex;
   align-items: center;
+  min-height: 32px;
   padding: 0 0.6rem;
-  color: var(--text);
+  border-radius: 3px;
+  color: var(--muted);
   font-weight: 600;
   font-size: 0.93rem;
   white-space: nowrap;
-  border-bottom: 2px solid transparent;
-  margin-bottom: -1px;
+  transition: color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
 }
 .nav a:hover {
-  color: var(--accent);
+  color: var(--text);
+  background: rgba(34, 211, 238, 0.08);
   text-decoration: none;
 }
 .nav a.active {
-  color: var(--accent);
-  border-bottom-color: var(--accent);
+  color: var(--chip-text);
+  background: rgba(34, 211, 238, 0.16);
+  box-shadow: inset 0 0 0 1px rgba(34, 211, 238, 0.55), 0 0 12px rgba(34, 211, 238, 0.18);
+}
+.nav a:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 1px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav a {
+    transition: none;
+  }
 }
 
 /* Search box: same height, radius and border as the site's buttons and inputs. */
@@ -129,13 +163,14 @@ mark {
   height: 38px;
   width: 100%;
   padding: 0 0.85rem 0 2.3rem;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: var(--surface);
+  /* --muted, not --border: a field's edge needs 3:1 against the header. */
+  border: 1px solid var(--muted);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
   font-size: 0.95rem;
 }
 .header-search input:focus {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--focus-ring);
   outline-offset: 0;
   border-color: transparent;
 }
@@ -155,7 +190,7 @@ mark {
   display: inline-flex;
   align-items: center;
   padding: 0 1rem;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   font-size: 0.93rem;
   font-weight: 700;
   flex: none;
@@ -178,16 +213,19 @@ mark {
     order: 5;
     flex-basis: calc(100% + 32px);
     margin: 0 -16px;
-    padding: 0 8px;
+    padding: 6px 12px;
     overflow-x: auto;
     scrollbar-width: none;
+    border: 0;
     border-top: 1px solid var(--border);
+    border-radius: 0;
   }
   .nav::-webkit-scrollbar {
     display: none;
   }
   .nav a {
-    padding: 0.55rem 0.6rem;
+    min-height: 36px;
+    padding: 0 0.7rem;
   }
 }
 @media (max-width: 600px) {
@@ -199,7 +237,7 @@ mark {
   }
   .nav a {
     font-size: 0.9rem;
-    padding: 0.5rem 0.55rem;
+    padding: 0 0.6rem;
   }
 }
 @media (max-width: 380px) {
@@ -211,5 +249,17 @@ mark {
 @media (min-width: 601px) and (max-width: 1180px) {
   .nav {
     justify-content: flex-end;
+  }
+}
+/* Desktop: tighten the search box and menu so all seven items and Subscribe stay on one row. */
+@media (min-width: 1181px) {
+  .header-inner {
+    gap: 0 1rem;
+  }
+  .header-search {
+    flex-basis: 150px;
+  }
+  .nav a {
+    padding: 0 0.5rem;
   }
 }

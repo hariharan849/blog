@@ -98,6 +98,41 @@ paste it later in the /admin inbox. Only the Discord user ids in `DISCORD_ALLOWE
 5. **Installation** → enable User Install, open the install link and add the app to your account.
 6. Run `/add` once: the reply shows your user id. Set it as `DISCORD_ALLOWED_USER_IDS` on Vercel and redeploy.
 
+## Roadmap companion (/admin/companion)
+
+A private companion for the roadmap. Give each goal dated milestones (or press **Add the starter plan**) and it
+works out, every day, which goals are on pace, behind, at risk or gone quiet. It then helps, not just reports:
+
+- **Morning nudge in Slack** (about 7:30 AM IST): today's focus (the next milestone of the most urgent goal),
+  overdue items, todos due, pace per goal and a matching Daily Dose read. It also pencils a 45 minute focus block
+  into `/admin/today`, so it shows up in the calendar feed.
+- **Weekly review in Slack** (Sunday, about 7:30 PM IST): the week's wins, where each goal stands, the next 7 days
+  and one suggestion for the goal that needs attention.
+- **`/companion` in Slack**: `/companion` (status), `list`, `done [n]`, `log <note>`, `block`.
+- Milestone due dates appear as all-day events in the private calendar feed.
+
+Plan, check-ins and alert history live in Upstash Redis (`devtracker:companion:*`), never in this public repo.
+
+Slack setup (one Slack app does both):
+
+1. At https://api.slack.com/apps create an app **from scratch** in your workspace.
+2. **Incoming Webhooks** → turn on → **Add New Webhook to Workspace** → pick the channel you already use
+   (the one with `/link`). Copy the URL into `SLACK_WEBHOOK_URL` on Vercel.
+3. **Slash Commands** → **Create New Command**: command `/companion`, request URL
+   `https://<your site>/api/slack/companion`, hint `[list | done n | log note | block]`. Reinstall the app.
+4. **Basic Information** → copy the **Signing Secret** into `SLACK_SIGNING_SECRET`.
+5. Run `/companion` once: it replies with your Slack user id. Put it in `SLACK_ALLOWED_USER_IDS` and redeploy.
+6. On `/admin/companion`, press **Send a test**.
+
+| Variable | Value |
+|---|---|
+| `SLACK_WEBHOOK_URL` | the incoming webhook URL (`https://hooks.slack.com/...`) |
+| `SLACK_SIGNING_SECRET` | the app's signing secret |
+| `SLACK_ALLOWED_USER_IDS` | your Slack user id (comma-separated for more) |
+
+The cron jobs reuse `CRON_SECRET` and the Upstash integration. On the Vercel Hobby plan a cron runs some time
+within its hour, so the nudge lands between 7:30 and 8:30 AM IST.
+
 ## Personal content to finish
 
 - `src/lib/profile.ts`: fill in `experience` from LinkedIn. The section stays hidden while the list is empty.

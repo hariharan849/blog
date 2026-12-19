@@ -3,6 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 import { renderMarkdown, type TocEntry } from "./posts";
+import { readingMinutes } from "./readingTime";
 
 /**
  * Interview prep questions with written answers, in /content/interview/<slug>.md:
@@ -21,6 +22,7 @@ export const rounds = {
   3: { name: "Round 3", level: "Hardest", topic: "Agents, memory, evals and AI security" },
   4: { name: "System design fundamentals", level: "Core", topic: "Classic system design building blocks, starting with caching" },
   5: { name: "ML and AI system design", level: "Hard", topic: "Recommendation systems and end-to-end AI product design" },
+  6: { name: "ML breadth and coding", level: "Medium to hard", topic: "LLM training, generative models, classic ML and ML coding" },
 } as const;
 
 export type RoundId = keyof typeof rounds;
@@ -33,6 +35,7 @@ export type Question = {
   category: string;
   categorySlug: string;
   summary: string;
+  readingMinutes: number;
 };
 
 export type Answer = Question & { html: string; toc: TocEntry[] };
@@ -64,6 +67,7 @@ function load(): Answer[] {
         category,
         categorySlug: categorySlug(category),
         summary: String(data.summary ?? ""),
+        readingMinutes: readingMinutes(content),
         ...renderMarkdown(content),
       };
     })

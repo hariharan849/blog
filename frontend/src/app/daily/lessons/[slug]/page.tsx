@@ -34,7 +34,7 @@ export default async function LessonPage({ params }: Props) {
 
   return (
     <article className="narrow">
-      <ReadingProgress />
+      <ReadingProgress minutes={lesson.readingMinutes} />
       <header className="hero">
         <p className="eyebrow">
           <Link href="/daily/lessons">Daily lesson</Link>

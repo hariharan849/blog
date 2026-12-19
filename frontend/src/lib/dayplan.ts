@@ -131,7 +131,7 @@ const STOP = new Set(
     " ",
   ),
 );
-const words = (s: string) =>
+export const words = (s: string) =>
   new Set(
     s
       .toLowerCase()
@@ -139,7 +139,7 @@ const words = (s: string) =>
       .filter((w) => w.length > 2 && !STOP.has(w))
       .map((w) => (w.length > 4 && w.endsWith("s") ? w.slice(0, -1) : w)),
   );
-const overlap = (a: Set<string>, b: Set<string>) => [...a].filter((w) => b.has(w));
+export const overlap = (a: Set<string>, b: Set<string>) => [...a].filter((w) => b.has(w));
 
 const roundTo15 = (m: number) => Math.min(60, Math.max(15, Math.ceil(m / 15) * 15));
 

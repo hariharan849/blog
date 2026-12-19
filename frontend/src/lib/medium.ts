@@ -1,5 +1,6 @@
 import "server-only";
 import { profile } from "./profile";
+import { minutesForWords } from "./readingTime";
 
 /** One of hari's own articles, read from their Medium RSS feed. */
 export type Article = {
@@ -78,7 +79,7 @@ export function parseMediumFeed(xml: string): Article[] {
       tags: [...item.matchAll(/<category>(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?<\/category>/g)].map(([, c]) =>
         decode(c.trim()),
       ),
-      readingMinutes: Math.max(1, Math.round(words / 220)),
+      readingMinutes: minutesForWords(words),
     };
   });
 }

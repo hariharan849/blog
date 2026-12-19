@@ -1,19 +1,19 @@
 /*
  * Syntax colours for code blocks in posts and lessons (highlight.js classes,
- * added at build time in src/lib/posts.ts). Code blocks keep the dark navy
+ * added at build time in src/lib/posts.ts). Code blocks keep the dark --code-bg
  * background in both light and dark mode, so one palette serves both.
  */
 .prose pre code.hljs {
   display: block;
   background: transparent;
-  color: #e6edf1;
+  color: var(--code-text);
   padding: 0;
   font-size: 0.88em;
   line-height: 1.55;
 }
 .hljs-comment,
 .hljs-quote {
-  color: #8b9bb8;
+  color: var(--code-comment);
   font-style: italic;
 }
 .hljs-keyword,
@@ -21,29 +21,29 @@
 .hljs-literal,
 .hljs-doctag,
 .hljs-meta .hljs-keyword {
-  color: #93c5fd;
+  color: var(--code-keyword);
 }
 .hljs-string,
 .hljs-regexp,
 .hljs-addition,
 .hljs-meta .hljs-string {
-  color: #a5e8b8;
+  color: var(--code-string);
 }
 .hljs-number,
 .hljs-symbol,
 .hljs-bullet,
 .hljs-variable.constant_ {
-  color: #fbbf77;
+  color: var(--code-number);
 }
 .hljs-title,
 .hljs-title.function_,
 .hljs-section {
-  color: #c4b5fd;
+  color: var(--code-title);
 }
 .hljs-title.class_,
 .hljs-type,
 .hljs-built_in {
-  color: #7dd3fc;
+  color: var(--code-built-in);
 }
 .hljs-attr,
 .hljs-attribute,
@@ -51,19 +51,19 @@
 .hljs-variable,
 .hljs-template-variable,
 .hljs-params {
-  color: #e6edf1;
+  color: var(--code-text);
 }
 .hljs-name,
 .hljs-tag,
 .hljs-selector-class,
 .hljs-selector-id {
-  color: #7dd3fc;
+  color: var(--code-built-in);
 }
 .hljs-meta {
-  color: #fca5a5;
+  color: var(--code-deletion);
 }
 .hljs-deletion {
-  color: #fca5a5;
+  color: var(--code-deletion);
 }
 .hljs-emphasis {
   font-style: italic;

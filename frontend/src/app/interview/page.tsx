@@ -6,7 +6,7 @@ import CategoryChips from "@/components/CategoryChips";
 export const metadata: Metadata = {
   title: "Interview Prep",
   description:
-    "AI engineering interview questions with written answers: LLM internals and RAG, AI system design at scale, agents, evals and AI security, plus system design fundamentals and ML system design.",
+    "AI engineering interview questions with written answers: LLM internals and RAG, AI system design at scale, agents, evals and AI security, plus system design fundamentals, ML system design, and ML breadth and coding.",
 };
 
 export default function InterviewPage() {

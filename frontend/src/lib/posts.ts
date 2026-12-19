@@ -6,6 +6,7 @@ import { Marked } from "marked";
 import { markedHighlight } from "marked-highlight";
 import hljs from "highlight.js/lib/common";
 import { topicOf, type TopicId } from "./topics";
+import { readingMinutes } from "./readingTime";
 
 /** Markdown renderer with syntax highlighting for fenced code blocks (done at build time, no client JS). */
 const marked = new Marked(
@@ -101,7 +102,6 @@ function read(dir: string, file: string, lesson = false): Post {
   const slug = file.replace(/\.mdx?$/, "");
   const raw = fs.readFileSync(path.join(dir, file), "utf8");
   const { data, content } = matter(raw);
-  const words = content.split(/\s+/).filter(Boolean).length;
   const tags = Array.isArray(data.tags) ? data.tags.map((t: unknown) => String(t).toLowerCase()) : [];
   return {
     slug,
@@ -110,7 +110,7 @@ function read(dir: string, file: string, lesson = false): Post {
     summary: String(data.summary ?? ""),
     tags,
     draft: Boolean(data.draft),
-    readingMinutes: Math.max(1, Math.round(words / 220)),
+    readingMinutes: readingMinutes(content),
     ...(data.youtube_id ? { youtubeId: String(data.youtube_id) } : {}),
     ...(data.source_url ? { sourceUrl: String(data.source_url) } : {}),
     ...sourceInfo(data, content),

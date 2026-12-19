@@ -1,5 +1,41 @@
 {
   "items": {
+    "github:alirezadir/aimlinterviews/genai-llm-system-design": {
+      "at": "2026-12-18T10:31:27+00:00",
+      "file": "2026-12-18-genai-and-llm-system-design-the-checklist-interviewers-use.md",
+      "status": "published",
+      "title": "AIMLInterviews: GenAI / LLM System Design (2026)"
+    },
+    "github:alirezadir/aimlinterviews/mlsd-formula": {
+      "at": "2026-12-18T10:31:27+00:00",
+      "file": "2026-12-18-the-9-step-ml-system-design-formula-with-the-metrics-and.md",
+      "status": "published",
+      "title": "AIMLInterviews: The 9-Step ML System Design Formula"
+    },
+    "github:alirezadir/aimlinterviews/ranking-integrity": {
+      "at": "2026-12-18T10:31:27+00:00",
+      "file": "2026-12-18-designing-ranking-and-integrity-systems-news-feed-ads-click.md",
+      "status": "published",
+      "title": "AIMLInterviews: news feed, ads click prediction and harmful content designs"
+    },
+    "github:alirezadir/aimlinterviews/recommendation-systems": {
+      "at": "2026-12-18T10:31:27+00:00",
+      "file": "2026-12-18-designing-recommendation-systems-video-people-you-may-know.md",
+      "status": "published",
+      "title": "AIMLInterviews: video, people-you-may-know and event recommendation designs"
+    },
+    "github:alirezadir/aimlinterviews/search-systems": {
+      "at": "2026-12-18T10:31:27+00:00",
+      "file": "2026-12-18-designing-search-systems-product-search-image-search-and.md",
+      "status": "published",
+      "title": "AIMLInterviews: text, image and multimodal video search designs"
+    },
+    "github:alirezadir/aimlinterviews/self-driving": {
+      "at": "2026-12-18T10:31:27+00:00",
+      "file": "2026-12-18-ml-system-design-for-self-driving-the-perception-to-control.md",
+      "status": "published",
+      "title": "AIMLInterviews: self-driving cars and pedestrian jaywalking prediction"
+    },
     "github:google/elephant-goldfish-model": {
       "at": "2026-12-18T08:06:14+00:00",
       "file": "2026-12-18-design-with-an-elephant-review-with-a-goldfish-the.md",
@@ -59,6 +95,12 @@
       "file": "2026-12-18-ten-developer-tools-that-make-coding-agents-more-useful.md",
       "status": "published",
       "title": "10 AI DevTools You'll Wish You Discovered Earlier"
+    },
+    "web:https://www.systemdesignhandbook.com/guides/ai-system-design": {
+      "at": "2026-12-18T10:25:56+00:00",
+      "file": "2026-12-18-ai-system-design-end-to-end-data-model-and-serving-layers.md",
+      "status": "published",
+      "title": "AI System Design: A Complete Guide (2027)"
     },
     "web:https://www.theneuralmaze.com/p/a-practical-guide-to-context-compaction": {
       "at": "2026-11-27T19:45:39+00:00",
