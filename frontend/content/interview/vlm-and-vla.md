@@ -48,6 +48,8 @@ Design choices:
 - *Why CLIP or SigLIP encoders?* They are already aligned with text, so the projector has less to learn.
 - *How do you evaluate a VLM?* Task benchmarks (VQA, document and chart understanding, OCR) plus hallucination-specific tests and human review on your own images.
 
-## Further reading
+## Credits and further reading
+
+This answer draws on the sources below. Credit for the original ideas goes to their authors.
 
 - [ML fundamentals: VLMs and VLAs](https://github.com/alirezadir/AIMLInterviews/blob/main/src/ml-fundamental.md) (AIMLInterviews)

@@ -46,7 +46,9 @@ Low hit ratio usually means: TTL too short, cache too small (evicting useful key
 4. How is it invalidated, and what happens when the cache is down?
 5. How big is the working set, and what is the eviction policy?
 
-## Further reading
+## Credits and further reading
+
+This answer draws on the sources below. Credit for the original ideas goes to their authors.
 
 - [Cache layer architecture guide](https://redis.io/blog/cache-layer-architecture-guide/) (Redis)
 - [Caching guidance](https://learn.microsoft.com/en-us/azure/architecture/best-practices/caching) (Azure Architecture Center)

@@ -56,7 +56,9 @@ def get_with_lock(key, load, ttl=300):
 - Cache them in process for a second or two.
 - Split one key into `key#1 … key#N` copies and read a random one.
 
-## Further reading
+## Credits and further reading
+
+This answer draws on the sources below. Credit for the original ideas goes to their authors.
 
 - [Cache layer architecture guide](https://redis.io/blog/cache-layer-architecture-guide/) (Redis)
 - [Redis caching patterns interview questions](https://vibhuagwl.github.io/vibhu-tech-blog/redis-interview/redis-caching-patterns-interview/)

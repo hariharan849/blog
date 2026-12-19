@@ -52,7 +52,7 @@ export default async function CompanionPage() {
         <h1>Roadmap companion</h1>
         <p className="muted">
           Private. Break each <Link href="/admin/roadmap">roadmap goal</Link> into dated milestones and the companion
-          keeps watch: a Slack nudge every morning with today&apos;s focus, a review every Sunday evening, and a
+          keeps watch: a Discord nudge every morning with today&apos;s focus, a review every Sunday evening, and a
           heads-up when a goal falls behind or goes quiet.
         </p>
         {!kvConfigured && (
@@ -83,7 +83,7 @@ export default async function CompanionPage() {
               : null
           }
           canStart={canStart}
-          slackReady={alertsConfigured}
+          alertsReady={alertsConfigured}
         />
       )}
     </div>

@@ -52,7 +52,9 @@ Why delete instead of set on write? Two concurrent writers can set the cache in 
 - Write-through needs a plan for partial failure (database succeeded, cache failed): delete the key or let the TTL fix it.
 - Write-behind needs ordering, retries and monitoring of the flush queue.
 
-## Further reading
+## Credits and further reading
+
+This answer draws on the sources below. Credit for the original ideas goes to their authors.
 
 - [Cache-aside](https://redis.io/docs/latest/develop/use-cases/cache-aside/) (Redis docs)
 - [Redis caching patterns interview questions](https://vibhuagwl.github.io/vibhu-tech-blog/redis-interview/redis-caching-patterns-interview/)

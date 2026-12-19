@@ -39,6 +39,8 @@ In production today, generative retrieval mostly runs as **an additional channel
 - *Medoid versus centroid?* A centroid can sit between clusters; a medoid is an actual engaged item, so it always lands in a real region.
 - *PQ versus RQ semantic IDs?* PQ splits a vector into independent parallel parts; residual quantisation is hierarchical, which is what makes prefixes meaningful.
 
-## Further reading
+## Credits and further reading
+
+This answer draws on the sources below. Credit for the original ideas goes to their authors.
 
 - [Recommendation Systems, Part 1: retrieval and candidate generation](https://github.com/jyotipmahes/ML-Interview-Prep/blob/main/System_Design/01_Recommendation_Systems/Part_1_Retrieval_and_Candidate_Generation.md) (ML Interview Prep on GitHub)

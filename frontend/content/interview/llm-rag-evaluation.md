@@ -47,6 +47,8 @@ Reading the triad: low context relevance means fix retrieval; good context but l
 - Only measuring the final answer, so you cannot tell retrieval failures from generation failures.
 - Trusting a judge you never compared with humans.
 
-## Further reading
+## Credits and further reading
+
+This answer draws on the sources below. Credit for the original ideas goes to their authors.
 
 - [ML fundamentals: generative model evaluation](https://github.com/alirezadir/AIMLInterviews/blob/main/src/ml-fundamental.md) (AIMLInterviews)

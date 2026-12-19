@@ -65,6 +65,8 @@ Edge cases interviewers check: temperature 0, ties at the k-th logit, always kee
 
 Reasoning models spend more tokens thinking before answering. Related techniques: **self-consistency** (sample several chains and take the majority answer) and **best-of-n** with a verifier or reward model.
 
-## Further reading
+## Credits and further reading
+
+This answer draws on the sources below. Credit for the original ideas goes to their authors.
 
 - [ML coding: temperature, top-k and top-p sampling](https://github.com/alirezadir/AIMLInterviews/blob/main/src/MLC/ml-coding.md) (AIMLInterviews)

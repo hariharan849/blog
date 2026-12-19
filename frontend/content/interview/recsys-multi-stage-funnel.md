@@ -55,6 +55,8 @@ Even spread across many GPUs, that is impossible. Cheap models must narrow the f
 - Describing one model that "ranks everything".
 - Optimising clicks alone, which rewards clickbait. Use satisfied engagement (long dwell, completion, purchase).
 
-## Further reading
+## Credits and further reading
+
+This answer draws on the sources below. Credit for the original ideas goes to their authors.
 
 - [Recommendation Systems, Part 1: retrieval and candidate generation](https://github.com/jyotipmahes/ML-Interview-Prep/blob/main/System_Design/01_Recommendation_Systems/Part_1_Retrieval_and_Candidate_Generation.md) (ML Interview Prep on GitHub)

@@ -57,6 +57,8 @@ Straighter paths need fewer integration steps; "rectified flow" re-straightens p
 
 Fewer-step samplers, distillation (consistency models, few-step students), caching transformer features across steps, and lower precision.
 
-## Further reading
+## Credits and further reading
+
+This answer draws on the sources below. Credit for the original ideas goes to their authors.
 
 - [ML fundamentals: multimodal and generative AI](https://github.com/alirezadir/AIMLInterviews/blob/main/src/ml-fundamental.md) (AIMLInterviews)

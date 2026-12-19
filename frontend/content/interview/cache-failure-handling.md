@@ -45,7 +45,9 @@ A cache outage often becomes a **database** outage, because the database was siz
 - Ramp traffic up gradually.
 - Seeding a large cache puts heavy load on the source, so throttle it.
 
-## Further reading
+## Credits and further reading
+
+This answer draws on the sources below. Credit for the original ideas goes to their authors.
 
 - [Redis caching patterns interview questions](https://vibhuagwl.github.io/vibhu-tech-blog/redis-interview/redis-caching-patterns-interview/)
 - [Caching guidance](https://learn.microsoft.com/en-us/azure/architecture/best-practices/caching) (Azure Architecture Center)

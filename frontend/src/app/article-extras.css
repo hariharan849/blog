@@ -113,3 +113,43 @@
   font-size: 1.25rem;
   margin: 0 0 0.9rem;
 }
+
+/* ---------- Credit to the original source (lessons) ---------- */
+.source-credit-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.75rem;
+  margin: 1rem 0 0;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--brand-2);
+  border-radius: var(--radius);
+  background: var(--surface);
+  font-size: 0.95rem;
+}
+.source-credit-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-label);
+  color: var(--muted);
+}
+.source-credit-bottom {
+  margin: 2.5rem 0 1.5rem;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--brand-2);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.source-credit-bottom h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.15rem;
+}
+.source-credit-bottom p {
+  margin: 0 0 1rem;
+}
+.source-credit a:not(.button) {
+  overflow-wrap: anywhere;
+}

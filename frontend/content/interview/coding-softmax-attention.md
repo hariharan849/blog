@@ -61,7 +61,9 @@ assert np.allclose(w[:, 0, 1:], 0.0)                          # first token sees
 - **Multi-head**: reshape `(B, T, H·d)` to `(B, H, T, d)`, run the same function, reshape back.
 - **Gradient of softmax + cross-entropy** with respect to logits is simply `softmax − one_hot`, which is why frameworks fuse them.
 
-## Further reading
+## Credits and further reading
+
+This answer draws on the sources below. Credit for the original ideas goes to their authors.
 
 - [ML coding problems](https://github.com/alirezadir/AIMLInterviews/blob/main/src/MLC/ml-coding.md) (AIMLInterviews)
 - Related: [Self-attention and why it scales quadratically](/interview/self-attention-quadratic)

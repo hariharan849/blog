@@ -39,8 +39,10 @@ export type PostMeta = {
   sourceAuthor?: string;
   /** Lessons only: the title of the source the lesson was written from. */
   sourceTitle?: string;
-  /** Lessons only: link to the source the lesson was written from. */
+  /** Lessons only: link to the original article, video or repository. */
   sourceUrl?: string;
+  /** Lessons only: what the original is (article, video or repo). */
+  sourceType?: "article" | "video" | "repo";
   /** Lessons only: the Daily Dose topic tab (see lib/topics.ts). */
   topic?: TopicId;
   title: string;
@@ -91,12 +93,25 @@ function toDate(value: unknown): string {
 /** Older lessons have no source_author/source_title; fall back to their credit line. */
 const CREDIT_RE = /^\*Lesson from the (?:video|article) \[([^\]]+)\]\([^)]*\)(?: by (.+?))?\.\*\s*$/m;
 
-function sourceInfo(data: Record<string, unknown>, content: string): { sourceAuthor?: string; sourceTitle?: string } {
+function sourceInfo(
+  data: Record<string, unknown>,
+  content: string,
+): Pick<PostMeta, "sourceAuthor" | "sourceTitle" | "sourceUrl" | "sourceType"> {
   const credit = content.match(CREDIT_RE);
   const author = String(data.source_author ?? credit?.[2] ?? "").trim();
   const title = String(data.source_title ?? credit?.[1] ?? "").trim();
-  return { ...(author ? { sourceAuthor: author } : {}), ...(title ? { sourceTitle: title } : {}) };
+  const url = String(data.source_url ?? "").trim();
+  const type = String(data.source_type ?? "").trim();
+  return {
+    ...(author ? { sourceAuthor: author } : {}),
+    ...(title ? { sourceTitle: title } : {}),
+    ...(/^https?:\/\//.test(url) ? { sourceUrl: url } : {}),
+    ...(type === "article" || type === "video" || type === "repo" ? { sourceType: type } : {}),
+  };
 }
+
+/** The one-line italic credit that make_lesson.py puts above every lesson body. */
+const CREDIT_LINE_RE = /^\s*\*(?:Lesson from the (?:video|article)|Architecture notes on the GitHub repository) \[.*\.\*[ \t]*\n/;
 
 function read(dir: string, file: string, lesson = false): Post {
   const slug = file.replace(/\.mdx?$/, "");
@@ -112,10 +127,14 @@ function read(dir: string, file: string, lesson = false): Post {
     draft: Boolean(data.draft),
     readingMinutes: readingMinutes(content),
     ...(data.youtube_id ? { youtubeId: String(data.youtube_id) } : {}),
-    ...(data.source_url ? { sourceUrl: String(data.source_url) } : {}),
     ...sourceInfo(data, content),
     ...(lesson ? { topic: topicOf(data.topic, tags) } : {}),
-    ...withHeadingIds(marked.parse(content, { async: false }) as string),
+    // Lessons with a source link get a full credit card on the page, so drop the duplicate italic line.
+    ...withHeadingIds(
+      marked.parse(lesson && data.source_url ? content.replace(CREDIT_LINE_RE, "") : content, {
+        async: false,
+      }) as string,
+    ),
   };
 }
 
