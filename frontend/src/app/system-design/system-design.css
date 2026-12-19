@@ -1,5 +1,5 @@
 /* Hallmark · shape: index-first · genre: editorial · theme: brand (Cyberpunk tokens from globals.css) · redesign: full · job: read
- * paper: var(--bg) · accent: var(--accent) · display: JetBrains Mono · body: IBM Plex Sans · hero: Index (/system-design) · nav: kept · footer: kept · signature: a system diagram of the page's own rounds and categories, each box a live link
+ * paper: var(--bg) · accent: var(--accent) · display: JetBrains Mono · body: IBM Plex Sans · surface: always dark · hero: Index (/system-design) · nav: kept · footer: kept · signature: a system diagram of the page's own rounds and categories, each box a live link
  * axes: tinted/mono/neon-cyan · posture: Restrained · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: P, the content is the owner's list, so the argument is carried by the diagram: system design shown as a system */
 /* Hallmark · reworded "How real systems are built, and how to explain them" to "How real systems are built" · 58 names a ten word head */
@@ -11,7 +11,51 @@
 /* Hallmark · dismissed 77 · the four sections sit inside one route wrapper inside the site's shared main, so the count sees one */
 /* Hallmark · dropped the per card topic badge and the repeated "Read the lesson" links on earlier lessons · each pointed where the title or "See all 9 lessons" already points */
 
-/* Theme block: the route's tokens, mapped onto the site's semantic tokens so light and dark both follow. */
+/* Always dark (hari, 2026-12-19): while this page is open, the site's tokens take their dark values in
+   both colour schemes, so the header, page and footer all match. The values live once in globals.css (--dark-*). */
+:root:has(.sd) {
+  color-scheme: dark;
+  --bg: var(--dark-bg);
+  --surface: var(--dark-surface);
+  --surface-2: var(--dark-surface-2);
+  --text: var(--dark-text);
+  --muted: var(--dark-muted);
+  --border: var(--dark-border);
+  --border-strong: var(--dark-border-strong);
+  --brand: var(--dark-brand);
+  --brand-2: var(--dark-brand-2);
+  --accent: var(--dark-accent);
+  --accent-hover: var(--dark-accent-hover);
+  --accent-2: var(--dark-accent-2);
+  --accent-3: var(--dark-accent-3);
+  --highlight: var(--dark-highlight);
+  --button: var(--dark-button);
+  --button-hover: var(--dark-button-hover);
+  --on-button: var(--dark-on-button);
+  --on-button-hover: var(--dark-on-button-hover);
+  --danger: var(--dark-danger);
+  --success: var(--dark-success);
+  --shadow: var(--dark-shadow);
+  --shadow-hover: var(--dark-shadow-hover);
+  --glow: var(--dark-glow);
+  --text-glow: var(--dark-text-glow);
+  --focus-ring: var(--dark-focus-ring);
+  --header-bg: var(--dark-header-bg);
+  --chip-bg: var(--dark-chip-bg);
+  --chip-text: var(--dark-chip-text);
+  --hero-bg: var(--dark-hero-bg);
+  --hero-glow: var(--dark-hero-glow);
+  --grid-line: var(--dark-grid-line);
+  --scanline-opacity: var(--dark-scanline-opacity);
+  --cat-1: var(--dark-cat-1);
+  --cat-2: var(--dark-cat-2);
+  --cat-3: var(--dark-cat-3);
+  --cat-4: var(--dark-cat-4);
+  --cat-5: var(--dark-cat-5);
+  --cat-6: var(--dark-cat-6);
+}
+
+/* Theme block: the route's tokens, mapped onto the site's semantic tokens (dark on this page, see above). */
 .sd {
   --color-paper: var(--bg);
   --color-paper-2: var(--surface-2);
