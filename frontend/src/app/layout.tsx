@@ -15,6 +15,7 @@ import "./article-extras.css";
 import "./pagination.css";
 import "./roadmap.css";
 import "./day-plan.css";
+import "./companion.css";
 import "./interview.css";
 import "./site-style.css";
 import "./activity.css";
