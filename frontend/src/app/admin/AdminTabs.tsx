@@ -6,6 +6,7 @@ const TABS = [
   { href: "/admin/roadmap", label: "Roadmap" },
   { href: "/admin/todos", label: "Todos" },
   { href: "/admin/progress", label: "Weekly updates" },
+  { href: "/admin/activity", label: "Activity" },
 ];
 
 export default function AdminTabs({ current }: { current: string }) {

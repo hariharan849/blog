@@ -2,8 +2,12 @@
 
 import { useEffect, useState } from "react";
 
-/** Thin bar along the top of the window that fills as the reader scrolls through the article. */
-export default function ReadingProgress({ target = "article" }: { target?: string }) {
+/**
+ * Thin bar along the top of the window that fills as the reader scrolls through
+ * the article. With `minutes` (the estimated read time), a small pill in the
+ * corner also shows how much reading is left.
+ */
+export default function ReadingProgress({ target = "article", minutes }: { target?: string; minutes?: number }) {
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
@@ -29,9 +33,19 @@ export default function ReadingProgress({ target = "article" }: { target?: strin
     };
   }, [target]);
 
+  const left = minutes ? Math.ceil(minutes * (1 - progress)) : 0;
+  const showLeft = Boolean(minutes) && progress > 0.03 && progress < 0.98;
+
   return (
-    <div className="reading-progress" aria-hidden="true">
-      <div className="reading-progress-bar" style={{ transform: `scaleX(${progress})` }} />
-    </div>
+    <>
+      <div className="reading-progress" aria-hidden="true">
+        <div className="reading-progress-bar" style={{ transform: `scaleX(${progress})` }} />
+      </div>
+      {minutes ? (
+        <p className="reading-left" data-show={showLeft} aria-hidden="true">
+          {left <= 1 ? "Under a minute left" : `${left} min left`}
+        </p>
+      ) : null}
+    </>
   );
 }

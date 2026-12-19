@@ -3,6 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 import { renderMarkdown, type TocEntry } from "./posts";
+import { readingMinutes } from "./readingTime";
 
 /**
  * Interview prep questions with written answers, in /content/interview/<slug>.md:
@@ -34,6 +35,7 @@ export type Question = {
   category: string;
   categorySlug: string;
   summary: string;
+  readingMinutes: number;
 };
 
 export type Answer = Question & { html: string; toc: TocEntry[] };
@@ -65,6 +67,7 @@ function load(): Answer[] {
         category,
         categorySlug: categorySlug(category),
         summary: String(data.summary ?? ""),
+        readingMinutes: readingMinutes(content),
         ...renderMarkdown(content),
       };
     })

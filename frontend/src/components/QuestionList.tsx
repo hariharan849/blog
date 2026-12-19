@@ -13,6 +13,7 @@ export default function QuestionList({ questions, showRound = false }: { questio
               <Link href={`/interview/category/${q.categorySlug}`} className="badge badge-muted">
                 {q.category}
               </Link>
+              <span className="iq-read">{q.readingMinutes} min read</span>
             </p>
             <h3 className="iq-title">
               <Link href={`/interview/${q.slug}`}>{q.title}</Link>
