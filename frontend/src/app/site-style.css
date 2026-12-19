@@ -1,0 +1,124 @@
+/* =====================================================================
+   One style for every page (hari, 2026-12-19): the inner pages take the
+   look of the System Design page. Flat surfaces with a plain rule instead
+   of neon glows, big tight headings without a glow, page heads sitting on
+   the page instead of a gradient band, and labels in sentence case instead
+   of tracked capitals. Scoped to `main` so the shared header and footer stay
+   as they are; the landing page (.lp) keeps its own design.
+   ===================================================================== */
+
+.main:not(:has(.lp)) {
+  --shadow: none;
+  --shadow-hover: 0 0 0 1px var(--accent);
+  --glow: none;
+  --text-glow: none;
+  --page-display: clamp(2.5rem, 3vw + 1rem, 3.75rem);
+  --page-section: clamp(1.5rem, 1.4vw + 1rem, 2.25rem);
+  --page-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
+  --page-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ---------- Page heads: on the page, not in a band ---------- */
+.main:not(:has(.lp)) > .hero {
+  background: none;
+  border-bottom: 0;
+  padding-top: 3rem;
+  padding-bottom: 2.5rem;
+  margin-bottom: 1.5rem;
+}
+.main:not(:has(.lp)) h1 {
+  text-shadow: none;
+  overflow-wrap: break-word;
+  min-width: 0;
+  text-wrap: balance;
+}
+.main:not(:has(.lp)) > .hero h1 {
+  font-size: var(--page-display);
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  max-width: 22ch;
+  margin-bottom: 0;
+}
+.main:not(:has(.lp)) > .hero > h1 + p {
+  margin-top: 1.5rem;
+  font-size: var(--page-lead);
+  line-height: 1.45;
+  color: var(--muted);
+  max-width: 52ch;
+}
+
+/* Section heads: bigger and tighter, no glowing bar. */
+.main:not(:has(.lp)) .section-title {
+  font-size: var(--page-section);
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+  padding-left: 0;
+}
+.main:not(:has(.lp)) .section-title::before {
+  display: none;
+}
+.main:not(:has(.lp)) .section-head {
+  border-bottom-color: var(--text);
+}
+
+/* ---------- Labels: sentence case, untracked ---------- */
+.main:not(:has(.lp)) :is(.eyebrow, .banner-eyebrow, .kicker, .cover-label, .card-header, .filter-label, .stack-strip-label, .related-kind) {
+  text-transform: none;
+  letter-spacing: normal;
+  font-family: var(--font);
+}
+.main:not(:has(.lp)) :is(.eyebrow, .banner-eyebrow) {
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+.main:not(:has(.lp)) .card-header {
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+/* ---------- Surfaces: one plain rule, accent on hover ---------- */
+.main:not(:has(.lp)) :is(.tile, .project-card) {
+  border-top: 1px solid var(--border);
+}
+.main:not(:has(.lp)) :is(.tile, .row-card, .post-card, .related-card):hover {
+  transform: none;
+  border-color: var(--accent);
+}
+.main:not(:has(.lp)) .card {
+  transition: border-color 0.22s var(--page-ease);
+}
+.main:not(:has(.lp)) .subscribe {
+  background: var(--surface-2);
+  box-shadow: none;
+  border: 0;
+}
+.main:not(:has(.lp)) .cover-title {
+  text-shadow: none;
+}
+
+/* Filter chips: outlined, filled only when chosen. */
+.main:not(:has(.lp)) .chip {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  font-family: var(--font);
+}
+.main:not(:has(.lp)) .chip:hover {
+  background: transparent;
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.main:not(:has(.lp)) .chip-active,
+.main:not(:has(.lp)) .chip-active:hover {
+  background: var(--button);
+  color: var(--on-button);
+  border-color: var(--button);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .main:not(:has(.lp)) .card {
+    transition: none;
+  }
+}
