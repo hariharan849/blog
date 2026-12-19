@@ -13,7 +13,7 @@ import {
 } from "./dayplan";
 import { SITE_URL } from "./format";
 import { kv, KEY_PREFIX } from "./kv";
-import { sendAlert, slackEscape } from "./notify";
+import { mdEscape, sendAlert } from "./notify";
 import { getLessons } from "./posts";
 import { getRoadmap, type Goal } from "./roadmap";
 import { getTodos, type Todo } from "./todos";
@@ -36,7 +36,7 @@ export * from "./companionTypes";
  * private plan of dated milestones. Every morning the companion works out
  * which goals are on pace, behind or have gone quiet, and pushes a short
  * nudge with today's focus; every Sunday evening it sends a weekly review.
- * Alerts go out through lib/notify.ts and are kept here for /admin/companion.
+ * Alerts go to Discord through lib/notify.ts and are kept here for /admin/companion.
  */
 
 const PLAN_KEY = `${KEY_PREFIX}companion:plan`;
@@ -180,6 +180,9 @@ function goalReport(
   const dated = milestones.filter((m) => m.due);
   if (dated.length) {
     expected = Math.round((dated.filter((m) => m.due! <= today).length / milestones.length) * 100);
+  } else if (goal.status === "planned" && !milestones.length) {
+    // Not planned in detail yet: nothing to be behind on.
+    expected = 0;
   } else {
     const from = [q?.start, startedOn].filter(Boolean).sort().pop() ?? today;
     const span = Math.max(1, dayDiff(from, targetDate));
@@ -348,7 +351,7 @@ export async function blockFocusTime(r: CompanionReport, opts: { confirmed?: boo
   return start;
 }
 
-// ---------- messages (Slack mrkdwn) ----------
+// ---------- messages (Discord markdown) ----------
 
 const DOT: Record<Health, string> = {
   "at-risk": "🔴",
@@ -367,10 +370,10 @@ const fmt = (d: string) =>
     month: "short",
     timeZone: "UTC",
   });
-/** Shortens and escapes user text for Slack. */
-const t = (s: string, n = 70) => slackEscape(s.length > n ? `${s.slice(0, n - 1)}…` : s);
+/** Shortens and escapes user text for Discord. */
+const t = (s: string, n = 70) => mdEscape(s.length > n ? `${s.slice(0, n - 1)}…` : s);
 const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? "" : "s"}`;
-const link = (path: string, label: string) => `<${path.startsWith("/") ? `${SITE_URL}${path}` : path}|${t(label)}>`;
+const link = (path: string, label: string) => `[${t(label)}](${path.startsWith("/") ? `${SITE_URL}${path}` : path})`;
 export const COMPANION_URL = `${SITE_URL}/admin/companion`;
 
 export async function composeDaily(r: CompanionReport, focusStart?: string | null) {
@@ -378,7 +381,7 @@ export async function composeDaily(r: CompanionReport, focusStart?: string | nul
   const lines: string[] = [];
   const focus = todaysFocus(r);
   if (focus) {
-    lines.push(`🎯 *Today's focus:* ${t(focus.text)}`);
+    lines.push(`🎯 **Today's focus:** ${t(focus.text)}`);
     lines.push(
       `for _${t(focus.goal.title, 50)}_${focus.due ? `, ${focus.due < r.today ? "was due" : "due"} ${fmt(focus.due)}` : ""}${focusStart ? `. I pencilled in ${FOCUS_MINUTES} min at ${focusStart} IST on your Today page.` : ""}`,
     );
@@ -391,7 +394,7 @@ export async function composeDaily(r: CompanionReport, focusStart?: string | nul
 
   const overdue = active.flatMap((g) => g.overdue);
   if (overdue.length) {
-    lines.push("", "⚠️ *Overdue*");
+    lines.push("", "⚠️ **Overdue**");
     for (const m of overdue.slice(0, 5)) lines.push(`• ${t(m.title)} (was due ${fmt(m.due!)})`);
   }
 
@@ -399,7 +402,7 @@ export async function composeDaily(r: CompanionReport, focusStart?: string | nul
   if (dueToday.length) lines.push("", `📝 ${plural(dueToday.length, "todo")} due today or earlier.`);
 
   if (active.length) {
-    lines.push("", "*Roadmap*");
+    lines.push("", "**Roadmap**");
     for (const g of active) {
       const pace = g.health === "behind" || g.health === "at-risk" ? `, ${g.expected}% expected` : "";
       lines.push(`${DOT[g.health]} ${t(g.title, 48)}: ${g.actual}%${pace}`);
@@ -408,7 +411,7 @@ export async function composeDaily(r: CompanionReport, focusStart?: string | nul
     lines.push("Every roadmap goal is done or paused. Time to add the next one.");
   }
 
-  lines.push("", `Reply with \`/companion done\` when you finish, or open ${link(COMPANION_URL, "the companion")}.`);
+  lines.push("", `Type \`/companion done\` when you finish, or open ${link(COMPANION_URL, "the companion")}.`);
   return { title: `Good morning. Roadmap check for ${fmt(r.today)}`, text: lines.join("\n") };
 }
 
@@ -422,19 +425,19 @@ export function composeWeekly(r: CompanionReport) {
 
   const lines: string[] = [];
   lines.push(
-    `*This week:* ${plural(doneMilestones.length, "milestone")}, ${plural(doneTodos.length, "todo")} done and ${plural(checkIns.length, "check-in")}.`,
+    `**This week:** ${plural(doneMilestones.length, "milestone")}, ${plural(doneTodos.length, "todo")} done and ${plural(checkIns.length, "check-in")}.`,
   );
   for (const m of doneMilestones.slice(0, 6)) lines.push(`✅ ${t(m.title)}`);
   if (!doneMilestones.length && !doneTodos.length && !checkIns.length)
     lines.push("A quiet week. That happens. Let's make next week count with one small win.");
 
   if (active.length) {
-    lines.push("", "*Where each goal stands*");
+    lines.push("", "**Where each goal stands**");
     for (const g of active) {
       lines.push(
         `${DOT[g.health]} ${t(g.title, 48)}: ${g.actual}% done, ${g.expected}% expected, ${g.daysLeft >= 0 ? `${g.daysLeft} days left` : "past target"}`,
       );
-      if (g.reasons.length) lines.push(`      _${slackEscape(g.reasons.join("; "))}_`);
+      if (g.reasons.length) lines.push(`      _${mdEscape(g.reasons.join("; "))}_`);
       if (!g.milestones.some((m) => !m.done))
         lines.push("      _No open milestones. Add the next step so I can track it._");
     }
@@ -446,10 +449,10 @@ export function composeWeekly(r: CompanionReport) {
     .sort((a, b) => a.due!.localeCompare(b.due!));
   const overdue = active.flatMap((g) => g.overdue);
   if (overdue.length) {
-    lines.push("", "*Still overdue*");
+    lines.push("", "**Still overdue**");
     for (const m of overdue.slice(0, 5)) lines.push(`• ${t(m.title)} (was due ${fmt(m.due!)})`);
   }
-  lines.push("", "*Next 7 days*");
+  lines.push("", "**Next 7 days**");
   if (upcoming.length) for (const m of upcoming.slice(0, 6)) lines.push(`• ${fmt(m.due!)}: ${t(m.title)}`);
   else lines.push("• Nothing is due. Add a dated milestone so next week has a target.");
 
@@ -461,7 +464,7 @@ export function composeWeekly(r: CompanionReport) {
         : worst.daysLeft < 0 || worst.overdue.length >= 2
           ? "Either block real time for it this week or move its target date so the plan stays honest."
           : "Put its next milestone on your calendar this week.";
-    lines.push("", `💡 *${t(worst.title, 50)}* needs attention. ${tip}`);
+    lines.push("", `💡 **${t(worst.title, 50)}** needs attention. ${tip}`);
     const goal = getRoadmap().goals.find((g) => g.id === worst.id);
     const reads = lessonsFor(worst, goal?.description, 2);
     if (reads.length) lines.push(`📖 To get unstuck: ${reads.map((x) => link(x.url, x.title)).join(" · ")}`);
@@ -501,7 +504,11 @@ export async function runAlert(kind: AlertKind, opts: { force?: boolean } = {}) 
     kind,
     text: `${msg.title}\n\n${msg.text}`,
     channels: sent,
-    error: errors.length ? errors.join("; ") : sent.length ? undefined : "Slack isn't set up yet (SLACK_WEBHOOK_URL).",
+    error: errors.length
+      ? errors.join("; ")
+      : sent.length
+        ? undefined
+        : "Discord isn't set up yet (DISCORD_WEBHOOK_URL).",
   };
   await kv().set(ALERTS_KEY, [record, ...(await getAlerts())].slice(0, 30));
   return { record };

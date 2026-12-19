@@ -48,9 +48,9 @@ export default function CompanionClient(props: {
   reads: Record<string, Read[]>;
   focus: Focus;
   canStart: boolean;
-  slackReady: boolean;
+  alertsReady: boolean;
 }) {
-  const { today, goals, checkIns, alerts, settings, reads, focus, canStart, slackReady } = props;
+  const { today, goals, checkIns, alerts, settings, reads, focus, canStart, alertsReady } = props;
   const router = useRouter();
   const [pending, start] = useTransition();
   const [notice, setNotice] = useState<{ ok: boolean; text: string } | null>(null);
@@ -174,13 +174,13 @@ export default function CompanionClient(props: {
 
       <section className="card companion-alerts">
         <div className="card-body">
-          <h2>Slack alerts</h2>
-          {slackReady ? (
-            <p className="muted small">Connected. Alerts post to the Slack channel your webhook points at.</p>
+          <h2>Discord alerts</h2>
+          {alertsReady ? (
+            <p className="muted small">Connected. Alerts post to the Discord channel your webhook belongs to.</p>
           ) : (
             <p className="field-error small">
-              Not connected yet. Add SLACK_WEBHOOK_URL on Vercel (steps in the README, &ldquo;Roadmap companion&rdquo;),
-              then redeploy.
+              Not connected yet. Add DISCORD_WEBHOOK_URL on Vercel (steps in the README, &ldquo;Roadmap
+              companion&rdquo;), then redeploy.
             </p>
           )}
           <div className="companion-toggles">
