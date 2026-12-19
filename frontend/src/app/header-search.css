@@ -9,11 +9,11 @@
   flex: 1;
   font-size: 1.05rem;
   padding: 0.7rem 1rem;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
 }
 .search-form .button {
   padding: 0.7rem 1.3rem;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   font-weight: 700;
 }
 .search-results {
@@ -77,15 +77,19 @@ mark {
   place-items: center;
   width: 32px;
   height: 32px;
-  border-radius: 8px;
-  background: linear-gradient(135deg, var(--brand), var(--brand-2));
-  color: #fff;
+  border-radius: var(--radius-sm);
+  background: var(--button);
+  color: var(--on-button);
+  box-shadow: var(--glow);
+  font-family: var(--font-mono);
   font-weight: 800;
   font-size: 0.85rem;
   letter-spacing: 0.02em;
 }
 .brand-name {
-  font-weight: 750;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  letter-spacing: -0.02em;
   font-size: 1.02rem;
   white-space: nowrap;
 }
@@ -130,12 +134,12 @@ mark {
   width: 100%;
   padding: 0 0.85rem 0 2.3rem;
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   background: var(--surface);
   font-size: 0.95rem;
 }
 .header-search input:focus {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--focus-ring);
   outline-offset: 0;
   border-color: transparent;
 }
@@ -155,7 +159,7 @@ mark {
   display: inline-flex;
   align-items: center;
   padding: 0 1rem;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   font-size: 0.93rem;
   font-weight: 700;
   flex: none;

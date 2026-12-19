@@ -32,7 +32,7 @@
   height: 2.4rem;
   padding: 0 0.7rem;
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   background: var(--surface);
   color: var(--text);
   font-weight: 600;
@@ -45,13 +45,13 @@ a.pager-link:hover {
   color: var(--accent);
 }
 a.pager-link:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
 }
 .pager-current {
   background: var(--button);
   border-color: var(--button);
-  color: #fff;
+  color: var(--on-button);
 }
 .pager-disabled {
   opacity: 0.45;
