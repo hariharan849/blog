@@ -33,7 +33,7 @@ export default async function PostPage({ params }: Props) {
 
   return (
     <article className="narrow">
-      <ReadingProgress />
+      <ReadingProgress minutes={post.readingMinutes} />
       <header className="hero">
         <p className="meta">
           <time dateTime={post.date}>{formatDate(post.date, { month: "long" })}</time> · {post.readingMinutes} min read

@@ -3,6 +3,7 @@ import { IBM_Plex_Sans, JetBrains_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import ActivityTracker from "@/components/ActivityTracker";
 import { profile } from "@/lib/profile";
 import { SITE_URL } from "@/lib/format";
 import "./globals.css";
@@ -16,6 +17,7 @@ import "./roadmap.css";
 import "./day-plan.css";
 import "./interview.css";
 import "./site-style.css";
+import "./activity.css";
 
 // Cyberpunk theme fonts, self-hosted by next/font and exposed as CSS variables
 // that the --font, --font-heading and --font-mono tokens in globals.css read.
@@ -51,6 +53,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Footer />
         {/* Cookie-free page-view counts; turn on under Analytics in the Vercel project. */}
         <Analytics />
+        {/* First-party read time and page activity for /admin/activity (Upstash Redis, no cookies). */}
+        <ActivityTracker />
       </body>
     </html>
   );

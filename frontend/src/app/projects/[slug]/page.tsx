@@ -5,6 +5,7 @@ import { getProject, projectSlug, projects } from "@/lib/projects";
 import { getProjectWriteup } from "@/lib/posts";
 import TableOfContents from "@/components/TableOfContents";
 import ProjectCard from "@/components/ProjectCard";
+import ReadingProgress from "@/components/ReadingProgress";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -37,6 +38,7 @@ export default async function ProjectPage({ params }: Props) {
         <header className="hero">
           <p className="eyebrow">
             <Link href="/projects">Projects</Link> · {project.category}
+            {writeup && <> · {writeup.readingMinutes} min read</>}
           </p>
           <h1 className="post-title">{project.name}</h1>
           <p className="lead">{project.summary}</p>
@@ -58,6 +60,7 @@ export default async function ProjectPage({ params }: Props) {
         </header>
         {writeup ? (
           <>
+            <ReadingProgress minutes={writeup.readingMinutes} />
             <TableOfContents toc={writeup.toc} />
             {/* Write-ups are Markdown files committed to this repo by the site owner. */}
             <div className="prose" dangerouslySetInnerHTML={{ __html: writeup.html }} />

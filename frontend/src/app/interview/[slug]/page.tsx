@@ -36,7 +36,7 @@ export default async function AnswerPage({ params }: Props) {
 
   return (
     <article className="narrow">
-      <ReadingProgress />
+      <ReadingProgress minutes={answer.readingMinutes} />
       <header className="hero">
         <p className="eyebrow">
           <Link href="/interview">Interview Prep</Link> ·{" "}
@@ -48,6 +48,7 @@ export default async function AnswerPage({ params }: Props) {
             {answer.category}
           </Link>
           <span className={`iq-level-badge iq-level-${answer.round}`}>{round.level}</span>
+          <span className="meta">{answer.readingMinutes} min read</span>
         </p>
         {answer.summary && <p className="lead">{answer.summary}</p>}
       </header>
