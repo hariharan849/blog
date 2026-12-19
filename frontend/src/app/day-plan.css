@@ -32,7 +32,7 @@
   display: flex;
   height: 10px;
   margin-top: 0.6rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   overflow: hidden;
   background: color-mix(in srgb, var(--muted) 18%, transparent);
 }
@@ -141,7 +141,7 @@
 .plan-kind,
 .plan-tag {
   padding: 0.05rem 0.5rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   font-size: 0.75rem;
   font-weight: 700;
   background: var(--chip-bg);
@@ -250,7 +250,7 @@ a.icon-button {
   align-items: flex-end;
   width: 14px;
   height: 48px;
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
   background: color-mix(in srgb, var(--muted) 15%, transparent);
   overflow: hidden;
 }

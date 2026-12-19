@@ -40,7 +40,7 @@
 .goal-status {
   flex: none;
   padding: 0.15rem 0.55rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   font-size: 0.75rem;
   font-weight: 700;
   white-space: nowrap;
@@ -62,7 +62,7 @@
 .goal-bar {
   height: 8px;
   margin: 0.9rem 0 0.5rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: color-mix(in srgb, var(--muted) 18%, transparent);
   overflow: hidden;
 }
@@ -97,7 +97,7 @@
 .admin-tabs a {
   padding: 0.35rem 0.8rem;
   border: 1px solid var(--border);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   font-weight: 600;
   font-size: 0.9rem;
   color: var(--text);
@@ -107,7 +107,7 @@
 .admin-tabs a[aria-current="page"] {
   background: var(--button);
   border-color: var(--button);
-  color: #fff;
+  color: var(--on-button);
 }
 .editor-list {
   list-style: none;
@@ -258,7 +258,7 @@
   width: 1.9rem;
   height: 1.9rem;
   border: 1px solid transparent;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: none;
   color: var(--muted);
   cursor: pointer;
