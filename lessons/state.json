@@ -72,6 +72,12 @@
       "status": "published",
       "title": "warpdotdev/open-factory-spec"
     },
+    "web:https://claude.com/resources/articles/the-path-to-an-ai-native-sdlc-where-and-how-to-start": {
+      "at": "2026-12-20T17:13:54+00:00",
+      "file": "2026-12-20-starting-an-ai-native-sdlc-prerequisites-one-target-one.md",
+      "status": "published",
+      "title": "The path to an AI-native SDLC: where and how to start"
+    },
     "web:https://github.com/shanraisshan/claude-code-best-practice/blob/main/best-practice/claude-commands.md": {
       "at": "2026-12-20T06:42:08+00:00",
       "file": "2026-12-20-claude-code-slash-commands-writing-your-own-and-the-built.md",
