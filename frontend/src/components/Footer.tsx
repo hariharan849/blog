@@ -36,6 +36,9 @@ export default function Footer() {
               <Link href="/daily/lessons">All lessons</Link>
             </li>
             <li>
+              <Link href="/agentic-sdlc">Agentic SDLC</Link>
+            </li>
+            <li>
               <Link href="/roadmap">Roadmap</Link>
             </li>
             <li>
