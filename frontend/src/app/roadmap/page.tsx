@@ -86,6 +86,21 @@ export default function RoadmapPage() {
         )}
       </section>
 
+      <section className="section">
+        <div className="roadmap-track-cta">
+          <div>
+            <h2>AI architect track</h2>
+            <p>
+              My 2027 plan in five skill tracks: data engineering, evals, AI security, harness engineering and
+              architecture, each with a project that proves it.
+            </p>
+          </div>
+          <Link className="button" href="/roadmap/ai-architect">
+            See the plan →
+          </Link>
+        </div>
+      </section>
+
       {quarters.length ? (
         quarters.map((q) => (
           <section key={q} className="section roadmap-quarter">

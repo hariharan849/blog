@@ -25,6 +25,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/daily", lessons[0]?.date, 0.7),
     page("/daily/lessons", lessons[0]?.date, 0.7),
     page("/roadmap", undefined, 0.6),
+    page("/roadmap/ai-architect", undefined, 0.6),
     page("/progress", undefined, 0.6),
     page("/interview", undefined, 0.7),
     page("/system-design", undefined, 0.7),
