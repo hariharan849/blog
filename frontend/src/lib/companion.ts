@@ -518,7 +518,10 @@ export function composeWeekly(r: CompanionReport) {
     lines.push("", "💡 Everything is on pace. Keep the streak going.");
   }
 
-  lines.push("", `${link(COMPANION_URL, "Review and plan next week")}`);
+  lines.push(
+    "",
+    `📸 ${link("/admin/review", "Log this week's proof and publish your weekly review")} · ${link(COMPANION_URL, "plan next week")}`,
+  );
   return { title: `Weekly roadmap review, week ending ${fmt(r.today)}`, text: lines.join("\n") };
 }
 

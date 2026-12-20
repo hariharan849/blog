@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { currentQuarter, getRoadmap, quarterKey, STATUS_LABEL, type Goal } from "@/lib/roadmap";
+import { tracks } from "@/lib/careerRoadmap";
+import { getRoadmapLog } from "@/lib/roadmapLog";
 
 export const metadata: Metadata = {
   title: "Roadmap",
@@ -12,9 +14,9 @@ export const revalidate = 86400;
 
 const isExternal = (href: string) => /^https?:\/\//.test(href);
 
-function GoalCard({ goal }: { goal: Goal }) {
+function GoalCard({ goal, proof }: { goal: Goal; proof: number }) {
   return (
-    <li className={`card goal goal-${goal.status}`}>
+    <li id={goal.id} className={`card goal goal-${goal.status}`}>
       <div className="card-body">
         <div className="goal-head">
           <h3 className="goal-title">{goal.title}</h3>
@@ -33,6 +35,11 @@ function GoalCard({ goal }: { goal: Goal }) {
         </div>
         <p className="goal-meta">
           <span>{goal.progress}%</span>
+          {proof > 0 && (
+            <Link href={`/roadmap/ai-architect#log-${goal.id}`}>
+              {proof} proof{proof === 1 ? "" : "s"} →
+            </Link>
+          )}
           {goal.links.map((l) =>
             isExternal(l.href) ? (
               <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer">
@@ -52,6 +59,9 @@ function GoalCard({ goal }: { goal: Goal }) {
 
 export default function RoadmapPage() {
   const { goals } = getRoadmap();
+  const proofCount = new Map<string, number>();
+  const trackIds = new Set<string>(tracks.map((t) => t.id));
+  for (const e of getRoadmapLog().entries.filter((x) => trackIds.has(x.goalId))) proofCount.set(e.goalId, (proofCount.get(e.goalId) ?? 0) + 1);
   const now = quarterKey(currentQuarter());
   const quarters = [...new Set(goals.map((g) => g.quarter))].sort((a, b) => quarterKey(b) - quarterKey(a));
   const done = goals.filter((g) => g.status === "done").length;
@@ -114,7 +124,7 @@ export default function RoadmapPage() {
                     ["in-progress", "planned", "paused", "done"].indexOf(b.status),
                 )
                 .map((g) => (
-                  <GoalCard key={g.id} goal={g} />
+                  <GoalCard key={g.id} goal={g} proof={proofCount.get(g.id) ?? 0} />
                 ))}
             </ul>
           </section>
