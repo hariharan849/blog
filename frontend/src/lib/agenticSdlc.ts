@@ -69,6 +69,24 @@ export const plugins: Plugin[] = [
     phases: ["build", "polish", "review", "ship", "learn"],
   },
   {
+    id: "skillspector",
+    name: "SkillSpector",
+    author: "NVIDIA",
+    repo: "https://github.com/NVIDIA/SkillSpector",
+    tagline: "Security scanner for agent skills: is this skill safe to install?",
+    why: "Skills run with implicit trust. NVIDIA's research found vulnerabilities in about a quarter of 31,000 public skills and likely malicious intent in 5%. SkillSpector checks a repo, folder or SKILL.md against 71 patterns (prompt injection, data exfiltration, supply chain, MCP tool poisoning) and gives a 0 to 100 risk score. I run it on every third-party pack on this page before installing it.",
+    install: ["uv tool install --python 3.13 skillspector"],
+    setup: { cmd: "skillspector scan <repo-url> --no-llm", text: "on each pack before you install it. --no-llm is static only and needs no API key." },
+    commands: [
+      { cmd: "skillspector scan <url> --no-llm", does: "Fast static scan of a Git repo, URL, zip, folder or single SKILL.md." },
+      { cmd: "skillspector scan <dir>", does: "Adds an LLM semantic pass when a provider is configured (for example SKILLSPECTOR_PROVIDER=anthropic)." },
+      { cmd: "--format sarif", does: "Report as JSON, Markdown or SARIF for CI." },
+      { cmd: "skillspector baseline <dir>", does: "Accept known findings so re-scans show only new ones." },
+    ],
+    note: "Even static scans send dependency names and versions to OSV.dev for live CVE lookups; the semantic pass sends file contents to your model. A clean score lowers the risk, it does not prove a skill is safe.",
+    phases: ["review"],
+  },
+  {
     id: "matt-pocock",
     name: "Matt Pocock's skills",
     author: "Matt Pocock",
@@ -337,6 +355,7 @@ export const phases: Phase[] = [
       { plugin: "claude-official", cmd: "security-guidance", does: "Security review on every change." },
       { plugin: "caveman", cmd: "/caveman-review", does: "Terse one-line findings for a quick pass." },
       { plugin: "claude-official", cmd: "code-review", does: "Multi-agent review on the PR itself." },
+      { plugin: "skillspector", cmd: "skillspector scan", does: "Vet a new skill or plugin before installing it." },
     ],
   },
   {
@@ -388,8 +407,8 @@ export const groundRules: { title: string; body: string }[] = [
     body: "Claude Code does not auto-update third-party marketplaces. Turn it on per marketplace under /plugin, or update by hand, so you know which version you are running.",
   },
   {
-    title: "Only install what you trust",
-    body: "A plugin can run hooks, commands and MCP servers on your machine. Install from the original repo linked here, read what it does, and remove what you stop using.",
+    title: "Scan before you install",
+    body: "A plugin can run hooks, commands and MCP servers on your machine. Install from the original repo linked here, run SkillSpector on it first, read what it does, and remove what you stop using.",
   },
 ];
 
