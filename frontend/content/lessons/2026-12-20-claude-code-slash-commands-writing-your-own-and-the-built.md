@@ -13,7 +13,7 @@ source_author: "shanraisshan"
 
 *Lesson from the article [Commands Best Practice (Claude Code Best Practice)](https://github.com/shanraisshan/claude-code-best-practice/blob/main/best-practice/claude-commands.md) by shanraisshan.*
 
-shanraisshan's Claude Code Best Practice repository keeps a reference page on commands, checked against Claude Code v2.1.353 as of December 20, 2026. It covers two things: the frontmatter fields you can put at the top of a custom command (a command is now the same thing as a skill, a Markdown file Claude Code can load) and the 101 built-in slash commands Claude Code ships with. The page is a big table. This lesson turns it into something you can read once and keep in your head: what the fields let you control, and which built-in commands matter for daily work.
+shanraisshan's Claude Code Best Practice repository keeps a reference page on commands, checked against Claude Code v2.1.353 as of December 20, 2026. It covers two things: the frontmatter fields you can put at the top of a custom command (the page uses "command" and "skill" interchangeably: both are Markdown files Claude Code can load) and the 101 built-in slash commands Claude Code ships with. The page is a big table. This lesson turns it into something you can read once and keep in your head: what the fields let you control, and which built-in commands matter for daily work.
 
 ## Writing your own command: the frontmatter
 
