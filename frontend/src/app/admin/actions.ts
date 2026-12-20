@@ -3,6 +3,7 @@
 import { revalidatePath, revalidateTag } from "next/cache";
 import { requireAdmin } from "@/lib/auth";
 import { feedApi, FeedApiError, type SourceKind } from "@/lib/feed";
+import { getInboxEntry, MAX_TEXT, removeInboxEntry, saveInboxEntry } from "@/lib/inbox";
 import { MAX_LINKS, parseLinks, startLessonRun } from "@/lib/lessonRuns";
 
 export type ActionResult = { ok: true; message: string } | { ok: false; message: string };
@@ -83,6 +84,39 @@ export async function queueReadingList(_prev: ActionResult | null, formData: For
     if (err instanceof Error && err.message !== "Unauthorized" && !(err instanceof FeedApiError)) {
       return { ok: false, message: err.message };
     }
+    return fail(err);
+  }
+}
+
+/** Starts a lesson for an inbox link with the text pasted here (for pages the job can't read, like LinkedIn). */
+export async function startInboxEntry(id: string, _prev: ActionResult | null, formData: FormData): Promise<ActionResult> {
+  try {
+    await requireAdmin();
+    const entry = await getInboxEntry(id);
+    if (!entry) return { ok: false, message: "That link is no longer in the inbox." };
+    const text = String(formData.get("text") ?? "").trim().slice(0, MAX_TEXT) || entry.text || "";
+    try {
+      await startLessonRun([entry.url], text);
+    } catch (err) {
+      const message = err instanceof Error ? err.message : String(err);
+      await saveInboxEntry({ url: entry.url, text, status: "failed", note: message, via: entry.via });
+      return { ok: false, message };
+    }
+    await saveInboxEntry({ url: entry.url, text, status: "started", via: entry.via });
+    revalidatePath("/admin");
+    return { ok: true, message: "Started. The lesson usually appears on Daily Dose in 3 to 5 minutes." };
+  } catch (err) {
+    return fail(err);
+  }
+}
+
+export async function removeFromInbox(id: string): Promise<ActionResult> {
+  try {
+    await requireAdmin();
+    await removeInboxEntry(id);
+    revalidatePath("/admin");
+    return { ok: true, message: "Removed." };
+  } catch (err) {
     return fail(err);
   }
 }

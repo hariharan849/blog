@@ -2,8 +2,19 @@ import type { Metadata } from "next";
 import { getAdmin } from "@/lib/auth";
 import { feedApi, feedConfigured, FeedApiError, type Source } from "@/lib/feed";
 import { lessonRunsConfigured, MAX_LINKS, recentLessonRuns, type LessonRun } from "@/lib/lessonRuns";
+import { getInbox, lessonFor, type InboxEntry } from "@/lib/inbox";
+import { kvConfigured } from "@/lib/kv";
 import AdminTabs from "./AdminTabs";
-import { AddSourceForm, ReadingListForm, RunNowButton, SignInButton, SignOutButton, SourceRow } from "./AdminClient";
+import {
+  AddSourceForm,
+  InboxItem,
+  ReadingListForm,
+  RunNowButton,
+  SignInButton,
+  SignOutButton,
+  SourceRow,
+  type InboxRow,
+} from "./AdminClient";
 
 export const metadata: Metadata = { title: "Admin", robots: { index: false } };
 export const dynamic = "force-dynamic";
@@ -33,7 +44,7 @@ export default async function AdminPage({ searchParams }: Props) {
     );
   }
 
-  const runs = await recentLessonRuns();
+  const [runs, inbox] = await Promise.all([recentLessonRuns(), getInbox().catch(() => [] as InboxEntry[])]);
   let sources: Source[] = [];
   let subscribers: { active: number; pending: number } | null = null;
   let loadError = "";
@@ -86,6 +97,8 @@ export default async function AdminPage({ searchParams }: Props) {
         </div>
       </section>
 
+      {kvConfigured && <Inbox entries={inbox} canStart={lessonRunsConfigured} />}
+
       <AddSourceForm />
 
       <section className="section">
@@ -135,5 +148,44 @@ function RecentRuns({ runs }: { runs: LessonRun[] }) {
         ))}
       </ul>
     </div>
+  );
+}
+
+const INBOX_SHOWN = 20;
+
+function Inbox({ entries, canStart }: { entries: InboxEntry[]; canStart: boolean }) {
+  const rows: InboxRow[] = entries.slice(0, INBOX_SHOWN).map((e) => {
+    const lesson = lessonFor(e.url);
+    return {
+      id: e.id,
+      url: e.url,
+      status: lesson ? "published" : e.status === "published" ? "started" : e.status,
+      ...(e.note ? { note: e.note } : {}),
+      hasText: Boolean(e.text),
+      via: e.via === "discord" ? "Discord" : "admin",
+      when: new Date(e.addedAt).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", dateStyle: "medium", timeStyle: "short" }),
+      ...(lesson ? { lesson } : {}),
+    };
+  });
+  return (
+    <section className="section">
+      <div className="section-head">
+        <h2>
+          Inbox <span className="muted small">({entries.length})</span>
+        </h2>
+      </div>
+      <p className="muted small">
+        Links sent with <code>/add</code> in Discord. LinkedIn posts wait here until their text is pasted.
+      </p>
+      {rows.length ? (
+        <ul className="card source-list">
+          {rows.map((r) => (
+            <InboxItem key={r.id} row={r} canStart={canStart} />
+          ))}
+        </ul>
+      ) : (
+        <p className="muted">Nothing yet. Send a link with /add in Discord.</p>
+      )}
+    </section>
   );
 }

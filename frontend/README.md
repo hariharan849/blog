@@ -71,12 +71,32 @@ Environment variables (Production):
 | `NEXTAUTH_URL` | now, for /admin | same as `NEXT_PUBLIC_SITE_URL` |
 | `ADMIN_GITHUB_LOGINS` | now, for /admin | `hariharan849` |
 | `LESSONS_GITHUB_TOKEN` | for the /admin reading list | fine-grained GitHub token for this repo with **Actions: Read and write** |
+| `DISCORD_PUBLIC_KEY` | for the Discord /add command | Discord app → General Information → Public Key |
+| `DISCORD_ALLOWED_USER_IDS` | for the Discord /add command | your Discord user id (the command tells you it the first time) |
+| `KV_REST_API_URL`, `KV_REST_API_TOKEN` | for trackers and the /admin inbox | set by Vercel's Upstash for Redis integration |
 | `FEED_API_URL` | after the backend deploy | the SAM `ApiUrl` output |
 | `FEED_ADMIN_TOKEN` | after the backend deploy | SSM `/dailydose/admin-token` |
 | `REVALIDATE_SECRET` | after the backend deploy | SSM `/dailydose/revalidate-secret` |
 
 Without the backend the site still works: lessons and posts are Markdown, and the subscribe form says
 "Email subscriptions open soon." Preview deployments need their own OAuth callback URL if you want to sign in on them.
+
+## Discord /add command
+
+Send `/add url:<link>` in Discord (a DM with the app works) and the link becomes a Daily Dose lesson in a few
+minutes: Discord calls `/api/discord`, which starts the "Daily lesson" workflow for that link (the same as the
+/admin reading list) and records it in the /admin inbox. Links that already have a lesson are answered right
+away. LinkedIn can't be read from GitHub's servers, so add the post's text with the optional `text` option, or
+paste it later in the /admin inbox. Only the Discord user ids in `DISCORD_ALLOWED_USER_IDS` can use it.
+
+1. Create an app at https://discord.com/developers/applications. Copy the **Application ID** and **Public Key**
+   (General Information), and on **Bot** press Reset Token and copy the token.
+2. On Vercel set `DISCORD_PUBLIC_KEY` (and `LESSONS_GITHUB_TOKEN` if it isn't set yet), then redeploy.
+3. In the Discord app, General Information → **Interactions Endpoint URL**: `https://<your site>/api/discord`,
+   then Save. Discord checks it right away, so the deploy from step 2 has to be live.
+4. Register the command: `DISCORD_APPLICATION_ID=... DISCORD_BOT_TOKEN=... node scripts/register-discord-command.mjs`
+5. **Installation** → enable User Install, open the install link and add the app to your account.
+6. Run `/add` once: the reply shows your user id. Set it as `DISCORD_ALLOWED_USER_IDS` on Vercel and redeploy.
 
 ## Roadmap companion (/admin/companion)
 

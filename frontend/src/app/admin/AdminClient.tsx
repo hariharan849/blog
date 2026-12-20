@@ -3,7 +3,16 @@
 import { useActionState, useState, useTransition } from "react";
 import { signIn, signOut } from "next-auth/react";
 import type { Source } from "@/lib/feed";
-import { addSource, queueReadingList, removeSource, runNow, toggleSource, type ActionResult } from "./actions";
+import {
+  addSource,
+  queueReadingList,
+  removeFromInbox,
+  removeSource,
+  runNow,
+  startInboxEntry,
+  toggleSource,
+  type ActionResult,
+} from "./actions";
 
 const PLACEHOLDER = {
   medium: "@username or medium.com/@username",
@@ -153,5 +162,77 @@ export function ReadingListForm({ disabled }: { disabled: boolean }) {
       </button>
       {!pending && <Notice result={result} />}
     </form>
+  );
+}
+
+export type InboxRow = {
+  id: string;
+  url: string;
+  status: "needs_text" | "started" | "failed" | "published";
+  note?: string;
+  hasText: boolean;
+  via: string;
+  when: string;
+  lesson?: { slug: string; title: string };
+};
+
+const STATUS_LABEL: Record<InboxRow["status"], string> = {
+  needs_text: "Needs text",
+  started: "Started",
+  failed: "Failed",
+  published: "Published",
+};
+
+export function InboxItem({ row, canStart }: { row: InboxRow; canStart: boolean }) {
+  const [result, action, starting] = useActionState(startInboxEntry.bind(null, row.id), null);
+  const [removing, start] = useTransition();
+  const [removeResult, setRemoveResult] = useState<ActionResult | null>(null);
+  const warn = row.status === "needs_text" || row.status === "failed";
+  return (
+    <li className="source-row inbox-row">
+      <div className="source-main">
+        <p className="source-title">
+          <span className={`badge ${warn ? "badge-warn" : "badge-muted"}`}>{STATUS_LABEL[row.status]}</span>
+          <a href={row.url} target="_blank" rel="noopener noreferrer" className="inbox-url">
+            {row.url}
+          </a>
+        </p>
+        <p className="meta small">
+          {row.when} · via {row.via}
+          {row.hasText && " · with pasted text"}
+          {row.lesson && (
+            <>
+              {" · "}
+              <a href={`/daily/lessons/${row.lesson.slug}`}>{row.lesson.title}</a>
+            </>
+          )}
+        </p>
+        {row.note && row.status === "failed" && <p className="field-error small">{row.note}</p>}
+        {row.status !== "published" && (row.status === "needs_text" || row.status === "failed") && (
+          <form action={action} className="admin-reading-form">
+            {row.status === "needs_text" && (
+              <label>
+                Paste the post&apos;s text
+                <textarea name="text" rows={4} required maxLength={6000} disabled={!canStart} />
+              </label>
+            )}
+            <button type="submit" className="button button-small" disabled={starting || !canStart}>
+              {starting ? "Starting…" : row.status === "failed" ? "Try again" : "Make lesson"}
+            </button>
+            {!starting && <Notice result={result} />}
+          </form>
+        )}
+        <Notice result={removeResult && !removeResult.ok ? removeResult : null} />
+      </div>
+      <div className="source-actions">
+        <button
+          className="button button-secondary button-small"
+          disabled={removing}
+          onClick={() => start(async () => setRemoveResult(await removeFromInbox(row.id)))}
+        >
+          Remove
+        </button>
+      </div>
+    </li>
   );
 }
