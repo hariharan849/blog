@@ -128,6 +128,52 @@ const STARTER: Record<string, GoalPlan> = {
       { id: "s-eb-4", title: "Open email subscriptions on the live site", due: "2027-01-15", done: false },
     ],
   },
+  // AI architect track (/roadmap/ai-architect), added 20 Dec 2026.
+  "data-engineering": {
+    targetDate: "2027-03-31",
+    milestones: [
+      { id: "s-de-1", title: "Model the Daily Dose data as raw, clean and lesson tables in DuckDB", due: "2027-01-17", done: false },
+      { id: "s-de-2", title: "Do one PySpark and one Kafka exercise end to end", due: "2027-02-07", done: false },
+      { id: "s-de-3", title: "Orchestrate the pipeline with Dagster plus freshness and contract checks", due: "2027-03-07", done: false },
+      { id: "s-de-4", title: "Make the embedding index re-embed only changed items, then write it up", due: "2027-03-31", done: false },
+    ],
+  },
+  evals: {
+    targetDate: "2027-03-31",
+    milestones: [
+      { id: "s-ev-1", title: "Build a 50-item golden set for the lesson writer", due: "2027-01-24", done: false },
+      { id: "s-ev-2", title: "Calibrate an LLM judge to 80% agreement with my own labels", due: "2027-02-21", done: false },
+      { id: "s-ev-3", title: "Run a trajectory eval with repeated runs and confidence intervals", due: "2027-03-14", done: false },
+      { id: "s-ev-4", title: "Add an eval gate to GitHub Actions that blocks prompt regressions", due: "2027-03-31", done: false },
+    ],
+  },
+  "ai-security": {
+    targetDate: "2027-06-30",
+    milestones: [
+      { id: "s-as-1", title: "Write a threat model for the Daily Dose pipeline", due: "2027-04-18", done: false },
+      { id: "s-as-2", title: "Show an indirect prompt injection against my own agent, then block it", due: "2027-05-09", done: false },
+      { id: "s-as-3", title: "Run garak or PyRIT against the harness and log the findings", due: "2027-06-06", done: false },
+      { id: "s-as-4", title: "Publish the red-team report with before/after results", due: "2027-06-30", done: false },
+    ],
+  },
+  harness: {
+    targetDate: "2027-06-30",
+    milestones: [
+      { id: "s-hn-1", title: "Write a framework-free agent loop with step and token budgets", due: "2027-04-25", done: false },
+      { id: "s-hn-2", title: "Add memory and compaction so a long task fits the context window", due: "2027-05-23", done: false },
+      { id: "s-hn-3", title: "Expose two tools through an MCP server with permission checks", due: "2027-06-13", done: false },
+      { id: "s-hn-4", title: "Trace every step and cost, and run the evals in CI", due: "2027-06-30", done: false },
+    ],
+  },
+  architect: {
+    targetDate: "2027-09-30",
+    milestones: [
+      { id: "s-ar-1", title: "Draft the AI platform reference architecture", due: "2027-07-25", done: false },
+      { id: "s-ar-2", title: "Write five ADRs and a cost model for it", due: "2027-08-22", done: false },
+      { id: "s-ar-3", title: "Get the design reviewed and answer every comment", due: "2027-09-12", done: false },
+      { id: "s-ar-4", title: "Publish the capstone on the System Design tab", due: "2027-09-30", done: false },
+    ],
+  },
 };
 
 export function starterFor(goals: Goal[], plan: CompanionPlan): Record<string, GoalPlan> {

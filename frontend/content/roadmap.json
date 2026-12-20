@@ -1,13 +1,88 @@
 {
   "goals": [
     {
+      "id": "data-engineering",
+      "title": "Learn data engineering for AI systems",
+      "description": "Lakehouse modelling, batch and streaming, orchestration and data quality. Build: the Daily Dose pipeline rebuilt with contracts and incremental embeddings.",
+      "quarter": "2027 Q1",
+      "status": "planned",
+      "progress": 0,
+      "links": [
+        {
+          "label": "Track plan",
+          "href": "/roadmap/ai-architect#data-engineering"
+        }
+      ]
+    },
+    {
+      "id": "evals",
+      "title": "Get good at LLM and agent evals",
+      "description": "Golden sets, calibrated LLM judges, trajectory evals and eval gates in CI. Build: an eval suite that blocks bad prompt changes.",
+      "quarter": "2027 Q1",
+      "status": "planned",
+      "progress": 0,
+      "links": [
+        {
+          "label": "Track plan",
+          "href": "/roadmap/ai-architect#evals"
+        }
+      ]
+    },
+    {
+      "id": "ai-security",
+      "title": "Learn AI security for agents",
+      "description": "OWASP LLM Top 10, prompt injection, least-privilege tools, supply chain and red teaming. Build: a threat model and red-team report for my own agent.",
+      "quarter": "2027 Q2",
+      "status": "planned",
+      "progress": 0,
+      "links": [
+        {
+          "label": "Track plan",
+          "href": "/roadmap/ai-architect#ai-security"
+        }
+      ]
+    },
+    {
+      "id": "harness",
+      "title": "Build an agent harness from scratch",
+      "description": "Agent loops, context engineering, tools and MCP, budgets, tracing and durable execution. Build: a framework-free research agent.",
+      "quarter": "2027 Q2",
+      "status": "planned",
+      "progress": 0,
+      "links": [
+        {
+          "label": "Track plan",
+          "href": "/roadmap/ai-architect#harness"
+        }
+      ]
+    },
+    {
+      "id": "architect",
+      "title": "Step up to AI architect",
+      "description": "Reference architectures, serving and cost, governance and design docs. Build: an AI platform reference architecture with ADRs.",
+      "quarter": "2027 Q3",
+      "status": "planned",
+      "progress": 0,
+      "links": [
+        {
+          "label": "Track plan",
+          "href": "/roadmap/ai-architect#architect"
+        }
+      ]
+    },
+    {
       "id": "daily-dose-pipeline",
       "title": "Run the Daily Dose lesson pipeline every morning",
       "description": "Turn new posts from the newsletters and repos I follow into short engineering lessons at 6 AM, with no duplicates.",
       "quarter": "2026 Q4",
       "status": "in-progress",
       "progress": 70,
-      "links": [{ "label": "Daily Dose", "href": "/daily" }]
+      "links": [
+        {
+          "label": "Daily Dose",
+          "href": "/daily"
+        }
+      ]
     },
     {
       "id": "email-backend",
@@ -25,7 +100,12 @@
       "quarter": "2026 Q4",
       "status": "done",
       "progress": 100,
-      "links": [{ "label": "Projects", "href": "/projects" }]
+      "links": [
+        {
+          "label": "Projects",
+          "href": "/projects"
+        }
+      ]
     }
   ]
 }

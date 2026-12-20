@@ -301,3 +301,15 @@
 .editor-item > label + label {
   margin-top: 0.75rem;
 }
+
+/* Link from /roadmap to the AI architect track plan */
+.roadmap-track-cta {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem 2rem; align-items: center;
+  padding: 1.5rem; border: 1px solid var(--accent); border-radius: var(--radius); background: var(--surface);
+}
+.roadmap-track-cta h2 { margin: 0; font-size: 1.35rem; }
+.roadmap-track-cta p { margin: 0.4rem 0 0; color: var(--muted); }
+
+@media (max-width: 640px) {
+  .roadmap-track-cta { grid-template-columns: minmax(0, 1fr); }
+}

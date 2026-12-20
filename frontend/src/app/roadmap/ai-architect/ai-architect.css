@@ -1,0 +1,121 @@
+/* /roadmap/ai-architect: five skill tracks plus interview practice.
+ * Same look as the System Design and Agentic SDLC pages (flat panels, big tight
+ * headings, sentence-case labels). Semantic tokens only, so the always-dark theme applies. */
+
+.ar {
+  --ar-gap: clamp(3.5rem, 6vw, 6rem);
+  --ar-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  color: var(--text);
+  font-family: var(--font);
+}
+.ar p { margin: 0; text-wrap: pretty; }
+.ar h1, .ar h2, .ar h3 { margin: 0; font-family: var(--font-heading); font-weight: 700; text-shadow: none; text-wrap: balance; overflow-wrap: break-word; min-width: 0; }
+.ar .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.ar a { color: inherit; text-decoration: none; }
+.ar a:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.ar ul, .ar ol { list-style: none; margin: 0; padding: 0; }
+
+/* ---------- Hero ---------- */
+.ar-hero { padding-block: 2.5rem var(--ar-gap); }
+.ar-crumb { color: var(--muted); font-size: 0.9375rem; margin-bottom: 1rem !important; }
+.ar-crumb a:hover { color: var(--accent); }
+.ar-hero h1 { font-size: clamp(2.5rem, 3vw + 1rem, 3.75rem); line-height: 1.04; letter-spacing: -0.04em; max-width: 18ch; }
+.ar-lead { margin-top: 1.5rem !important; font-size: clamp(1.125rem, 0.35vw + 1rem, 1.375rem); line-height: 1.45; color: var(--muted); max-width: 52ch; }
+
+.ar-timeline {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75rem;
+  margin-top: 2.5rem !important; padding-top: 1rem !important; border-top: 1px solid var(--border-strong);
+}
+.ar-quarter { display: flex; flex-direction: column; gap: 0.6rem; }
+.ar-quarter > ul { display: grid; gap: 0.6rem; }
+.ar-quarter-name { color: var(--accent); font-size: 0.875rem; font-weight: 700; }
+.ar-quarter-always .ar-quarter-name { color: var(--muted); font-family: var(--font-heading); }
+.ar-chip {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 0.6rem; row-gap: 0.6rem; align-items: baseline;
+  padding: 0.85rem 0.9rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface);
+  transition: border-color 0.2s var(--ar-ease), transform 0.2s var(--ar-ease);
+}
+.ar-chip:hover { border-color: var(--accent); transform: translateY(-2px); }
+.ar-chip-num { color: var(--accent); font-size: 0.8125rem; }
+.ar-chip-name { font-family: var(--font-heading); font-weight: 700; font-size: 0.975rem; line-height: 1.25; }
+.ar-chip-bar { grid-column: 1 / -1; height: 4px; border-radius: var(--radius-pill); background: color-mix(in srgb, var(--muted) 20%, transparent); overflow: hidden; }
+.ar-chip-bar span { display: block; height: 100%; background: var(--accent); }
+
+.ar-budget { margin-top: 1.5rem; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1rem; align-items: center; }
+.ar-budget-label { font-family: var(--font-heading); font-weight: 700; white-space: nowrap; }
+.ar-budget-label .num { color: var(--accent); font-size: 1.25rem; }
+.ar-budget-bar { display: flex; gap: 2px; border-radius: var(--radius-sm); overflow: hidden; }
+.ar-budget-bar > span {
+  flex-basis: 0; min-width: 0; padding: 0.45rem 0.6rem; font-size: 0.8125rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  background: color-mix(in srgb, var(--accent) 16%, var(--surface)); color: var(--text);
+}
+.ar-budget-bar > span:nth-child(2) { background: color-mix(in srgb, var(--accent) 28%, var(--surface)); }
+.ar-budget-bar > span:nth-child(3) { background: color-mix(in srgb, var(--focus-ring) 22%, var(--surface)); }
+.ar-budget-bar .num { color: var(--muted); margin-left: 0.25rem; }
+
+/* ---------- Tracks ---------- */
+.ar-tracks { display: grid; gap: var(--ar-gap); padding-bottom: var(--ar-gap); }
+.ar-track { scroll-margin-top: 6rem; padding-top: 1.5rem; border-top: 1px solid var(--border-strong); }
+.ar-track-head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 1.25rem; align-items: start; }
+.ar-track-num { color: var(--accent); font-size: clamp(1.75rem, 2vw + 1rem, 2.5rem); line-height: 1; }
+.ar-track h2 { font-size: clamp(1.75rem, 1.6vw + 1rem, 2.5rem); line-height: 1.1; letter-spacing: -0.035em; }
+.ar-track-why { margin-top: 0.6rem !important; color: var(--muted); font-size: 1.0625rem; line-height: 1.5; max-width: 62ch; }
+.ar-track-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 0.4rem; font-size: 0.875rem; color: var(--muted); white-space: nowrap; }
+.ar-status { padding: 0.15rem 0.55rem; border-radius: var(--radius-pill); font-weight: 700; font-size: 0.75rem; background: var(--chip-bg); color: var(--chip-text); }
+.ar-status-done { background: color-mix(in srgb, var(--success) 18%, transparent); color: var(--success); }
+.ar-status-planned, .ar-status-paused { background: color-mix(in srgb, var(--muted) 15%, transparent); color: var(--muted); }
+
+.ar-modules { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75rem; margin-top: 1.75rem !important; counter-reset: none; }
+.ar-module { padding: 1.1rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+.ar-module-when { color: var(--accent); font-size: 0.8125rem; }
+.ar-module h3 { margin-top: 0.35rem; font-size: 1.05rem; line-height: 1.25; }
+.ar-module ul { margin-top: 0.75rem; display: grid; gap: 0.45rem; }
+.ar-module li { position: relative; padding-left: 0.9rem; font-size: 0.9rem; line-height: 1.45; color: var(--muted); }
+.ar-module li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 0.35rem; height: 1px; background: var(--accent); }
+
+.ar-label { color: var(--muted); font-size: 0.8125rem; font-weight: 700; margin-bottom: 0.5rem !important; }
+.ar-proof { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 0.75rem; margin-top: 0.75rem; }
+.ar-build, .ar-done { padding: 1.25rem; border-radius: var(--radius); border: 1px solid var(--border); background: var(--surface); }
+.ar-build { border-color: var(--accent); }
+.ar-build h3 { font-size: 1.15rem; line-height: 1.25; }
+.ar-build h3 + p { margin-top: 0.6rem; color: var(--muted); line-height: 1.55; }
+.ar-done ul { display: grid; gap: 0.55rem; }
+.ar-done li { position: relative; padding-left: 1.4rem; font-size: 0.9375rem; line-height: 1.45; }
+.ar-done li::before {
+  content: ""; position: absolute; left: 0; top: 0.2em; width: 0.85rem; height: 0.85rem;
+  border: 1px solid var(--border-strong); border-radius: var(--radius-sm);
+}
+
+.ar-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin-top: 1.25rem; }
+.ar-links ul { display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; }
+.ar-links a { font-size: 0.9375rem; color: var(--accent); font-weight: 600; }
+.ar-links a:hover { color: var(--accent-hover); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- Interview ---------- */
+.ar-interview { padding: 1.5rem 0 var(--ar-gap); border-top: 1px solid var(--border-strong); scroll-margin-top: 6rem; }
+.ar-section-title { font-size: clamp(1.75rem, 1.6vw + 1rem, 2.5rem); line-height: 1.1; letter-spacing: -0.035em; }
+.ar-section-lead { margin-top: 0.75rem !important; color: var(--muted); font-size: 1.0625rem; max-width: 62ch; line-height: 1.5; }
+.ar-rhythm { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75rem; margin-top: 2rem !important; }
+.ar-rhythm li { padding: 1.25rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+.ar-rhythm h3 { font-size: 1.05rem; line-height: 1.25; }
+.ar-rhythm-cadence { margin-top: 0.35rem !important; color: var(--accent); font-size: 0.8125rem; }
+.ar-rhythm li p:last-child { margin-top: 0.75rem; color: var(--muted); font-size: 0.9375rem; line-height: 1.5; }
+.ar-foot { margin-top: 1.5rem !important; color: var(--muted); }
+.ar-foot a { color: var(--accent); font-weight: 600; }
+.ar-foot a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1000px) {
+  .ar-timeline, .ar-modules, .ar-rhythm { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .ar-timeline, .ar-modules, .ar-rhythm, .ar-proof, .ar-links { grid-template-columns: minmax(0, 1fr); }
+  .ar-track-head { grid-template-columns: auto minmax(0, 1fr); }
+  .ar-track-meta { grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: flex-start; }
+  .ar-budget { grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
+  .ar-budget-bar > span { white-space: normal; line-height: 1.3; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ar-chip { transition: none; }
+  .ar-chip:hover { transform: none; }
+}
