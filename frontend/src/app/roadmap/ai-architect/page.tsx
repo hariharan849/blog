@@ -3,6 +3,8 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { getRoadmap, STATUS_LABEL } from "@/lib/roadmap";
 import { interviewRhythm, tracks, weeklyBudget } from "@/lib/careerRoadmap";
+import { getRoadmapLog } from "@/lib/roadmapLog";
+import ProofLog from "./ProofLog";
 import "./ai-architect.css";
 
 export const metadata: Metadata = {
@@ -31,6 +33,8 @@ export default function AiArchitectRoadmapPage() {
   const goals = new Map(getRoadmap().goals.map((g) => [g.id, g]));
   const quarters = [...new Set(tracks.map((t) => t.quarter))];
   const hours = weeklyBudget.reduce((n, b) => n + b.hours, 0);
+  const trackIds = new Set<string>(tracks.map((t) => t.id));
+  const proof = getRoadmapLog().entries.filter((e) => trackIds.has(e.goalId));
 
   return (
     <div className="ar">
@@ -95,9 +99,12 @@ export default function AiArchitectRoadmapPage() {
         </div>
       </section>
 
+      <ProofLog entries={proof} tracks={tracks.map((t) => ({ id: t.id, name: t.name }))} />
+
       <section className="ar-tracks" aria-label="The five tracks">
         {tracks.map((t) => {
           const g = goals.get(t.id);
+          const mine = proof.filter((e) => e.goalId === t.id);
           return (
             <article key={t.id} id={t.id} className="ar-track" aria-labelledby={`${t.id}-title`}>
               <header className="ar-track-head">
@@ -145,6 +152,17 @@ export default function AiArchitectRoadmapPage() {
                   </ul>
                 </div>
               </div>
+
+              <p className="ar-track-proof">
+                {mine.length ? (
+                  <>
+                    <span className="num">{mine.length}</span> logged, latest: {mine[0].title}.{" "}
+                    <a href={`#log-${t.id}`}>See the proof →</a>
+                  </>
+                ) : (
+                  <>Nothing logged for this track yet.</>
+                )}
+              </p>
 
               <div className="ar-links">
                 <div>

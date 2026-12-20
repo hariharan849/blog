@@ -1,0 +1,39 @@
+/* /admin/review: proof log form and weekly review. Builds on the editor styles in roadmap.css. */
+.rv h2 { margin-bottom: 0.75rem; }
+.rv > .muted { margin: 0 0 1rem; }
+.rv-form { display: grid; gap: 1rem; }
+.rv-kinds, .rv-week { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.rv-week { margin-bottom: 1rem; }
+.rv-kind {
+  min-height: 40px; padding: 0.35rem 0.85rem; border: 1px solid var(--border); border-radius: var(--radius-pill);
+  background: var(--surface); color: var(--text); font: inherit; font-weight: 600; font-size: 0.9rem; cursor: pointer;
+}
+.rv-kind:hover { border-color: var(--accent); }
+.rv-kind.active { background: var(--button); border-color: var(--button); color: var(--on-button); }
+.rv-kind:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.rv-drop { display: grid; gap: 0.4rem; padding: 0.9rem; border: 1px dashed var(--border-strong); border-radius: var(--radius); }
+.rv-drop label { display: grid; gap: 0.25rem; font-weight: 600; font-size: 0.85rem; }
+.rv-drop p { margin: 0; }
+.rv-preview { max-width: 100%; max-height: 260px; object-fit: contain; border: 1px solid var(--border); border-radius: var(--radius-sm); }
+
+.rv-log { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; gap: 0.5rem; }
+.rv-log li { display: flex; gap: 0.75rem; align-items: center; padding: 0.7rem 0.9rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+.rv-log .grow { flex: 1; min-width: 0; }
+.rv-log p { margin: 0; overflow-wrap: anywhere; }
+.rv-log-kind { flex: none; min-width: 5.5rem; font-size: 0.75rem; font-weight: 700; color: var(--accent); }
+.rv-log-title { font-weight: 600; }
+
+.rv-track { display: grid; gap: 0.6rem; }
+.rv-track label { display: grid; gap: 0.25rem; font-weight: 600; font-size: 0.85rem; }
+.rv-track-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1rem; align-items: baseline; }
+.rv-track-head h3 { margin: 0; font-size: 1.05rem; }
+.rv-progress { display: grid; grid-template-columns: minmax(0, 1fr) 5.5rem auto; gap: 0.75rem; align-items: center; }
+.rv-progress input[type="range"] { width: 100%; accent-color: var(--accent); }
+.rv-progress-num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-weight: 700; }
+.rv-progress-num em { font-style: normal; color: var(--accent); font-size: 0.85em; }
+.rv .editor-item > label + label { margin-top: 0.75rem; }
+@media (max-width: 560px) {
+  .rv-progress { grid-template-columns: minmax(0, 1fr) auto; }
+  .rv-progress select { grid-column: 1 / -1; }
+  .rv-log li { flex-wrap: wrap; }
+}

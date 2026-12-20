@@ -5,6 +5,7 @@ const TABS = [
   { href: "/admin", label: "Daily Dose" },
   { href: "/admin/companion", label: "Companion" },
   { href: "/admin/roadmap", label: "Roadmap" },
+  { href: "/admin/review", label: "Review" },
   { href: "/admin/todos", label: "Todos" },
   { href: "/admin/progress", label: "Weekly updates" },
   { href: "/admin/activity", label: "Activity" },
