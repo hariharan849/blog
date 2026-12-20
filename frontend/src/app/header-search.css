@@ -199,7 +199,7 @@ mark {
 
 /* Narrower screens: brand, a wide search box and Subscribe on the first row; the menu
    becomes a scrollable second row so nothing gets squeezed. */
-@media (max-width: 1180px) {
+@media (max-width: 1260px) {
   .header-inner {
     padding-top: 0.5rem;
     gap: 0.5rem 1rem;
@@ -246,14 +246,16 @@ mark {
   }
 }
 /* Tablet: the menu row fits, so keep it right-aligned like the desktop menu. */
-@media (min-width: 601px) and (max-width: 1180px) {
+@media (min-width: 601px) and (max-width: 1260px) {
   .nav {
     justify-content: flex-end;
   }
 }
-/* Desktop: tighten the search box and menu so all seven items and Subscribe stay on one row. */
-@media (min-width: 1181px) {
+/* Desktop: tighten the search box and menu so all eight items and Subscribe stay on one row.
+   The header runs a little wider than the page (1280px) so the eighth tab fits. */
+@media (min-width: 1261px) {
   .header-inner {
+    max-width: 1280px;
     gap: 0 1rem;
   }
   .header-search {

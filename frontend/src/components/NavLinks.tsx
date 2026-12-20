@@ -10,6 +10,7 @@ const nav = [
   { href: "/articles", label: "Articles" },
   { href: "/daily", label: "Daily Dose" },
   { href: "/interview", label: "Interview" },
+  { href: "/agentic-sdlc", label: "Agentic SDLC" },
   { href: "/about", label: "About" },
 ];
 
