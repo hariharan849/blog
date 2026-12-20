@@ -17,7 +17,8 @@ name: Daily lesson
 #   secret   FEED_ADMIN_TOKEN         same value as /dailydose/admin-token in SSM
 # The /admin "Reading list" starts this workflow with links (workflow_dispatch input
 # `urls`). It needs LESSONS_GITHUB_TOKEN on Vercel: a fine-grained token for this
-# repository with "Actions: Read and write".
+# repository with "Actions: Read and write". The Discord /add command
+# (frontend/src/app/api/discord) starts it the same way, with the same token.
 
 on:
   schedule:
@@ -26,6 +27,10 @@ on:
     inputs:
       urls:
         description: "Optional: video, repo or feed links separated by spaces, instead of the sources file"
+        required: false
+        default: ""
+      text:
+        description: "Optional: the post's text, pasted by hand, for one link that can't be fetched (e.g. LinkedIn)"
         required: false
         default: ""
 
@@ -46,6 +51,7 @@ jobs:
       WEBSHARE_PROXY_USERNAME: ${{ secrets.WEBSHARE_PROXY_USERNAME }}
       WEBSHARE_PROXY_PASSWORD: ${{ secrets.WEBSHARE_PROXY_PASSWORD }}
       URLS: ${{ inputs.urls }}
+      PASTED_TEXT: ${{ inputs.text }}
     steps:
       - name: Check setup
         id: setup
@@ -79,6 +85,7 @@ jobs:
           fi
           args=()
           for u in $URLS; do args+=(--url "$u"); done
+          if [ -n "$PASTED_TEXT" ]; then args+=(--text "$PASTED_TEXT"); fi
           uv run --no-sync --project lessons python lessons/make_lesson.py "${args[@]}"
 
       - name: Commit lessons

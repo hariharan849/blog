@@ -322,7 +322,13 @@ def new_items(sources: list[dict], state: dict, done: set[str]) -> list[tuple[di
         for it in items:
             record = state["items"].get(it.key, {})
             # A link asked for by hand (--url) may be something a feed marked as seen when it was added.
-            blocking = ("published", "skipped") if source.get("requested") else ("baseline", "published", "skipped")
+            # Pasted text gets a link past an earlier "skipped" (e.g. LinkedIn, which can't be fetched).
+            if source.get("text"):
+                blocking: tuple[str, ...] = ("published",)
+            elif source.get("requested"):
+                blocking = ("published", "skipped")
+            else:
+                blocking = ("baseline", "published", "skipped")
             if it.key in done or it.key in seen_keys or record.get("status") in blocking:
                 continue
             seen_keys.add(it.key)
@@ -383,11 +389,23 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--posts-dir", type=Path, default=POSTS_DIR)
     p.add_argument("--state", type=Path, default=STATE_FILE)
     p.add_argument("--dry-run", action="store_true", help="list new items without extracting or writing")
+    p.add_argument(
+        "--text",
+        default="",
+        help="the page's text, pasted by hand, for a page that can't be fetched (e.g. LinkedIn); needs exactly one --url",
+    )
     args = p.parse_args(argv)
+    pasted = args.text.strip()
+    if pasted and len(args.url) != 1:
+        p.error("--text needs exactly one --url")
 
+    extractor = connectors.extract
     if args.url:
         sources = [{"type": guess_type(u), "url": u, "backfill": True, "requested": True} for u in args.url]
         settings: dict = {}
+        if pasted:
+            sources[0].update(type="article", text=True)
+            extractor = pasted_text_extractor(pasted)
     else:
         sources, settings = load_sources(args.sources)
         if not sources:
@@ -396,12 +414,26 @@ def main(argv: list[str] | None = None) -> int:
     state = load_state(args.state)
     # Links asked for by hand all get written; the daily run is capped by settings.max_per_run.
     limit = args.limit or (len(args.url) if args.url else int(settings.get("max_per_run", 3)))
-    written = run(sources, state, limit=limit, date=args.date, posts_dir=args.posts_dir, dry_run=args.dry_run)
+    written = run(
+        sources, state, limit=limit, date=args.date, posts_dir=args.posts_dir, dry_run=args.dry_run, extractor=extractor
+    )
     if not args.dry_run:
         save_state(state, args.state)
     if not written and not args.dry_run:
         print("No new lessons this run.")
     return 0
+
+
+def pasted_text_extractor(text: str):
+    """An extractor that uses text pasted by hand instead of fetching the page."""
+
+    def extract(item: Item) -> str:
+        if item.title == item.url:  # never fetched, so name it after the post's first line
+            first = next((ln.strip() for ln in text.splitlines() if ln.strip()), "")
+            item.title = first if len(first) <= 90 else first[:90].rsplit(" ", 1)[0] + "…"
+        return text
+
+    return extract
 
 
 def guess_type(url: str) -> str:
