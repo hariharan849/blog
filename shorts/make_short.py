@@ -26,10 +26,11 @@ import urllib.request
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
+from clone_voice import CACHE, cloned_voice
+
 ROOT = Path(__file__).resolve().parent
 LESSONS = ROOT.parent / "frontend/content/lessons"
 SITE_URL = os.environ.get("NEXT_PUBLIC_SITE_URL", "https://blog-topaz-chi.vercel.app").rstrip("/")
-CACHE = Path.home() / ".cache/lesson-shorts"
 MODEL_URL = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/"
 MODEL_FILES = {
     "kokoro-v1.0.int8.onnx": "6e742170d309016e5891a994e1ce1559c702a2ccd0075e67ef7157974f6406cb",
@@ -95,17 +96,23 @@ def timeline(script: dict, durations: list[list[float]]) -> dict:
     return {"source": script["source"], "scenes": scenes, "captions": captions, "duration": round(t - SCENE_GAP + TAIL, 3)}
 
 
-def narrate(script: dict, wav: Path) -> dict:
-    import numpy as np
-    import soundfile as sf
+def ai_voice(voice: str):
+    """A ready-made Kokoro voice: returns line -> (samples, sample rate)."""
     from kokoro_onnx import Kokoro
 
     kokoro = Kokoro(*(str(model_file(n)) for n in MODEL_FILES))
+    return lambda line: kokoro.create(line, voice=voice, speed=1.05, lang="en-us")
+
+
+def narrate(script: dict, wav: Path, speak) -> dict:
+    import numpy as np
+    import soundfile as sf
+
     clips, rate = [], 24000
     for scene in script["scenes"]:
         clips.append([])
         for line in scene["say"]:
-            samples, rate = kokoro.create(line, voice=script["voice"], speed=1.05, lang="en-us")
+            samples, rate = speak(line)
             loud = np.flatnonzero(np.abs(samples) > 0.01)  # trim the silence around the clip
             clips[-1].append(samples[loud[0] : loud[-1] + 1])
     data = timeline(script, [[len(c) / rate for c in scene] for scene in clips])
@@ -155,6 +162,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--out", type=Path, default=ROOT / "out")
     ap.add_argument("--stills", help="only draw these seconds as JPEGs, e.g. 1,12.5,30")
     ap.add_argument("--voice", help="try another Kokoro voice, e.g. am_fenrir, without editing the script")
+    ap.add_argument("--clone", type=Path, metavar="SAMPLE", help="speak in the voice of this recording (see clone_voice.py)")
     args = ap.parse_args(argv)
     slug, script = args.script.stem, json.loads(args.script.read_text(encoding="utf8"))
     script["voice"] = args.voice or script.get("voice", DEFAULT_VOICE)
@@ -163,7 +171,7 @@ def main(argv: list[str] | None = None) -> int:
 
     with tempfile.TemporaryDirectory() as tmp:
         wav = Path(tmp) / "voice.wav"
-        data = narrate(script, wav)
+        data = narrate(script, wav, cloned_voice(args.clone) if args.clone else ai_voice(script["voice"]))
         if data["duration"] > MAX_SECONDS:
             raise SystemExit(f"{data['duration']:.0f}s is too long for a Short (limit {MAX_SECONDS}s).")
         if args.stills:

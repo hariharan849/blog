@@ -5,7 +5,7 @@
 | [`frontend/`](frontend/README.md) | Portfolio, Markdown blog, Daily Dose pages, admin | Next.js 15, TypeScript, NextAuth (GitHub) → Vercel |
 | [`backend/`](backend/README.md) | Nightly feed collector, email digest, API | Python 3.12, AWS Lambda, EventBridge Scheduler, DynamoDB, SES, API Gateway, AWS SAM |
 | [`lessons/`](#daily-lessons) | Daily lessons from YouTube, Substack, Medium, RSS and GitHub | Python 3.12, youtube-transcript-api, yt-dlp, trafilatura, Claude API, GitHub Actions |
-| [`shorts/`](#youtube-shorts) | Vertical videos for YouTube Shorts made from lessons | Python 3.12, Kokoro TTS, Playwright, ffmpeg |
+| [`shorts/`](#youtube-shorts) | Vertical videos for YouTube Shorts made from lessons | Python 3.12, Kokoro and Pocket TTS, Playwright, ffmpeg |
 
 The site is a portfolio first (home, projects, about, blog). The **Daily Dose** tab is the engineering-world side: a daily lesson at the top, then new posts from the writers I follow.
 
@@ -60,3 +60,5 @@ uv run --project shorts python shorts/make_short.py shorts/scripts/<lesson-slug>
 ```
 
 The video and a `.txt` with its title and description land in `shorts/out/` (not committed). Add `--stills 2,10,30` to preview those seconds as images first. Uploading to YouTube is done by hand for now.
+
+To use your own voice, add `--clone my-voice.m4a`: 20 to 30 seconds of you talking naturally in a quiet room. The cloning (Pocket TTS) runs on your machine, so the recording isn't sent anywhere; keep it out of git. Every line is checked with speech recognition and redone if a word is dropped.
