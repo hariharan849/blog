@@ -5,6 +5,7 @@
 | [`frontend/`](frontend/README.md) | Portfolio, Markdown blog, Daily Dose pages, admin | Next.js 15, TypeScript, NextAuth (GitHub) → Vercel |
 | [`backend/`](backend/README.md) | Nightly feed collector, email digest, API | Python 3.12, AWS Lambda, EventBridge Scheduler, DynamoDB, SES, API Gateway, AWS SAM |
 | [`lessons/`](#daily-lessons) | Daily lessons from YouTube, Substack, Medium, RSS and GitHub | Python 3.12, youtube-transcript-api, yt-dlp, trafilatura, Claude API, GitHub Actions |
+| [`shorts/`](#youtube-shorts) | Vertical videos for YouTube Shorts made from lessons | Python 3.12, Kokoro TTS, Playwright, ffmpeg |
 
 The site is a portfolio first (home, projects, about, blog). The **Daily Dose** tab is the engineering-world side: a daily lesson at the top, then new posts from the writers I follow.
 
@@ -48,3 +49,14 @@ uv run pytest -q tests
 Lessons are plain Markdown, so edit or delete one like any other file.
 
 Visitors can also **subscribe by email** from the Daily Dose pages. After each lesson is committed, the workflow runs `lessons/announce.py`, and the backend emails confirmed subscribers a short version that links back to the full lesson. This stays off until the backend is deployed and `FEED_API_URL` / `FEED_ADMIN_TOKEN` are set; see [backend/README.md](backend/README.md#email-subscriptions).
+
+## YouTube Shorts
+
+`shorts/make_short.py` turns a script in `shorts/scripts/` into a 1080x1920 MP4 with a voiceover and word-by-word captions, in the site's dark theme. The script is a JSON file named after its lesson; each scene (`statement`, `versus`, `flow` or `outro`) says what appears on screen and which lines are spoken. The voice (Kokoro) runs locally, so there is no key and no cost per video.
+
+```bash
+uv run --project shorts playwright install chromium   # once; also needs ffmpeg and an emoji font
+uv run --project shorts python shorts/make_short.py shorts/scripts/<lesson-slug>.json
+```
+
+The video and a `.txt` with its title and description land in `shorts/out/` (not committed). Add `--stills 2,10,30` to preview those seconds as images first. Uploading to YouTube is done by hand for now.
