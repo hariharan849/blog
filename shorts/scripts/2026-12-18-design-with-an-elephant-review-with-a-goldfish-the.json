@@ -1,0 +1,64 @@
+{
+  "title": "Never let an AI agent review its own design",
+  "description": "Google's open-source Elephant-Goldfish Model splits spec-driven development in two: one agent that remembers everything writes the spec, and reviewers that remember nothing check it.",
+  "source": "github.com/google/elephant-goldfish-model",
+  "hashtags": ["AIagents", "ClaudeCode", "SoftwareEngineering", "Shorts"],
+  "voice": "am_michael",
+  "scenes": [
+    {
+      "kind": "statement",
+      "eyebrow": "AI coding agents",
+      "text": "Never let an AI agent review its *own* design.",
+      "say": ["Never let an AI agent review its own design.", "It already agrees with itself."]
+    },
+    {
+      "kind": "versus",
+      "heading": "Split the job in two",
+      "say": [
+        "Google's open source plugin splits the job in two.",
+        "The elephant remembers everything: your project, your requirements, every past decision. It writes the spec.",
+        "The goldfish remembers nothing. It sees only the document, and the sources it points to."
+      ],
+      "cards": [
+        { "at": 1, "icon": "🐘", "name": "Elephant", "role": "writes the spec", "chips": ["project", "requirements", "past decisions"] },
+        { "at": 2, "icon": "goldfish.svg", "name": "Goldfish", "role": "reviews the spec", "chips": ["the document"], "empty": 2 }
+      ]
+    },
+    {
+      "kind": "statement",
+      "eyebrow": "Why it works",
+      "text": "Fresh eyes find what you *forgot* to write down.",
+      "say": ["A reviewer who shares the author's reasoning tends to agree with it.", "Fresh eyes find what you forgot to write down."]
+    },
+    {
+      "kind": "flow",
+      "heading": "From idea to code",
+      "say": [
+        "First, goldfish try to shoot the idea down.",
+        "The elephant drafts the spec, one section at a time.",
+        "New goldfish review it, stage by stage.",
+        "You settle the trade-offs, and approve.",
+        "Only then does an agent write code."
+      ],
+      "steps": [
+        { "at": 0, "icon": "goldfish.svg", "name": "Brainstorm", "note": "attack the idea" },
+        { "at": 1, "icon": "🐘", "name": "Draft", "note": "section by section" },
+        { "at": 2, "icon": "goldfish.svg", "name": "Review", "note": "no memory of the chat" },
+        { "at": 3, "icon": "🧑", "name": "Approve", "note": "you decide" },
+        { "at": 4, "icon": "🤖", "name": "Code", "note": "only from the spec" }
+      ]
+    },
+    {
+      "kind": "statement",
+      "eyebrow": "Steal this check",
+      "text": "Ask a fresh agent to explain your spec *back* to you.",
+      "say": ["Here is the check to steal.", "Give a fresh agent only the document, and ask it to explain it back.", "If it gets it wrong, your spec isn't finished."]
+    },
+    {
+      "kind": "outro",
+      "text": "Design with an *elephant.* Review with a *goldfish.*",
+      "cta": "Full lesson on my blog",
+      "say": ["Design with an elephant. Review with a goldfish.", "The full lesson is on my blog."]
+    }
+  ]
+}
