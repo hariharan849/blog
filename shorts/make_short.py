@@ -36,6 +36,7 @@ MODEL_FILES = {
     "voices-v1.0.bin": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d",
 }
 
+DEFAULT_VOICE = "af_heart"
 FPS = 30
 MAX_SECONDS = 180  # YouTube treats vertical videos up to 3 minutes as Shorts
 LEAD, LINE_GAP, SCENE_GAP, TAIL = 0.3, 0.18, 0.4, 1.2  # seconds of silence
@@ -104,7 +105,7 @@ def narrate(script: dict, wav: Path) -> dict:
     for scene in script["scenes"]:
         clips.append([])
         for line in scene["say"]:
-            samples, rate = kokoro.create(line, voice=script.get("voice", "am_michael"), speed=1.05, lang="en-us")
+            samples, rate = kokoro.create(line, voice=script["voice"], speed=1.05, lang="en-us")
             loud = np.flatnonzero(np.abs(samples) > 0.01)  # trim the silence around the clip
             clips[-1].append(samples[loud[0] : loud[-1] + 1])
     data = timeline(script, [[len(c) / rate for c in scene] for scene in clips])
@@ -153,8 +154,10 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("script", type=Path)
     ap.add_argument("--out", type=Path, default=ROOT / "out")
     ap.add_argument("--stills", help="only draw these seconds as JPEGs, e.g. 1,12.5,30")
+    ap.add_argument("--voice", help="try another Kokoro voice, e.g. am_fenrir, without editing the script")
     args = ap.parse_args(argv)
     slug, script = args.script.stem, json.loads(args.script.read_text(encoding="utf8"))
+    script["voice"] = args.voice or script.get("voice", DEFAULT_VOICE)
     check(script, slug)
     args.out.mkdir(parents=True, exist_ok=True)
 

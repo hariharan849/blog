@@ -3,7 +3,6 @@
   "description": "Google's open-source Elephant-Goldfish Model splits spec-driven development in two: one agent that remembers everything writes the spec, and reviewers that remember nothing check it.",
   "source": "github.com/google/elephant-goldfish-model",
   "hashtags": ["AIagents", "ClaudeCode", "SoftwareEngineering", "Shorts"],
-  "voice": "am_michael",
   "scenes": [
     {
       "kind": "statement",
