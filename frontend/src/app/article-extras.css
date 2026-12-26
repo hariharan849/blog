@@ -10,21 +10,100 @@
 }
 .reading-progress-bar {
   height: 100%;
-  background: var(--brand-2);
+  background: var(--accent);
   transform-origin: left center;
-  transition: transform 80ms linear;
+  transform: scaleX(0);
 }
-@media (prefers-reduced-motion: reduce) {
-  .reading-progress-bar {
-    transition: none;
+/* The browser drives the bar from the article's own scroll position. ReadingProgress.tsx
+   sets the transform by hand only where this is not supported. */
+@supports (animation-timeline: view()) {
+  article:has(.reading-progress) {
+    view-timeline: --article block;
+    view-timeline-inset: 0;
   }
+  .reading-progress-bar {
+    /* !important: this follows the reader's own scrolling, so the reduced-motion reset must not collapse it. */
+    animation: reading-progress auto linear both !important;
+    animation-timeline: --article !important;
+    animation-range: contain 0% contain 100% !important;
+  }
+  @keyframes reading-progress {
+    to {
+      transform: scaleX(1);
+    }
+  }
+}
+
+/* ---------- Article layout and "On this page" ----------
+   Phones and small laptops: a closed disclosure above the text. From 77rem the list moves
+   beside the article, stays in view and marks the section being read. */
+.toc-side {
+  display: none;
+}
+@media (min-width: 77rem) {
+  .narrow:has(> .toc-side) {
+    display: grid;
+    grid-template-columns: minmax(0, 760px) 15rem;
+    column-gap: 4rem;
+    justify-content: center;
+    max-width: none;
+  }
+  .narrow:has(> .toc-side) > * {
+    grid-column: 1;
+    min-width: 0;
+  }
+  .narrow:has(> .toc-side) > :is(.button, .actions) {
+    justify-self: start;
+  }
+  .narrow > .toc {
+    display: none;
+  }
+  .narrow > .toc-side {
+    display: block;
+    grid-column: 2;
+    grid-row: 1 / span 20;
+    align-self: start;
+    position: sticky;
+    top: 5.5rem;
+    max-height: calc(100dvh - 7rem);
+    overflow-y: auto;
+    margin-top: 1.5rem;
+    font-size: 0.9rem;
+    line-height: 1.4;
+  }
+}
+.toc-side-title {
+  margin: 0 0 0.5rem;
+  font-weight: 700;
+}
+.toc-side ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.toc-side a {
+  display: block;
+  padding: 0.35rem 0.75rem;
+  border-left: 2px solid var(--border);
+  color: var(--muted);
+}
+.toc-side .toc-sub a {
+  padding-left: 1.5rem;
+}
+.toc-side a:hover {
+  color: var(--text);
+  text-decoration: none;
+}
+.toc-side a[aria-current] {
+  border-left-color: var(--accent);
+  color: var(--text);
+  font-weight: 600;
 }
 
 .toc {
   margin: 0 0 1.75rem;
   padding: 0.9rem 1.1rem;
   border: 1px solid var(--border);
-  border-left: 4px solid var(--accent);
   border-radius: var(--radius);
   background: var(--surface);
 }
@@ -33,12 +112,16 @@
   font-weight: 700;
   color: var(--text);
 }
+.toc .toc-count {
+  color: var(--muted);
+  font-weight: 400;
+}
 .toc ol {
   margin: 0.6rem 0 0;
   padding-left: 1.2rem;
 }
 .toc li {
-  margin: 0.25rem 0;
+  margin: 0;
 }
 .toc li.toc-sub {
   margin-left: 1rem;
@@ -46,17 +129,14 @@
   font-size: 0.95em;
 }
 .toc a {
+  display: block;
+  padding: 0.35rem 0;
   color: var(--accent);
   text-decoration: none;
 }
 .toc a:hover {
   text-decoration: underline;
 }
-.prose h2[id],
-.prose h3[id] {
-  scroll-margin-top: 5rem;
-}
-
 .related {
   margin: 2rem 0 1.5rem;
 }
@@ -93,8 +173,6 @@
 .related-kind {
   font-size: 0.75rem;
   font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
   color: var(--accent);
 }
 .related-title {
@@ -129,10 +207,8 @@
   font-size: 0.95rem;
 }
 .source-credit-label {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: var(--tracking-label);
+  font-size: 0.85rem;
+  font-weight: 600;
   color: var(--muted);
 }
 .source-credit-bottom {
@@ -152,4 +228,24 @@
 }
 .source-credit a:not(.button) {
   overflow-wrap: anywhere;
+}
+
+/* ---------- Touch screens: roomier targets ---------- */
+@media (pointer: coarse) {
+  :is(.chip, .view-tabs a, .share .button, .pager-link, .about-links .button) {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .toc summary {
+    padding: 0.4rem 0;
+  }
+  .toc a,
+  .footer-list a {
+    display: block;
+    padding: 0.6rem 0;
+  }
+  .footer-list {
+    gap: 0;
+  }
 }

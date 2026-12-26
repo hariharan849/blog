@@ -44,7 +44,7 @@ export default async function SearchPage({ searchParams }: Props) {
       <section className="hero">
         <p className="eyebrow">Search</p>
         <h1>{q ? <>Results for &ldquo;{q}&rdquo;</> : "Search the site"}</h1>
-        <form action="/search" role="search" className="search-form">
+        <form action="/search" role="search" aria-label="All content" className="search-form">
           <label htmlFor="search-page-q" className="visually-hidden">
             Search projects, articles, lessons and posts
           </label>

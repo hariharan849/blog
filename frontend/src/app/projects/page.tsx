@@ -27,8 +27,8 @@ export default function ProjectsPage() {
   // Projects that have a write-up, with the first diagram (<pre>) from that write-up.
   const architectures: Architecture[] = projects.flatMap((p) => {
     const slug = projectSlug(p);
-    const pre = getProjectWriteup(slug)?.html.match(/<pre>[\s\S]*?<\/pre>/)?.[0];
-    return pre ? [{ slug, name: p.name, short: SHORT[slug] ?? p.name, diagram: pre }] : [];
+    const pre = getProjectWriteup(slug)?.html.match(/<pre[^>]*>[\s\S]*?<\/pre>/)?.[0];
+    return pre ? [{ slug, name: p.name, short: SHORT[slug] ?? p.name, diagram: pre.replace(/<pre[^>]*>/, "<pre>") }] : [];
   });
   const withWriteup = new Set(architectures.map((a) => a.slug));
   const groups = projectCategories

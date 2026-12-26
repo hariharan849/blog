@@ -113,7 +113,7 @@ export default function AgenticSdlcPage() {
                       <span>Install</span>
                       <CopyButton text={commands} />
                     </div>
-                    <pre>
+                    <pre tabIndex={0} role="group" aria-label={`Install commands for ${p.name}`}>
                       <code>{commands}</code>
                     </pre>
                   </div>
@@ -164,7 +164,7 @@ export default function AgenticSdlcPage() {
             <span>setup.sh</span>
             <CopyButton text={fullInstall} label="Copy all" />
           </div>
-          <pre>
+          <pre tabIndex={0} role="group" aria-label="Full setup script">
             <code>{fullInstall}</code>
           </pre>
         </div>

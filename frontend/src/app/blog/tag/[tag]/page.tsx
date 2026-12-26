@@ -31,6 +31,7 @@ export default async function TagPage({ params, searchParams }: Props) {
         <h1>#{tag}</h1>
       </section>
       <div className="stack">
+        <h2 className="visually-hidden">Posts with this tag</h2>
         {posts.map((p) => (
           <PostCard key={p.slug} post={p} />
         ))}

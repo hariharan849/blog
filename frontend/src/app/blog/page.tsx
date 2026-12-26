@@ -31,6 +31,7 @@ export default async function BlogPage({ searchParams }: Props) {
       </section>
       {pager.total ? (
         <div className="stack">
+          <h2 className="visually-hidden">All posts</h2>
           {posts.map((p) => (
             <PostCard key={p.slug} post={p} />
           ))}

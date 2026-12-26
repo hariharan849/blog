@@ -30,6 +30,7 @@ export default function SubscribeForm({ compact = false }: { compact?: boolean }
               autoComplete="email"
               required
               aria-invalid={result && !result.ok ? true : undefined}
+              aria-describedby={result && !result.ok ? "subscribe-error" : undefined}
             />
             {/* Honeypot: hidden from people, filled in by bots. */}
             <input name="company" tabIndex={-1} autoComplete="off" className="visually-hidden" aria-hidden="true" />
@@ -39,7 +40,7 @@ export default function SubscribeForm({ compact = false }: { compact?: boolean }
           </form>
         )}
         {result && !result.ok && (
-          <p className="field-error" role="alert">
+          <p id="subscribe-error" className="field-error" role="alert">
             {result.message}
           </p>
         )}

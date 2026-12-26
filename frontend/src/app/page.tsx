@@ -4,7 +4,6 @@ import { projectSlug, projects } from "@/lib/projects";
 import { getLessons, getPosts } from "@/lib/posts";
 import { getQuestions } from "@/lib/interview";
 import { formatDate } from "@/lib/format";
-import Spotlight from "@/components/Spotlight";
 import SubscribeForm from "@/components/SubscribeForm";
 import "./landing.css";
 
@@ -47,14 +46,6 @@ export default function HomePage() {
   return (
     <div className="lp">
       <section className="banner lp-hero">
-        <div className="lp-aurora" aria-hidden="true">
-          <span />
-          <span />
-          <span />
-        </div>
-        <div className="lp-grid-bg" aria-hidden="true" />
-        <div className="lp-beam" aria-hidden="true" />
-
         <div className="lp-hero-inner">
           <div className="lp-hero-copy">
             <p className="lp-pill">
@@ -111,13 +102,8 @@ export default function HomePage() {
         </dl>
       </section>
 
-      <section className="lp-marquee" aria-label="Tools I work with">
+      <section className="lp-tools" aria-label="Tools I work with">
         <ul>
-          {stack.map((s) => (
-            <li key={s}>{s}</li>
-          ))}
-        </ul>
-        <ul aria-hidden="true">
           {stack.map((s) => (
             <li key={s}>{s}</li>
           ))}
@@ -129,7 +115,7 @@ export default function HomePage() {
         <h2 className="lp-title">Projects, lessons and prep</h2>
 
         <div className="lp-bento">
-          <Spotlight className="lp-tile lp-tile-projects lp-reveal">
+          <div className="lp-tile lp-tile-projects lp-reveal">
             <p className="lp-tile-kicker">Projects</p>
             <h3>Agents, RAG and MLOps I&apos;ve shipped</h3>
             <ul className="lp-project-list">
@@ -143,9 +129,9 @@ export default function HomePage() {
             <Link href="/projects" className="lp-tile-link">
               See all {projects.length} projects <span aria-hidden="true">→</span>
             </Link>
-          </Spotlight>
+          </div>
 
-          <Spotlight className="lp-tile lp-tile-wide lp-tile-daily lp-reveal">
+          <div className="lp-tile lp-tile-wide lp-tile-daily lp-reveal">
             <p className="lp-tile-kicker">Daily Dose</p>
             <h3>One engineering lesson, every morning</h3>
             {lesson && (
@@ -157,18 +143,18 @@ export default function HomePage() {
             <Link href="/daily" className="lp-tile-link">
               Browse {lessons.length} lessons <span aria-hidden="true">→</span>
             </Link>
-          </Spotlight>
+          </div>
 
-          <Spotlight className="lp-tile lp-reveal">
+          <div className="lp-tile lp-reveal">
             <p className="lp-tile-kicker">Interview Prep</p>
             <p className="lp-big">{questions.length}</p>
             <p className="lp-tile-text">written answers, from LLM internals to ML coding.</p>
             <Link href="/interview" className="lp-tile-link">
               Start practising <span aria-hidden="true">→</span>
             </Link>
-          </Spotlight>
+          </div>
 
-          <Spotlight className="lp-tile lp-reveal">
+          <div className="lp-tile lp-reveal">
             <p className="lp-tile-kicker">System Design</p>
             <p className="lp-big">{sdLessons + sdQuestions}</p>
             <p className="lp-tile-text">
@@ -177,9 +163,9 @@ export default function HomePage() {
             <Link href="/system-design" className="lp-tile-link">
               Open the tab <span aria-hidden="true">→</span>
             </Link>
-          </Spotlight>
+          </div>
 
-          <Spotlight className="lp-tile lp-tile-wide lp-tile-about lp-reveal">
+          <div className="lp-tile lp-tile-wide lp-tile-about lp-reveal">
             {profile.avatar && (
               // eslint-disable-next-line @next/next/no-img-element
               <img src={profile.avatar} alt="" width={72} height={72} className="lp-avatar" loading="lazy" />
@@ -192,25 +178,25 @@ export default function HomePage() {
                 Read my story <span aria-hidden="true">→</span>
               </Link>
             </div>
-          </Spotlight>
+          </div>
 
-          <Spotlight className="lp-tile lp-reveal">
+          <div className="lp-tile lp-reveal">
             <p className="lp-tile-kicker">Articles</p>
             <h3>Long-form writing</h3>
             <p className="lp-tile-text">Deeper dives I publish on Medium.</p>
             <Link href="/articles" className="lp-tile-link">
               Read articles <span aria-hidden="true">→</span>
             </Link>
-          </Spotlight>
+          </div>
 
-          <Spotlight className="lp-tile lp-reveal">
+          <div className="lp-tile lp-reveal">
             <p className="lp-tile-kicker">Roadmap</p>
             <h3>What I&apos;m learning next</h3>
             <p className="lp-tile-text">My public learning plan and progress.</p>
             <Link href="/roadmap" className="lp-tile-link">
               See the roadmap <span aria-hidden="true">→</span>
             </Link>
-          </Spotlight>
+          </div>
         </div>
       </section>
 
@@ -238,7 +224,6 @@ export default function HomePage() {
       )}
 
       <section className="banner lp-cta">
-        <div className="lp-cta-glow" aria-hidden="true" />
         <div className="lp-cta-inner">
           <div>
             <h2>Get one sharp engineering lesson every morning.</h2>

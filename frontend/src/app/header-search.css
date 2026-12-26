@@ -32,7 +32,7 @@
 }
 mark {
   background: color-mix(in srgb, var(--highlight) 55%, transparent);
-  color: inherit;
+  color: var(--text);
   border-radius: 3px;
   padding: 0 0.1em;
 }
@@ -44,34 +44,48 @@ mark {
 }
 
 /* ---------- Header ----------
-   The header is a raised panel, one step lighter than the page (surface-2 vs bg), so the bar and
-   its tabs read as their own layer on the always-dark site. Neon edge on top, a cyan hairline and a
-   drop shadow underneath. The tabs sit in an inset track; the current tab is a filled cyan chip. */
+   A raised panel, one step lighter than the page (surface-2 vs bg), always a single row.
+   While the reader scrolls down it slides away and comes back on the first scroll up
+   (CSS scroll-state queries; browsers without them simply keep it in place). */
+html {
+  container-type: scroll-state;
+  scroll-padding-top: 5rem;
+}
 .site-header {
   position: sticky;
   top: 0;
   z-index: 50;
-  background:
-    linear-gradient(180deg, rgba(34, 211, 238, 0.07), rgba(34, 211, 238, 0) 70%),
-    var(--header-bg);
-  backdrop-filter: saturate(180%) blur(12px);
-  -webkit-backdrop-filter: saturate(180%) blur(12px);
-  border-bottom: 1px solid rgba(34, 211, 238, 0.35);
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55), 0 1px 14px rgba(34, 211, 238, 0.12);
+  background: var(--header-bg);
+  border-bottom: 1px solid var(--border-strong);
 }
-.site-header::before {
-  content: "";
+@media (prefers-reduced-motion: no-preference) {
+  .site-header {
+    transition: transform 0.22s ease-out;
+  }
+}
+@container scroll-state((scrolled: bottom) and (scrollable: top)) {
+  .site-header:not(:focus-within, :has(:popover-open)) {
+    transform: translateY(-100%);
+  }
+}
+.skip-link {
   position: absolute;
-  inset: 0 0 auto;
-  height: 2px;
-  background: linear-gradient(90deg, var(--accent), var(--accent-2) 55%, var(--accent));
-  pointer-events: none;
+  left: 1rem;
+  top: 0.75rem;
+  z-index: 110;
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius-sm);
+  background: var(--button);
+  color: var(--on-button);
+  font-weight: 700;
+}
+.skip-link:not(:focus) {
+  transform: translateY(-200%);
 }
 .header-inner {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 0 1.25rem;
+  gap: 1rem;
   min-height: 64px;
 }
 .brand {
@@ -106,50 +120,6 @@ mark {
   font-size: 1.02rem;
   white-space: nowrap;
 }
-/* Desktop order: brand, search, then the menu pushed right next to Subscribe. */
-.nav {
-  order: 2;
-  display: flex;
-  align-items: center;
-  gap: 2px;
-  margin-left: auto;
-  padding: 3px;
-  background: rgba(5, 6, 13, 0.6);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-}
-.nav a {
-  display: flex;
-  align-items: center;
-  min-height: 32px;
-  padding: 0 0.6rem;
-  border-radius: 3px;
-  color: var(--muted);
-  font-weight: 600;
-  font-size: 0.93rem;
-  white-space: nowrap;
-  transition: color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
-}
-.nav a:hover {
-  color: var(--text);
-  background: rgba(34, 211, 238, 0.08);
-  text-decoration: none;
-}
-.nav a.active {
-  color: var(--chip-text);
-  background: rgba(34, 211, 238, 0.16);
-  box-shadow: inset 0 0 0 1px rgba(34, 211, 238, 0.55), 0 0 12px rgba(34, 211, 238, 0.18);
-}
-.nav a:focus-visible {
-  outline: 2px solid var(--focus-ring);
-  outline-offset: 1px;
-}
-@media (prefers-reduced-motion: reduce) {
-  .nav a {
-    transition: none;
-  }
-}
-
 /* Search box: same height, radius and border as the site's buttons and inputs. */
 .header-search {
   order: 1;
@@ -160,7 +130,7 @@ mark {
   min-width: 0;
 }
 .header-search input {
-  height: 38px;
+  min-height: 40px;
   width: 100%;
   padding: 0 0.85rem 0 2.3rem;
   /* --muted, not --border: a field's edge needs 3:1 against the header. */
@@ -186,7 +156,7 @@ mark {
   pointer-events: none;
 }
 .header-cta.button {
-  height: 38px;
+  min-height: 40px;
   display: inline-flex;
   align-items: center;
   padding: 0 1rem;
@@ -197,71 +167,193 @@ mark {
   order: 3;
 }
 
-/* Narrower screens: brand, a wide search box and Subscribe on the first row; the menu
-   becomes a scrollable second row so nothing gets squeezed. */
-@media (max-width: 1260px) {
-  .header-inner {
-    padding-top: 0.5rem;
-    gap: 0.5rem 1rem;
+
+/* ---------- Site menu ----------
+   One list of links. Where the row is too narrow it is a native popover under the Menu
+   button; from 79rem up the same list sits inline. The breakpoint is in rem so larger
+   browser text switches to the menu earlier. */
+.nav {
+  order: 2;
+  margin-left: auto;
+}
+.header-cta.button {
+  order: 3;
+}
+.menu-button,
+.search-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 0.8rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text);
+  font-family: var(--font);
+}
+.menu-button {
+  anchor-name: --menu-button;
+}
+.menu-button svg,
+.search-link svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+:is(.menu-button, .search-link):hover {
+  background: var(--surface);
+  border-color: var(--accent);
+  color: var(--text);
+}
+.search-link {
+  display: none;
+  order: 1;
+  margin-left: auto;
+  padding: 0;
+}
+.site-menu {
+  margin: 0;
+  padding: 0.5rem;
+  list-style: none;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  color: var(--text);
+}
+.site-menu a {
+  display: flex;
+  align-items: center;
+  color: var(--muted);
+  font-weight: 600;
+  white-space: nowrap;
+  border-radius: var(--radius-sm);
+}
+.site-menu a:hover {
+  color: var(--text);
+  background: var(--surface);
+  text-decoration: none;
+}
+.site-menu a[aria-current] {
+  color: var(--text);
+}
+@media (max-width: 78.99rem) {
+  .site-menu {
+    position: fixed;
+    inset: auto;
+    inset-block-start: 4.5rem;
+    inset-block-start: calc(anchor(--menu-button bottom) + 0.6rem);
+    inset-inline-end: 1rem;
+    width: min(20rem, calc(100dvw - 2rem));
+    max-height: calc(100dvh - 6rem);
+    overflow: auto;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
   }
+  .site-menu a {
+    min-height: 46px;
+    padding: 0 0.9rem;
+  }
+  .site-menu a[aria-current] {
+    background: var(--chip-bg);
+    box-shadow: inset 3px 0 0 var(--accent);
+  }
+  .site-menu::backdrop {
+    background: rgba(5, 8, 12, 0.5);
+  }
+}
+@media (max-width: 78.99rem) and (prefers-reduced-motion: no-preference) {
+  .site-menu {
+    opacity: 0;
+    translate: 0 -6px;
+    transition: opacity 0.15s ease-out, translate 0.15s ease-out, display 0.15s, overlay 0.15s;
+    transition-behavior: allow-discrete;
+  }
+  .site-menu:popover-open {
+    opacity: 1;
+    translate: 0 0;
+  }
+  @starting-style {
+    .site-menu:popover-open {
+      opacity: 0;
+      translate: 0 -6px;
+    }
+  }
+}
+@media (min-width: 79rem) {
+  .header-inner {
+    max-width: 1280px;
+  }
+  .header-search {
+    flex-basis: 150px;
+  }
+  .menu-button,
+  .menu-only {
+    display: none;
+  }
+  .site-menu {
+    position: static;
+    display: flex;
+    overflow: visible;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+  .site-menu a {
+    min-height: 40px;
+    padding: 0 0.55rem;
+    font-size: 0.93rem;
+  }
+  .site-menu a[aria-current] {
+    border-radius: 0;
+    box-shadow: inset 0 -2px 0 var(--accent);
+  }
+}
+@media (max-width: 78.99rem) {
   .header-search {
     flex: 1 1 0;
     max-width: 460px;
     margin-left: auto;
   }
   .nav {
-    order: 5;
-    flex-basis: calc(100% + 32px);
-    margin: 0 -16px;
-    padding: 6px 12px;
-    overflow-x: auto;
-    scrollbar-width: none;
-    border: 0;
-    border-top: 1px solid var(--border);
-    border-radius: 0;
-  }
-  .nav::-webkit-scrollbar {
-    display: none;
-  }
-  .nav a {
-    min-height: 36px;
-    padding: 0 0.7rem;
+    margin-left: 0;
   }
 }
-@media (max-width: 600px) {
+/* Phones: the search box becomes an icon link and Subscribe moves into the menu. */
+@media (max-width: 40rem) {
+  .header-inner {
+    gap: 0.5rem;
+  }
+  .header-search,
   .header-cta.button {
     display: none;
   }
-  .header-search {
-    max-width: none;
-  }
-  .nav a {
-    font-size: 0.9rem;
-    padding: 0 0.6rem;
+  .search-link {
+    display: inline-flex;
   }
 }
-@media (max-width: 380px) {
-  .brand-name {
+@media (min-width: 40.01rem) and (max-width: 78.99rem) {
+  .menu-only {
     display: none;
   }
 }
-/* Tablet: the menu row fits, so keep it right-aligned like the desktop menu. */
-@media (min-width: 601px) and (max-width: 1260px) {
-  .nav {
-    justify-content: flex-end;
+/* Very narrow: keep the initials, leave the name to screen readers. */
+@media (max-width: 23.75rem) {
+  .brand-name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
 }
-/* Desktop: tighten the search box and menu so all eight items and Subscribe stay on one row.
-   The header runs a little wider than the page (1280px) so the eighth tab fits. */
-@media (min-width: 1261px) {
-  .header-inner {
-    max-width: 1280px;
-    gap: 0 1rem;
-  }
-  .header-search {
-    flex-basis: 150px;
-  }
-  .nav a {
-    padding: 0 0.5rem;
+/* Windows High Contrast drops shadows, so mark the current page with a border. */
+@media (forced-colors: active) {
+  .site-menu a[aria-current] {
+    border-bottom: 2px solid LinkText;
   }
 }

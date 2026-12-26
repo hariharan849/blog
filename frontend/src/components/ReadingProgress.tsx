@@ -1,24 +1,32 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 /**
  * Thin bar along the top of the window that fills as the reader scrolls through
- * the article. With `minutes` (the estimated read time), a small pill in the
- * corner also shows how much reading is left.
+ * the article. CSS drives the bar (article-extras.css); the script only fills in for
+ * browsers without scroll-driven animations. With `minutes` (the estimated read time),
+ * a small pill in the corner also shows how much reading is left.
  */
-export default function ReadingProgress({ target = "article", minutes }: { target?: string; minutes?: number }) {
-  const [progress, setProgress] = useState(0);
+export default function ReadingProgress({ minutes }: { minutes?: number }) {
+  const root = useRef<HTMLDivElement>(null);
+  const bar = useRef<HTMLDivElement>(null);
+  /** Minutes left, or null while the pill is hidden. Changes a few times per article, not on every scroll. */
+  const [left, setLeft] = useState<number | null>(null);
 
   useEffect(() => {
-    const el = document.querySelector(target);
-    if (!el) return;
+    const article = root.current?.closest("article");
+    if (!article) return;
+    const native = CSS.supports("animation-timeline: view()");
+    if (native && !minutes) return;
     let frame = 0;
     const update = () => {
       frame = 0;
-      const { top, height } = el.getBoundingClientRect();
+      const { top, height } = article.getBoundingClientRect();
       const total = height - window.innerHeight;
-      setProgress(total <= 0 ? 1 : Math.min(1, Math.max(0, -top / total)));
+      const progress = total <= 0 ? 1 : Math.min(1, Math.max(0, -top / total));
+      if (!native && bar.current) bar.current.style.transform = `scaleX(${progress})`;
+      if (minutes) setLeft(progress > 0.03 && progress < 0.98 ? Math.ceil(minutes * (1 - progress)) : null);
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);
@@ -31,19 +39,16 @@ export default function ReadingProgress({ target = "article", minutes }: { targe
       window.removeEventListener("resize", onScroll);
       if (frame) cancelAnimationFrame(frame);
     };
-  }, [target]);
-
-  const left = minutes ? Math.ceil(minutes * (1 - progress)) : 0;
-  const showLeft = Boolean(minutes) && progress > 0.03 && progress < 0.98;
+  }, [minutes]);
 
   return (
     <>
-      <div className="reading-progress" aria-hidden="true">
-        <div className="reading-progress-bar" style={{ transform: `scaleX(${progress})` }} />
+      <div className="reading-progress" aria-hidden="true" ref={root}>
+        <div className="reading-progress-bar" ref={bar} />
       </div>
       {minutes ? (
-        <p className="reading-left" data-show={showLeft} aria-hidden="true">
-          {left <= 1 ? "Under a minute left" : `${left} min left`}
+        <p className="reading-left" data-show={left !== null} aria-hidden="true">
+          {left === null || left <= 1 ? "Under a minute left" : `${left} min left`}
         </p>
       ) : null}
     </>
