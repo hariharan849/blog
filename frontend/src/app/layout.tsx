@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Sans, JetBrains_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import Header from "@/components/Header";
@@ -20,8 +20,8 @@ import "./interview.css";
 import "./site-style.css";
 import "./activity.css";
 
-// Cyberpunk theme fonts, self-hosted by next/font and exposed as CSS variables
-// that the --font, --font-heading and --font-mono tokens in globals.css read.
+// Theme fonts, self-hosted by next/font and exposed as CSS variables that the --font
+// and --font-mono tokens in globals.css read. The mono face is for code and small labels.
 const bodyFont = IBM_Plex_Sans({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
@@ -30,9 +30,10 @@ const bodyFont = IBM_Plex_Sans({
 });
 const displayFont = JetBrains_Mono({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+  weight: ["400", "600", "700"],
   variable: "--font-display",
   display: "swap",
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -45,12 +46,18 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
 };
 
+// Colours the browser bars and the first paint before the stylesheet arrives. Matches --bg.
+export const viewport: Viewport = { colorScheme: "dark", themeColor: "#0d1118" };
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${bodyFont.variable} ${displayFont.variable}`}>
       <body>
+        <a href="#main" className="skip-link">
+          Skip to content
+        </a>
         <Header />
-        <main className="container main">{children}</main>
+        <main id="main" tabIndex={-1} className="container main">{children}</main>
         <Footer />
         {/* Cookie-free page-view counts; turn on under Analytics in the Vercel project. */}
         <Analytics />

@@ -69,9 +69,9 @@ export default async function LessonsPage({ searchParams }: Props) {
   const view: View = VIEWS.some((v) => v.id === params.view) ? (params.view as View) : "latest";
   const ordered =
     view === "title"
-      ? [...filtered].sort((a, b) => a.title.localeCompare(b.title))
+      ? filtered.toSorted((a, b) => a.title.localeCompare(b.title))
       : view === "author"
-        ? [...filtered].sort((a, b) => authorOf(a).localeCompare(authorOf(b)) || b.date.localeCompare(a.date))
+        ? filtered.toSorted((a, b) => authorOf(a).localeCompare(authorOf(b)) || b.date.localeCompare(a.date))
         : filtered;
   const { items: lessons, pager } = paginate(ordered, params.page, PER_PAGE[view]);
   /** Total lessons by an author, not just the ones on this page. */
@@ -190,6 +190,7 @@ export default async function LessonsPage({ searchParams }: Props) {
             ))
           ) : (
             <div className="stack">
+              <h2 className="visually-hidden">Latest lessons</h2>
               {lessons.map((l) => (
                 <LessonCard key={l.slug} lesson={l} />
               ))}

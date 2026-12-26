@@ -53,7 +53,7 @@ export default function ArchSwitcher({ items }: { items: Architecture[] }) {
         ))}
       </div>
       <div className="pj-panel" role="tabpanel" id="pj-arch-panel" aria-labelledby={`pj-tab-${current.slug}`}>
-        <div className="pj-diagram" tabIndex={0} aria-label={`${current.name} architecture`} dangerouslySetInnerHTML={{ __html: current.diagram }} />
+        <div className="pj-diagram" tabIndex={0} role="group" aria-label={`${current.name} architecture`} dangerouslySetInnerHTML={{ __html: current.diagram }} />
         <figcaption className="pj-caption">
           <span>{current.name}</span>
           <Link href={`/projects/${current.slug}`} className="pj-link">

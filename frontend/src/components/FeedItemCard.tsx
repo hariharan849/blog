@@ -8,7 +8,7 @@ export default function FeedItemCard({ item }: { item: FeedItem }) {
   return (
     <article className={`card ${item.image ? "row-card" : "tile"}`}>
       {item.image && (
-        <a href={item.url} target="_blank" rel="noopener noreferrer" className="row-card-cover" tabIndex={-1}>
+        <a href={item.url} target="_blank" rel="noopener noreferrer" className="row-card-cover" tabIndex={-1} aria-hidden="true">
           {/* eslint-disable-next-line @next/next/no-img-element -- remote images from arbitrary feeds */}
           <img src={item.image} alt="" className="row-card-img" loading="lazy" referrerPolicy="no-referrer" />
         </a>

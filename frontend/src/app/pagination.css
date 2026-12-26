@@ -69,7 +69,12 @@ a.pager-link:focus-visible {
     width: 100%;
     text-align: center;
   }
+  /* Only the arrow shows, but the link keeps its name for screen readers. */
   .pager-step .pager-step-text {
-    display: none;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
 }

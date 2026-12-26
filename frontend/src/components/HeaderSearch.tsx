@@ -1,7 +1,7 @@
 /** Compact search box in the header. A plain GET form, so it works without JavaScript. */
 export default function HeaderSearch() {
   return (
-    <form action="/search" role="search" className="header-search">
+    <form action="/search" role="search" aria-label="Site" className="header-search">
       <label htmlFor="header-search-q" className="visually-hidden">
         Search the site
       </label>

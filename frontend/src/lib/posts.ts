@@ -77,8 +77,14 @@ function withHeadingIds(html: string): { html: string; toc: TocEntry[] } {
     toc.push({ id, text, depth: Number(level) as 2 | 3 });
     return `<h${level} id="${id}">${inner}</h${level}>`;
   });
-  return { html: out, toc };
+  return { html: withScrollers(out), toc };
 }
+
+/** Wide code blocks and tables scroll inside their own box; make that box reachable by keyboard. */
+const withScrollers = (html: string) =>
+  html
+    .replace(/<pre>/g, '<pre tabindex="0" role="group" aria-label="Code">')
+    .replace(/<table>[\s\S]*?<\/table>/g, '<div class="table-scroll" tabindex="0" role="group" aria-label="Table">$&</div>');
 
 /** Markdown to HTML with highlighted code and heading ids, for collections with their own front matter. */
 export const renderMarkdown = (content: string) => withHeadingIds(marked.parse(content, { async: false }) as string);

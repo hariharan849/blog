@@ -51,7 +51,7 @@
 }
 .ar-budget-bar > span:nth-child(2) { background: color-mix(in srgb, var(--accent) 28%, var(--surface)); }
 .ar-budget-bar > span:nth-child(3) { background: color-mix(in srgb, var(--focus-ring) 22%, var(--surface)); }
-.ar-budget-bar .num { color: var(--muted); margin-left: 0.25rem; }
+.ar-budget-bar .num { color: inherit; margin-left: 0.25rem; }
 
 /* ---------- Tracks ---------- */
 .ar-tracks { display: grid; gap: var(--ar-gap); padding-bottom: var(--ar-gap); }

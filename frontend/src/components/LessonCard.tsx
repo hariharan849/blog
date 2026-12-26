@@ -10,7 +10,7 @@ export default function LessonCard({ lesson, featured = false }: { lesson: PostM
   return (
     <article className={`card ${featured ? "row-card row-card-featured" : "tile"}`}>
       {featured && (
-        <Link href={href} className="row-card-cover" tabIndex={-1}>
+        <Link href={href} className="row-card-cover" tabIndex={-1} aria-hidden="true">
           <Cover label="Daily lesson" title={lesson.tags[0] ? `#${lesson.tags[0]}` : "Lesson"} tone="royal" size="lg" />
         </Link>
       )}
