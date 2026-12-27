@@ -41,7 +41,7 @@ POSTS_DIR = ROOT / "frontend" / "content" / "lessons"
 SOURCES_FILE = ROOT / "lessons" / "sources.yml"
 STATE_FILE = ROOT / "lessons" / "state.json"
 MODEL = os.environ.get("LESSON_MODEL", "claude-opus-5-5")
-MAX_ATTEMPTS = 3  # transient failures (blocked, network) before an item is given up on
+MAX_ATTEMPTS = 3  # failures (blocked, network, unusable reply) before an item is given up on
 
 SOURCE_ID_FM_RE = re.compile(r"^source_id:\s*\"?([^\"\n]+)\"?\s*$", re.MULTILINE)
 YOUTUBE_ID_FM_RE = re.compile(r"^youtube_id:\s*['\"]?([A-Za-z0-9_-]{11})", re.MULTILINE)
@@ -123,6 +123,10 @@ deployed), say so in one sentence instead of guessing. End with a short \
 )
 
 
+class LessonError(Exception):
+    """Claude replied, but this item didn't become a lesson (declined, cut off or malformed)."""
+
+
 def parse_lesson(text: str) -> Lesson:
     head, sep, body = text.strip().partition("\n---\n")
     if not sep:
@@ -133,7 +137,7 @@ def parse_lesson(text: str) -> Lesson:
         if value:
             fields[key.strip().upper()] = value.strip()
     if not fields.get("TITLE") or not body.strip():
-        raise ValueError("Lesson reply is missing a title or body")
+        raise LessonError("Lesson reply is missing a title or body")
     tags = [re.sub(r"[^a-z0-9-]+", "-", t.strip().lower()).strip("-") for t in fields.get("TAGS", "").split(",")]
     return Lesson(
         title=fields["TITLE"],
@@ -171,9 +175,9 @@ def write_lesson(item: Item, text: str) -> Lesson:
     ) as stream:
         msg = stream.get_final_message()
     if msg.stop_reason == "refusal":
-        raise RuntimeError(f"Claude declined to write a lesson for {item.url}")
+        raise LessonError(f"Claude declined to write a lesson for {item.url}")
     if msg.stop_reason == "max_tokens":
-        raise RuntimeError(f"Lesson for {item.url} was cut off")
+        raise LessonError(f"Lesson for {item.url} was cut off")
     return parse_lesson("".join(b.text for b in msg.content if b.type == "text"))
 
 
@@ -354,7 +358,11 @@ def run(
     dry_run: bool = False,
     writer=write_lesson,
     extractor=connectors.extract,
+    problems: list[str] | None = None,
 ) -> list[Path]:
+    """Writes up to `limit` lessons. A lesson that fails is recorded in `problems` and the rest go on."""
+    problems = [] if problems is None else problems
+    tried = 0
     queue = new_items(sources, state, done_ids(posts_dir))
     print(f"{len(queue)} new item(s) waiting" + (f"; writing up to {limit}" if not dry_run else ""))
     written: list[Path] = []
@@ -362,7 +370,7 @@ def run(
         if dry_run:
             print(f"  new: {item.key}  {item.title}")
             continue
-        if len(written) >= limit:
+        if tried >= limit:  # counts failed lessons too: they are paid for
             break
         try:
             text = extractor(item)
@@ -372,7 +380,20 @@ def run(
             mark(state, item, "skipped" if give_up else "failed", reason=str(exc), attempts=attempts)
             print(f"! {item.key}: {exc}" + (" (giving up)" if give_up else " (will retry next run)"), file=sys.stderr)
             continue
-        lesson = writer(item, text)
+        tried += 1
+        try:
+            lesson = writer(item, text)
+        except LessonError as exc:
+            attempts = state["items"].get(item.key, {}).get("attempts", 0) + 1
+            give_up = attempts >= MAX_ATTEMPTS
+            mark(state, item, "skipped" if give_up else "failed", reason=str(exc), attempts=attempts)
+            problems.append(f"{item.key}: {exc}" + (" (giving up)" if give_up else " (will retry next run)"))
+            print(f"! {problems[-1]}", file=sys.stderr)
+            continue
+        except Exception as exc:  # noqa: BLE001 - the API is down or refuses the key: the item isn't at fault
+            problems.append(f"stopped at {item.key}: {type(exc).__name__}: {exc}")
+            print(f"! {problems[-1]}", file=sys.stderr)
+            break
         path = save_post(item, lesson, date, posts_dir)
         mark(state, item, "published", file=path.name)
         written.append(path)
@@ -394,6 +415,11 @@ def main(argv: list[str] | None = None) -> int:
         default="",
         help="the page's text, pasted by hand, for a page that can't be fetched (e.g. LinkedIn); needs exactly one --url",
     )
+    p.add_argument(
+        "--once-a-day",
+        action="store_true",
+        help="do nothing if a daily run already wrote lessons today (for the backup schedule)",
+    )
     args = p.parse_args(argv)
     pasted = args.text.strip()
     if pasted and len(args.url) != 1:
@@ -412,16 +438,31 @@ def main(argv: list[str] | None = None) -> int:
             print(f"No sources in {args.sources}.")
             return 0
     state = load_state(args.state)
+    today = args.date.isoformat()
+    if args.once_a_day and not args.url and state.get("last_daily") == today:
+        print("Today's lessons are already written.")
+        return 0
     # Links asked for by hand all get written; the daily run is capped by settings.max_per_run.
     limit = args.limit or (len(args.url) if args.url else int(settings.get("max_per_run", 3)))
+    problems: list[str] = []
     written = run(
-        sources, state, limit=limit, date=args.date, posts_dir=args.posts_dir, dry_run=args.dry_run, extractor=extractor
+        sources,
+        state,
+        limit=limit,
+        date=args.date,
+        posts_dir=args.posts_dir,
+        dry_run=args.dry_run,
+        extractor=extractor,
+        problems=problems,
     )
     if not args.dry_run:
+        if written and not args.url:
+            state["last_daily"] = today
         save_state(state, args.state)
     if not written and not args.dry_run:
         print("No new lessons this run.")
-    return 0
+    # Finished lessons and the state are saved either way; the exit code makes the problem visible.
+    return 1 if problems else 0
 
 
 def pasted_text_extractor(text: str):

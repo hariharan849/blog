@@ -52,7 +52,7 @@ export function parseLinks(text: string): { links: string[]; invalid: string[] }
   return { links, invalid };
 }
 
-/** `text` is the page's text pasted by hand, for a single link the job can't fetch (e.g. LinkedIn). */
+/** With no links, the run checks every source in lessons/sources.yml. `text` is the page's text pasted by hand, for a single link the job can't fetch (e.g. LinkedIn). */
 export async function startLessonRun(links: string[], text = "") {
   if (!TOKEN) throw new Error("LESSONS_GITHUB_TOKEN isn't set.");
   if (text && links.length !== 1) throw new Error("Pasted text goes with exactly one link.");

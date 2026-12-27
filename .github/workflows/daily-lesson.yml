@@ -1,5 +1,9 @@
 name: Daily lesson
 
+# Started at 06:00 IST by a Vercel cron (frontend/src/app/api/cron/daily-lesson), because
+# GitHub often starts its own schedule hours late. The schedule below is only a backup and does
+# nothing if that day's lessons are already written.
+#
 # Every morning: checks the sources in lessons/sources.yml (YouTube, Substack,
 # Medium, RSS, GitHub), turns items that are new since the last run into
 # lessons, commits them to frontend/content/lessons together with
@@ -8,6 +12,7 @@ name: Daily lesson
 #
 # Setup (repository Settings → Secrets and variables → Actions):
 #   secret   ANTHROPIC_API_KEY        Claude API key used to write the lessons
+#   secret   DISCORD_WEBHOOK_URL      optional: channel webhook that is told when a run fails or is skipped
 # YouTube often blocks transcript requests from GitHub's servers. Add one of:
 #   secret   YOUTUBE_PROXY_URL        http(s) proxy, ideally residential
 #   secrets  WEBSHARE_PROXY_USERNAME / WEBSHARE_PROXY_PASSWORD   Webshare residential proxy
@@ -22,7 +27,7 @@ name: Daily lesson
 
 on:
   schedule:
-    - cron: "30 0 * * *" # 06:00 IST
+    - cron: "30 1 * * *" # 07:00 IST at the earliest (backup)
   workflow_dispatch:
     inputs:
       urls:
@@ -57,7 +62,7 @@ jobs:
         id: setup
         run: |
           if [ -z "$ANTHROPIC_API_KEY" ]; then
-            echo "::notice::Daily lesson skipped: set the ANTHROPIC_API_KEY secret."
+            echo "::warning::Daily lesson skipped: set the ANTHROPIC_API_KEY secret."
             echo "ready=false" >> "$GITHUB_OUTPUT"
           else
             echo "ready=true" >> "$GITHUB_OUTPUT"
@@ -73,9 +78,14 @@ jobs:
           enable-cache: true
           cache-dependency-glob: lessons/uv.lock
 
+      # A failed lesson doesn't stop the steps below, so the finished ones are still published.
+      # "Report problems" at the end turns the run red.
       - name: Write lessons
+        id: write
         if: steps.setup.outputs.ready == 'true'
+        continue-on-error: true
         env:
+          BACKUP_RUN: ${{ github.event_name == 'schedule' }}
           YOUTUBE_COOKIES: ${{ secrets.YOUTUBE_COOKIES }}
         run: |
           uv sync --locked --no-dev --project lessons
@@ -86,6 +96,7 @@ jobs:
           args=()
           for u in $URLS; do args+=(--url "$u"); done
           if [ -n "$PASTED_TEXT" ]; then args+=(--text "$PASTED_TEXT"); fi
+          if [ "$BACKUP_RUN" = "true" ]; then args+=(--once-a-day); fi
           uv run --no-sync --project lessons python lessons/make_lesson.py "${args[@]}"
 
       - name: Commit lessons
@@ -101,7 +112,14 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
           git commit -m "Daily lessons for $(date -u +%F)"
-          git push
+          # Someone may have committed (for example from /admin) while the lessons were being written.
+          for attempt in 1 2 3; do
+            if git pull --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME"; then exit 0; fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((attempt * 5))
+          done
+          echo "::error::Couldn't push the new lessons."
+          exit 1
 
       - name: Email subscribers
         if: steps.commit.outputs.files != ''
@@ -113,3 +131,21 @@ jobs:
           # Give the site a few minutes to redeploy so the lesson link works when the email lands.
           if [ -n "$FEED_API_URL" ]; then sleep 180; fi
           uv run --no-sync --project lessons python lessons/announce.py $FILES
+
+      - name: Report problems
+        if: always() && (failure() || steps.setup.outputs.ready == 'false' || steps.write.outcome == 'failure')
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          READY: ${{ steps.setup.outputs.ready }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if [ "$READY" = "false" ]; then
+            message="Daily lesson skipped: the ANTHROPIC_API_KEY secret isn't set. $RUN_URL"
+          else
+            message="Daily lesson run had a problem. Finished lessons were kept where possible. $RUN_URL"
+          fi
+          if [ -n "$DISCORD_WEBHOOK_URL" ]; then
+            jq -n --arg content "$message" '{content: $content, allowed_mentions: {parse: []}}' |
+              curl -fsS -H "Content-Type: application/json" -d @- "$DISCORD_WEBHOOK_URL" || echo "::warning::Couldn't reach Discord."
+          fi
+          if [ "$READY" != "false" ]; then exit 1; fi
