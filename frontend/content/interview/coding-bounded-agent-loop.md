@@ -8,7 +8,7 @@ summary: The control plane around a model, written in plain Python. Step and tim
 
 ## Short answer
 
-The model only proposes the next action; deterministic code decides whether it runs. A good answer keeps **permissions, budgets, retries and termination in code**, not in the prompt: validate arguments against a schema, check the caller's role, detect repeated identical calls, retry only transient errors with backoff, attach an **idempotency key** to side effects, and stop on a step or time limit with a clear status.
+The model only proposes the next action; deterministic code decides whether it runs. A good answer keeps **permissions, budgets, retries and termination in code**, not in the prompt: validate arguments against a schema, check the caller's role, detect repeated identical calls, retry only transient errors with backoff, send an **idempotency key** with every side effect, and stop on a step or time limit with a clear status.
 
 ## Code
 
@@ -25,6 +25,7 @@ class Tool:
     schema: dict[str, type]           # required argument names and types
     allowed_roles: set[str]
     side_effect: bool = False
+    dedupes: bool = False             # fn takes idempotency_key and the API behind it honours it
 
 @dataclass
 class Budget:
@@ -40,18 +41,29 @@ def validate(args: dict, schema: dict[str, type]) -> None:
         raise ValueError(f"invalid arguments: missing={missing} extra={extra} wrong_type={wrong}")
 
 def call_with_retry(tool: Tool, args: dict, key: str, done: dict, attempts: int = 3):
-    if tool.side_effect and key in done:          # idempotency: never repeat a side effect
-        return done[key]
-    for i in range(attempts):
+    if not tool.side_effect:                      # reads are safe to repeat
+        kwargs, tries = args, attempts
+    else:
+        if key in done:                           # already ran (or may have): never run it again
+            return done[key]
+        # The tool passes the key to the downstream API, which drops duplicates of it.
+        kwargs = {**args, "idempotency_key": key} if tool.dedupes else args
+        tries = attempts if tool.dedupes else 1   # no dedupe downstream: one try only
+    for i in range(tries):
         try:
-            result = tool.fn(**args)
+            result = tool.fn(**kwargs)
             if tool.side_effect:
                 done[key] = result
             return result
         except TransientError:
-            if i == attempts - 1:
+            if i < tries - 1:
+                time.sleep(0.1 * 2 ** i)           # exponential backoff
+            elif tool.side_effect and not tool.dedupes:
+                # A timeout doesn't say whether the charge went through. Record that, don't guess.
+                done[key] = {"status": "unknown", "note": "may have run; check before trying again"}
+                return done[key]
+            else:
                 raise
-            time.sleep(0.1 * 2 ** i)               # exponential backoff
 
 def run_agent(llm_step, tools: dict[str, Tool], user_role: str, run_id: str, budget=Budget()):
     """llm_step(history) returns {"final": str} or {"tool": name, "args": {...}}."""
@@ -93,6 +105,15 @@ assert run_agent(lambda h: next(script), tools, "user", "r1")["status"] == "ok"
 always_add = lambda h: {"tool": "add", "args": {"a": 1, "b": 2}}
 assert run_agent(always_add, tools, "user", "r2")["status"] == "loop_detected"
 
+# the charge goes through but the reply times out: a retry must not charge twice
+charges = []
+def charge(amount):
+    charges.append(amount)
+    raise TransientError("timed out")
+pay = {"charge": Tool(charge, {"amount": int}, {"user"}, side_effect=True)}
+run_agent(lambda h: {"tool": "charge", "args": {"amount": 5}}, pay, "user", "r3")
+assert charges == [5]
+
 # a role without access never reaches the tool
 assert run_agent(always_add, tools, "guest", "r4", Budget(max_steps=2))["status"] == "step_limit"
 ```
@@ -100,8 +121,9 @@ assert run_agent(always_add, tools, "guest", "r4", Budget(max_steps=2))["status"
 ## Points to say out loud
 
 - **Errors go back to the model** in an actionable form ("missing b, a has the wrong type") so it can correct itself; unauthorised tools look like "not available" so you do not leak what exists.
-- **Idempotency key = run ID + call signature**: after a crash and resume, a payment or email is not sent twice. In production the `done` map lives in durable storage, not memory.
-- **Only transient errors are retried**; validation and permission errors are not.
+- **Idempotency key = run ID + call signature**, and it has to reach the API that does the work. A local `done` map alone can't help when the call succeeds but the reply is lost; only the receiver can drop the duplicate. In production the map also lives in durable storage, so a crash and resume reuses the same key.
+- **No deduplication downstream? Try once.** After a timeout the outcome is unknown, so report that and check the real state (or ask a person) instead of retrying.
+- **Only transient errors are retried**, and side effects only when the receiver deduplicates; validation and permission errors are not.
 - **Loop detection** by hashing (tool, arguments); a "no progress in K steps" check catches loops with changing arguments.
 - **Statuses** (`ok`, `loop_detected`, `step_limit`, `timeout`) feed alerts and evals.
 - Edge case: in Python `bool` is a subclass of `int`, so a strict schema check should reject `True` for an integer field.

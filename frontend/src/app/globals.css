@@ -907,6 +907,10 @@ button:disabled {
 .subscribe .field-error {
   margin-top: 0.5rem;
 }
+.subscribe-feed {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
 .subscribe-note {
   margin: 0.75rem 0 0;
 }

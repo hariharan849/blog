@@ -19,7 +19,7 @@ const nav = [
  * One list of links for every width. Below the inline breakpoint (header-search.css) it is a
  * native popover, so Esc, a tap outside and focus handling come from the browser.
  */
-export default function NavLinks() {
+export default function NavLinks({ followLabel }: { followLabel: string }) {
   const path = usePathname() ?? "/";
   const menu = useRef<HTMLUListElement>(null);
 
@@ -56,7 +56,7 @@ export default function NavLinks() {
         })}
         <li className="menu-only">
           <Link href="/daily#subscribe" onClick={close}>
-            Subscribe by email
+            {followLabel}
           </Link>
         </li>
       </ul>

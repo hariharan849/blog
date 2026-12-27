@@ -1,17 +1,23 @@
 import type { Metadata } from "next";
+import { canonical } from "@/lib/seo";
 import Link from "next/link";
 import { getProgressUpdates } from "@/lib/posts";
 import { formatDate } from "@/lib/format";
 import Pagination from "@/components/Pagination";
-import { paginate } from "@/lib/paginate";
+import { paginate, withPage } from "@/lib/paginate";
 
-export const metadata: Metadata = {
-  title: "Weekly progress",
-  description: "A short note each week on what I built, learned and published.",
-};
 
 const PER_PAGE = 5;
 type Props = { searchParams: Promise<{ page?: string }> };
+
+export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
+  const page = Number((await searchParams).page) || 1;
+  return {
+    title: `Weekly progress${page > 1 ? ` · Page ${page}` : ""}`,
+    description: "A short note each week on what I built, learned and published.",
+    alternates: canonical(withPage("/progress", page)),
+  };
+}
 
 export default async function ProgressPage({ searchParams }: Props) {
   const { items, pager } = paginate(getProgressUpdates(), (await searchParams).page, PER_PAGE);

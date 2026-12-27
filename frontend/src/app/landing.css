@@ -137,6 +137,11 @@
   margin-left: 0.5rem;
   font-size: 0.78rem;
 }
+.lp-window-bar .lp-window-note {
+  margin-left: auto;
+  font-size: 0.78rem;
+  font-style: normal;
+}
 .lp-trace {
   list-style: none;
   margin: 0;

@@ -21,7 +21,7 @@ export default function DailyView({
   /** The lesson to feature at the top (the latest one, or the one dated this day). */
   lesson?: PostMeta;
   lessonCount?: number;
-  /** Shown instead of the feed when the feed backend isn't reachable. */
+  /** Shown when the feed can't be reached. Without it (backend not connected) the section is hidden. */
   feedNote?: string;
   /** Source authors of the lessons, for the "Browse lessons" sidebar card. */
   lessonAuthors?: { author: string; slug: string; count: number }[];
@@ -34,8 +34,8 @@ export default function DailyView({
         <p className="eyebrow">Daily Dose</p>
         <h1>{feed?.day ? formatDay(feed.day) : "The engineering world, one dose a day"}</h1>
         <p className="lead">
-          A daily lesson written from a talk worth knowing, plus new posts from the GenAI writers I follow on Medium,
-          Substack and the web.
+          Short lessons written from talks, articles and repositories worth knowing.
+          {feed && " Plus new posts from the GenAI writers I follow on Medium, Substack and the web."}
         </p>
       </section>
     <div className="layout">
@@ -44,7 +44,7 @@ export default function DailyView({
         {lesson && (
           <section className="section section-first">
             <div className="section-head">
-              <h2 className="section-title">Lesson of the day</h2>
+              <h2 className="section-title">Featured lesson</h2>
               {lessonCount > 1 && <Link href="/daily/lessons">All {lessonCount} lessons →</Link>}
             </div>
             <LessonCard lesson={lesson} featured />
@@ -93,7 +93,7 @@ export default function DailyView({
           </section>
         )}
 
-        <section className="section">
+        {(feed || feedNote) && <section className="section">
           <div className="section-head">
             <h2 className="section-title">From the writers I follow</h2>
           </div>
@@ -115,7 +115,7 @@ export default function DailyView({
               {feed.next_day ? <Link href={`/daily/${feed.next_day}`}>{formatDay(feed.next_day)} →</Link> : <span />}
             </nav>
           )}
-        </section>
+        </section>}
       </div>
 
       <aside className="sidebar">

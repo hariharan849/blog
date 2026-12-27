@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
+import { canonical } from "@/lib/seo";
 import Link from "next/link";
+import JsonLd from "@/components/JsonLd";
+import { profile } from "@/lib/profile";
 import { notFound } from "next/navigation";
 import { getPost, getPosts, getRelated } from "@/lib/posts";
 import { formatDate, SITE_URL } from "@/lib/format";
@@ -23,6 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: post.title,
     description: post.summary,
+    alternates: canonical(`/blog/${post.slug}`),
     openGraph: { type: "article", title: post.title, description: post.summary, publishedTime: post.date },
   };
 }
@@ -33,6 +37,16 @@ export default async function PostPage({ params }: Props) {
 
   return (
     <article className="narrow">
+      <JsonLd
+        data={{
+          "@type": "BlogPosting",
+          headline: post.title,
+          description: post.summary,
+          datePublished: post.date,
+          url: `${SITE_URL}/blog/${post.slug}`,
+          author: { "@type": "Person", name: profile.name, url: SITE_URL }, 
+        }}
+      />
       <ReadingProgress minutes={post.readingMinutes} />
       <header className="hero">
         <p className="meta">

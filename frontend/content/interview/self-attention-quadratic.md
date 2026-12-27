@@ -23,9 +23,9 @@ out = weights · V             # n × d_k
 
 - `Q·Kᵀ` is `n × d_k` times `d_k × n`, so it produces `n²` numbers and costs `n² · d_k` multiply-adds.
 - `weights · V` costs another `n² · d_k`.
-- The projections and the MLP are `O(n · d²)`, linear in `n`.
+- The projections (about `4n·d²`) and a 4× MLP (about `8n·d²`) are `O(n · d²)`, linear in `n`.
 
-So for short sequences the MLP dominates, and attention takes over once `n` is larger than roughly `d` (a few thousand tokens for most models).
+So for short sequences the MLP dominates, and attention takes over when `2n²·d` passes about `12n·d²`, so near `n ≈ 6d`. For `d = 4,096` that is roughly 25,000 tokens.
 
 ## Where the quadratic cost shows up
 

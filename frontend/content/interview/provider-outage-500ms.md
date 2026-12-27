@@ -17,7 +17,8 @@ Walk the interviewer through a timeline. In-flight requests start failing, the g
 - Hangs are the dangerous case. Without a time-to-first-token timeout, threads and connections pile up.
 
 **50 to 200 ms: detection**
-- At peak, you are sending hundreds of requests per second, so a sliding-window error rate (for example over 50% errors across the last 20 calls, or 5 consecutive timeouts) crosses its threshold quickly.
+- At peak, you are sending hundreds of requests per second, so a sliding-window error rate (for example over 50% errors across the last 20 calls) crosses its threshold quickly when the provider **fails fast** with resets or 5xx errors.
+- **Hangs take longer.** A hung request only counts as a failure when its time-to-first-token timeout fires, which is usually a few seconds. To notice sooner, watch for time to first token rising above its normal p99 and hedge the slowest requests to a second provider.
 - The breaker for that provider (per region, per model) **opens**. New requests skip it immediately instead of waiting to time out.
 
 **100 to 300 ms: reroute**

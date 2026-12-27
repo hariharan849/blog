@@ -38,9 +38,13 @@ Make it safer:
 Put everything that can change the answer into the key or version:
 
 ```text
-key = hash(tenant, model_id, prompt_version, tools_version,
-           retrieval_index_version, normalised_input, params)
+scope = (tenant, permission_set, language, model_id, prompt_version,
+         tools_version, retrieval_index_version, params)
+exact cache:    key = hash(scope, normalised_input)
+semantic cache: filter by scope exactly, then compare embeddings inside it
 ```
+
+Leaving `permission_set` out is a data leak: one user can be served an answer built from documents only another user may read.
 
 - **TTL** as a safety net, short for anything time-sensitive.
 - **Event-driven invalidation**: tag each cached RAG answer with the document IDs it used; when a document changes or is deleted, purge entries with that tag.

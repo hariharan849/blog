@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import { canonical } from "@/lib/seo";
 import Link from "next/link";
+import { getProgressUpdates } from "@/lib/posts";
 import type { ReactNode } from "react";
 import { getRoadmap, STATUS_LABEL } from "@/lib/roadmap";
 import { interviewRhythm, tracks, weeklyBudget } from "@/lib/careerRoadmap";
@@ -11,6 +13,7 @@ export const metadata: Metadata = {
   title: "AI architect roadmap",
   description:
     "My 2027 plan from AI engineer to AI architect: data engineering, evals, AI security, harness engineering and architecture, each with a project that proves it.",
+  alternates: canonical("/roadmap/ai-architect"),
 };
 
 export const revalidate = 86400;
@@ -99,7 +102,7 @@ export default function AiArchitectRoadmapPage() {
         </div>
       </section>
 
-      <ProofLog entries={proof} tracks={tracks.map((t) => ({ id: t.id, name: t.name }))} />
+      {proof.length > 0 && <ProofLog entries={proof} tracks={tracks.map((t) => ({ id: t.id, name: t.name }))} />}
 
       <section className="ar-tracks" aria-label="The five tracks">
         {tracks.map((t) => {
@@ -210,8 +213,14 @@ export default function AiArchitectRoadmapPage() {
         </ul>
         <p className="ar-foot">
           Written answers for all of this live on the <Link href="/interview">Interview tab</Link>. Track progress is
-          on the <Link href="/roadmap">roadmap</Link> and what moved each week is in the{" "}
-          <Link href="/progress">weekly updates</Link>.
+          on the <Link href="/roadmap">roadmap</Link>
+          {getProgressUpdates().length > 0 && (
+            <>
+              {" "}
+              and what moved each week is in the <Link href="/progress">weekly updates</Link>
+            </>
+          )}
+          .
         </p>
       </section>
     </div>

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import { canonical } from "@/lib/seo";
 import Link from "next/link";
+import { getProgressUpdates } from "@/lib/posts";
 import { currentQuarter, getRoadmap, quarterKey, STATUS_LABEL, type Goal } from "@/lib/roadmap";
 import { tracks } from "@/lib/careerRoadmap";
 import { getRoadmapLog } from "@/lib/roadmapLog";
@@ -7,6 +9,7 @@ import { getRoadmapLog } from "@/lib/roadmapLog";
 export const metadata: Metadata = {
   title: "Roadmap",
   description: "What I'm learning and building, quarter by quarter, and how far along each goal is.",
+  alternates: canonical("/roadmap"),
 };
 
 // Re-render daily so "Now / Next / Done" follows the calendar between deploys.
@@ -78,8 +81,13 @@ export default function RoadmapPage() {
         <p className="eyebrow">Roadmap</p>
         <h1>What I&apos;m working towards</h1>
         <p className="lead">
-          My learning and building goals, quarter by quarter. Progress here is updated as I go; the{" "}
-          <Link href="/progress">weekly updates</Link> say what moved.
+          My learning and building goals, quarter by quarter. Progress here is updated as I go
+          {getProgressUpdates().length > 0 && (
+            <>
+              ; the <Link href="/progress">weekly updates</Link> say what moved
+            </>
+          )}
+          .
         </p>
         {goals.length > 0 && (
           <p className="roadmap-stats">

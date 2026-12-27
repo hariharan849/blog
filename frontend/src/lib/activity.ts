@@ -23,7 +23,7 @@ const TTL = 60 * 60 * 24 * 400;
 /** One "time" beacon can add at most this many seconds, so a tab left open doesn't skew averages. */
 const MAX_SECONDS = 30 * 60;
 
-const SECTIONS = "about|articles|blog|daily|interview|projects|roadmap|progress|search|system-design";
+const SECTIONS = "about|agentic-sdlc|articles|blog|daily|interview|projects|roadmap|progress|search|system-design";
 const PATH_RE = new RegExp(`^/(?:(?:${SECTIONS})(?:/[a-z0-9-]{1,100}){0,3})?$`);
 const BOT_RE =
   /bot|crawl|spider|slurp|headless|lighthouse|pingdom|preview|facebookexternalhit|embedly|curl|wget|python|go-http|java\/|axios|node-fetch/i;

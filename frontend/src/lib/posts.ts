@@ -8,6 +8,9 @@ import hljs from "highlight.js/lib/common";
 import { topicOf, type TopicId } from "./topics";
 import { readingMinutes } from "./readingTime";
 
+const escapeHtml = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
+const SAFE_HREF = /^(?:https?:\/\/|mailto:|\/(?!\/)|#|[\w.-]+(?:[/?#]|$))/i;
+
 /** Markdown renderer with syntax highlighting for fenced code blocks (done at build time, no client JS). */
 const marked = new Marked(
   markedHighlight({
@@ -18,6 +21,14 @@ const marked = new Marked(
       return hljs.highlight(code, { language }).value;
     },
   }),
+  {
+    // Lessons are drafted from third-party pages, so raw HTML is shown as text and never run,
+    // and links and images may only use safe addresses.
+    renderer: { html: ({ text }) => escapeHtml(text) },
+    walkTokens(token) {
+      if ((token.type === "link" || token.type === "image") && !SAFE_HREF.test(token.href)) token.href = "#";
+    },
+  },
 );
 
 /**

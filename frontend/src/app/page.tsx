@@ -1,12 +1,17 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { profile } from "@/lib/profile";
 import { projectSlug, projects } from "@/lib/projects";
 import { getLessons, getPosts } from "@/lib/posts";
 import { getQuestions } from "@/lib/interview";
-import { formatDate } from "@/lib/format";
+import { formatDate, SITE_URL, todayInIndia } from "@/lib/format";
+import { feedConfigured } from "@/lib/feed";
+import JsonLd from "@/components/JsonLd";
 import SubscribeForm from "@/components/SubscribeForm";
+import { canonical } from "@/lib/seo";
 import "./landing.css";
 
+export const metadata: Metadata = { alternates: canonical("/") };
 export const revalidate = 300;
 
 /** Interview rounds that count as system design (same split as /system-design). */
@@ -17,8 +22,8 @@ const TRACE = [
   { who: "planner", text: "split the question into 3 sub-tasks" },
   { who: "retriever", text: "hybrid search → top 4 of 12 chunks" },
   { who: "researcher", text: "called tool docs.search via MCP" },
-  { who: "judge", text: "groundedness 0.94 · passed" },
-  { who: "writer", text: "answer streamed in 1.8s" },
+  { who: "judge", text: "checked every claim against its source" },
+  { who: "writer", text: "streamed the answer with citations" },
 ];
 
 export default function HomePage() {
@@ -45,6 +50,15 @@ export default function HomePage() {
 
   return (
     <div className="lp">
+      <JsonLd
+        data={{
+          "@type": "Person",
+          name: profile.name,
+          jobTitle: profile.role.split(" · ")[0],
+          url: SITE_URL,
+          sameAs: profile.links.map((l) => l.href),
+        }}
+      />
       <section className="banner lp-hero">
         <div className="lp-hero-inner">
           <div className="lp-hero-copy">
@@ -58,15 +72,15 @@ export default function HomePage() {
             </h1>
             <p className="lp-lead">
               Hi, I&apos;m {profile.shortName}. I design multi-agent workflows with LangGraph, A2A and MCP, retrieval that
-              holds up under evaluation, and GPU-backed LLM serving. This site is my portfolio, plus a daily engineering
-              lesson.
+              holds up under evaluation, and GPU-backed LLM serving. This site is my portfolio, plus short
+              engineering lessons.
             </p>
             <div className="lp-actions">
               <Link href="/projects" className="lp-btn lp-btn-primary">
                 Explore my work <span aria-hidden="true">→</span>
               </Link>
               <Link href={lesson ? `/daily/lessons/${lesson.slug}` : "/daily"} className="lp-btn lp-btn-ghost">
-                Read today&apos;s lesson
+                Read {lesson?.date === todayInIndia() ? "today’s" : "the latest"} lesson
               </Link>
             </div>
           </div>
@@ -77,6 +91,7 @@ export default function HomePage() {
               <i />
               <i />
               <span>agent-run.log</span>
+              <em className="lp-window-note">Illustration</em>
             </div>
             <ol className="lp-trace" aria-hidden="true">
               {TRACE.map((t, i) => (
@@ -133,7 +148,7 @@ export default function HomePage() {
 
           <div className="lp-tile lp-tile-wide lp-tile-daily lp-reveal">
             <p className="lp-tile-kicker">Daily Dose</p>
-            <h3>One engineering lesson, every morning</h3>
+            <h3>Short engineering lessons, a few minutes each</h3>
             {lesson && (
               <p className="lp-tile-latest">
                 Latest: <Link href={`/daily/lessons/${lesson.slug}`}>{lesson.title}</Link>
@@ -226,10 +241,10 @@ export default function HomePage() {
       <section className="banner lp-cta">
         <div className="lp-cta-inner">
           <div>
-            <h2>Get one sharp engineering lesson every morning.</h2>
+            <h2>Get short, sharp engineering lessons.</h2>
             <p>
-              The Daily Dose turns a talk, article or repo worth knowing into a few minutes of reading. Free, and one click
-              to unsubscribe.
+              The Daily Dose turns a talk, article or repo worth knowing into a few minutes of reading. Free
+              {feedConfigured ? ", and one click to unsubscribe" : ", with no sign-up"}.
             </p>
           </div>
           <SubscribeForm />
