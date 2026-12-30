@@ -4,8 +4,9 @@ import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
 import { profile } from "@/lib/profile";
 import { notFound } from "next/navigation";
-import { getLesson, getLessons, getRelated } from "@/lib/posts";
+import { getLesson, getLessons } from "@/lib/posts";
 import { formatDate, SITE_URL } from "@/lib/format";
+import { getRelated } from "@/lib/related";
 import ShareLinks from "@/components/ShareLinks";
 import TableOfContents from "@/components/TableOfContents";
 import ReadingProgress from "@/components/ReadingProgress";
@@ -63,9 +64,9 @@ export default async function LessonPage({ params }: Props) {
         {lesson.tags.length > 0 && (
           <p className="tag-row">
             {lesson.tags.map((t) => (
-              <span key={t} className="badge badge-muted">
+              <Link key={t} href={`/search?q=${encodeURIComponent(t)}`} className="badge badge-muted">
                 #{t}
-              </span>
+              </Link>
             ))}
           </p>
         )}
@@ -76,7 +77,7 @@ export default async function LessonPage({ params }: Props) {
       <div className="prose" dangerouslySetInnerHTML={{ __html: lesson.html }} />
       <SourceCredit lesson={lesson} placement="bottom" />
       <Comments />
-      <RelatedReading items={getRelated("lesson", lesson.slug)} />
+      <RelatedReading items={getRelated(`/daily/lessons/${lesson.slug}`)} />
       <hr />
       <SubscribeForm compact />
       <ShareLinks title={lesson.title} url={`${SITE_URL}/daily/lessons/${lesson.slug}`} />
