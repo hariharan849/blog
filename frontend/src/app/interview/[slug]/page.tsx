@@ -6,6 +6,8 @@ import { getAnswer, getQuestions, rounds } from "@/lib/interview";
 import { SITE_URL } from "@/lib/format";
 import TableOfContents from "@/components/TableOfContents";
 import ReadingProgress from "@/components/ReadingProgress";
+import { getRelated } from "@/lib/related";
+import RelatedReading from "@/components/RelatedReading";
 import ShareLinks from "@/components/ShareLinks";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -75,6 +77,11 @@ export default async function AnswerPage({ params }: Props) {
           <span />
         )}
       </nav>
+      <RelatedReading
+        items={getRelated(`/interview/${answer.slug}`, {
+          exclude: [prev, next].flatMap((q) => (q ? [`/interview/${q.slug}`] : [])),
+        })}
+      />
       <ShareLinks title={answer.title} url={`${SITE_URL}/interview/${answer.slug}`} />
       <Link href="/interview" className="button button-secondary">
         ← All questions

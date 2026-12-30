@@ -41,6 +41,9 @@
 .iq-level-6 {
   color: var(--cat-6);
 }
+.iq-level-7 {
+  color: var(--cat-1);
+}
 .iq-list {
   list-style: none;
   counter-reset: iq;

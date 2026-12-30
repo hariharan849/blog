@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { search, termRegex, tokenize, type SearchKind } from "@/lib/search";
+import { search, termRegex, type SearchKind } from "@/lib/search";
 import { formatDate } from "@/lib/format";
 import Pagination from "@/components/Pagination";
 import { paginate } from "@/lib/paginate";
@@ -17,6 +17,7 @@ const KINDS: { id: SearchKind; label: string }[] = [
   { id: "Lesson", label: "Lessons" },
   { id: "Interview", label: "Interview" },
   { id: "Blog", label: "Blog" },
+  { id: "Page", label: "Pages" },
 ];
 
 const SUGGESTIONS = ["agents", "RAG", "LangGraph", "MLOps", "vLLM", "durable execution"];
@@ -32,10 +33,9 @@ export default async function SearchPage({ searchParams }: Props) {
   const params = await searchParams;
   const q = (params.q ?? "").slice(0, 120).trim();
   const kind = KINDS.find((k) => k.id.toLowerCase() === params.type?.toLowerCase())?.id;
-  const all = q ? await search(q) : [];
+  const { hits: all, terms, corrections } = await search(q);
   const matched = kind ? all.filter((h) => h.kind === kind) : all;
   const { items: hits, pager } = paginate(matched, params.page, PER_PAGE);
-  const terms = tokenize(q);
   const href = (type?: string) =>
     `/search?${new URLSearchParams({ q, ...(type ? { type: type.toLowerCase() } : {}) })}`;
 
@@ -80,6 +80,13 @@ export default async function SearchPage({ searchParams }: Props) {
               </Link>
             ))}
           </nav>
+
+          {corrections.length > 0 && (
+            <p className="muted" role="status">
+              Nothing matched exactly. Showing results for{" "}
+              <strong>{corrections.map((c) => c.to).join(", ")}</strong>.
+            </p>
+          )}
 
           {hits.length ? (
             <>
@@ -134,7 +141,7 @@ export default async function SearchPage({ searchParams }: Props) {
       ) : (
         <div className="search-empty">
           <p className="muted">
-            Search titles, tags, authors and the full text of every lesson and post, plus my Medium articles. Popular
+            Search titles, tags, authors and the full text of every lesson, answer, project and post, plus my Medium articles. Popular
             topics:
           </p>
           <Suggestions />

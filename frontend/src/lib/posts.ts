@@ -239,30 +239,3 @@ export function getTags(): { tag: string; count: number }[] {
   for (const p of getPosts()) for (const t of p.tags) counts.set(t, (counts.get(t) ?? 0) + 1);
   return [...counts].map(([tag, count]) => ({ tag, count })).sort((a, b) => a.tag.localeCompare(b.tag));
 }
-
-export type RelatedItem = PostMeta & { kind: "post" | "lesson"; href: string };
-
-/**
- * Up to `limit` posts and lessons to read next: most shared tags first, then
- * the same source author, then newest. Falls back to the latest entries when
- * nothing overlaps, so the section is never empty once there is other content.
- */
-export function getRelated(kind: "post" | "lesson", slug: string, limit = 3): RelatedItem[] {
-  const all: RelatedItem[] = [
-    ...getPosts().map((p) => ({ ...p, kind: "post" as const, href: `/blog/${p.slug}` })),
-    ...getLessons().map((l) => ({ ...l, kind: "lesson" as const, href: `/daily/lessons/${l.slug}` })),
-  ];
-  const self = all.find((i) => i.kind === kind && i.slug === slug);
-  if (!self) return [];
-  const tags = new Set(self.tags);
-  const score = (i: RelatedItem) =>
-    i.tags.filter((t) => tags.has(t)).length * 2 +
-    (self.sourceAuthor && i.sourceAuthor === self.sourceAuthor ? 1 : 0) +
-    (i.kind === kind ? 0.5 : 0);
-  return all
-    .filter((i) => i !== self)
-    .map((i) => ({ i, s: score(i) }))
-    .sort((a, b) => b.s - a.s || b.i.date.localeCompare(a.i.date))
-    .slice(0, limit)
-    .map(({ i }) => i);
-}

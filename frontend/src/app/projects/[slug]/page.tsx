@@ -4,6 +4,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getProject, projectSlug, projects } from "@/lib/projects";
 import { getProjectWriteup } from "@/lib/posts";
+import { getRelated } from "@/lib/related";
+import RelatedReading from "@/components/RelatedReading";
 import TableOfContents from "@/components/TableOfContents";
 import ProjectCard from "@/components/ProjectCard";
 import ReadingProgress from "@/components/ReadingProgress";
@@ -76,6 +78,9 @@ export default async function ProjectPage({ params }: Props) {
             .
           </p>
         )}
+        <RelatedReading
+          items={getRelated(`/projects/${slug}`, { exclude: more.map((p) => `/projects/${projectSlug(p)}`) })}
+        />
       </article>
       {more.length > 0 && (
         <section className="section">

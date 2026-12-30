@@ -92,8 +92,12 @@ export const tracks: Track[] = [
       "One System Design write-up on the blog about it",
     ],
     practice: [
-      { label: "Filtered ANN retrieval", href: "/interview/filtered-ann-retrieval" },
-      { label: "Retrieval metrics", href: "/interview/retrieval-metrics" },
+      { label: "CDC and idempotent backfills", href: "/interview/cdc-idempotent-backfills" },
+      { label: "Lakehouse table formats", href: "/interview/lakehouse-table-formats" },
+      { label: "Data contracts and quality", href: "/interview/data-contracts-quality" },
+      { label: "Airflow, Dagster and Prefect", href: "/interview/orchestration-airflow-dagster-prefect" },
+      { label: "Incremental embedding pipelines", href: "/interview/incremental-embedding-pipeline" },
+      { label: "Point-in-time features", href: "/interview/point-in-time-features" },
     ],
     references: [
       { label: "Designing Data-Intensive Applications (Kleppmann)", href: "https://dataintensive.net/" },
@@ -223,6 +227,10 @@ export const tracks: Track[] = [
       { label: "Indirect prompt injection", href: "/interview/indirect-prompt-injection" },
       { label: "Least-privilege agent auth", href: "/interview/least-privilege-agent-auth" },
       { label: "Production-safe agent design", href: "/interview/production-safe-agent-design" },
+      { label: "Threat modelling with the OWASP Top 10", href: "/interview/owasp-llm-top-10" },
+      { label: "MCP supply chain risk", href: "/interview/mcp-supply-chain" },
+      { label: "Sandboxing agent code", href: "/interview/sandboxing-agent-code" },
+      { label: "Red teaming agents", href: "/interview/red-teaming-agents" },
     ],
     references: [
       { label: "OWASP GenAI Security Project", href: "https://genai.owasp.org/" },

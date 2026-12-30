@@ -4,8 +4,9 @@ import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
 import { profile } from "@/lib/profile";
 import { notFound } from "next/navigation";
-import { getPost, getPosts, getRelated } from "@/lib/posts";
+import { getPost, getPosts } from "@/lib/posts";
 import { formatDate, SITE_URL } from "@/lib/format";
+import { getRelated } from "@/lib/related";
 import ShareLinks from "@/components/ShareLinks";
 import TableOfContents from "@/components/TableOfContents";
 import ReadingProgress from "@/components/ReadingProgress";
@@ -68,7 +69,7 @@ export default async function PostPage({ params }: Props) {
       <TableOfContents toc={post.toc} />
       <div className="prose" dangerouslySetInnerHTML={{ __html: post.html }} />
       <Comments />
-      <RelatedReading items={getRelated("post", post.slug)} />
+      <RelatedReading items={getRelated(`/blog/${post.slug}`)} />
       <hr />
       <ShareLinks title={post.title} url={`${SITE_URL}/blog/${post.slug}`} />
       <Link href="/blog" className="button button-secondary">
