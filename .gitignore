@@ -6,3 +6,4 @@ backend/.aws-sam/
 .env
 .env.*
 !.env.example
+shorts/out/
