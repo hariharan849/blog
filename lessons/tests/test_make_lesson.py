@@ -441,3 +441,59 @@ def test_pasted_text_is_used_instead_of_fetching(monkeypatch, tmp_path):
 def test_text_needs_exactly_one_url():
     with pytest.raises(SystemExit):
         ml.main(["--text", "hello", "--url", "https://a.example/x", "--url", "https://b.example/y"])
+
+
+def writer_failing_on(title, error):
+    def write(item, text):
+        if item.title == title:
+            raise error
+        return fake_writer(item, text)
+
+    return write
+
+
+def queue_of(monkeypatch, *titles):
+    items = [video(f"vid{i:08d}", t) for i, t in enumerate(titles)]
+    monkeypatch.setattr(ml.connectors, "discover", lambda source: items)
+    return [{"type": "youtube", "url": "playlist", "backfill": True}], items
+
+
+def test_one_bad_lesson_does_not_lose_the_others(tmp_path, monkeypatch):
+    sources, items = queue_of(monkeypatch, "one", "two", "three")
+    state, problems = ml.load_state(tmp_path / "s.json"), []
+    kwargs = dict(limit=3, date=dt.date(2026, 1, 1), posts_dir=tmp_path, extractor=lambda i: "words", problems=problems)
+    written = ml.run(sources, state, writer=writer_failing_on("two", ml.LessonError("declined")), **kwargs)
+    assert len(written) == 2 and len(problems) == 1
+    assert state["items"][items[1].key]["status"] == "failed"
+    for _ in range(ml.MAX_ATTEMPTS - 1):
+        ml.run(sources, state, writer=writer_failing_on("two", ml.LessonError("declined")), **kwargs)
+    assert state["items"][items[1].key]["status"] == "skipped"
+
+
+def test_api_outage_stops_the_run_without_blaming_the_item(tmp_path, monkeypatch):
+    sources, items = queue_of(monkeypatch, "one", "two", "three")
+    state, problems = ml.load_state(tmp_path / "s.json"), []
+    written = ml.run(
+        sources,
+        state,
+        limit=3,
+        date=dt.date(2026, 1, 1),
+        posts_dir=tmp_path,
+        extractor=lambda i: "words",
+        writer=writer_failing_on("two", ConnectionError("down")),
+        problems=problems,
+    )
+    assert len(written) == 1 and len(problems) == 1
+    assert items[1].key not in state["items"]
+
+
+def test_failed_run_still_saves_state_and_backup_run_is_skipped(tmp_path, monkeypatch, capsys):
+    sources, _ = queue_of(monkeypatch, "one", "two")
+    monkeypatch.setattr(ml, "load_sources", lambda path: (sources, {}))
+    monkeypatch.setattr(ml.connectors, "extract", lambda item: "words")
+    monkeypatch.setattr(ml.run, "__kwdefaults__", {**ml.run.__kwdefaults__, "writer": writer_failing_on("two", ml.LessonError("x"))})
+    argv = ["--posts-dir", str(tmp_path), "--state", str(tmp_path / "s.json"), "--date", "2026-01-01"]
+    assert ml.main(argv) == 1
+    assert ml.load_state(tmp_path / "s.json")["last_daily"] == "2026-01-01"
+    assert ml.main([*argv, "--once-a-day"]) == 0
+    assert "already written" in capsys.readouterr().out

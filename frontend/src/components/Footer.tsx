@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { profile } from "@/lib/profile";
+import { getProgressUpdates } from "@/lib/posts";
 import { projectCategories } from "@/lib/projects";
 
 export default function Footer() {
@@ -41,9 +42,11 @@ export default function Footer() {
             <li>
               <Link href="/roadmap">Roadmap</Link>
             </li>
-            <li>
-              <Link href="/progress">Weekly progress</Link>
-            </li>
+            {getProgressUpdates().length > 0 && (
+              <li>
+                <Link href="/progress">Weekly progress</Link>
+              </li>
+            )}
             <li>
               <Link href="/about">About</Link>
             </li>

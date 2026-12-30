@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { getLessons, getPosts, getTags } from "@/lib/posts";
+import { getLessons, getPosts, getProgressUpdates, getTags } from "@/lib/posts";
 import { SITE_URL } from "@/lib/format";
 import { projectSlug, projects } from "@/lib/projects";
 import { getCategories, getQuestions } from "@/lib/interview";
@@ -26,7 +26,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/daily/lessons", lessons[0]?.date, 0.7),
     page("/roadmap", undefined, 0.6),
     page("/roadmap/ai-architect", undefined, 0.6),
-    page("/progress", undefined, 0.6),
+    ...(getProgressUpdates().length ? [page("/progress", undefined, 0.6)] : []),
     page("/interview", undefined, 0.7),
     page("/system-design", undefined, 0.7),
     page("/agentic-sdlc", undefined, 0.7),

@@ -36,7 +36,7 @@ export default function SourceCredit({ lesson, placement }: Props) {
     <aside className="source-credit source-credit-bottom" aria-labelledby="source-credit-heading">
       <h2 id="source-credit-heading">Credits</h2>
       <p>
-        {lesson.sourceType === "repo" ? "These architecture notes are my reading of the" : "This lesson is my summary of the"}{" "}
+        {lesson.sourceType === "repo" ? "These architecture notes were drafted with Claude from the" : "This lesson was drafted with Claude from the"}{" "}
         {kind} {link}
         {sourceAuthor && (
           <>
@@ -45,7 +45,7 @@ export default function SourceCredit({ lesson, placement }: Props) {
           </>
         )}
         . The ideas, examples and design belong to the original {!sourceAuthor ? "source" : / and |, /.test(sourceAuthor) ? "authors" : "author"}; any mistakes in
-        my write-up are mine.
+        this write-up are mine.
       </p>
       <a href={sourceUrl} target="_blank" rel="noopener" className="button button-secondary">
         Read the original on {host} ↗

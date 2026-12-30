@@ -6,19 +6,28 @@ import { formatDate } from "@/lib/format";
 import LessonCard from "@/components/LessonCard";
 import SubscribeForm from "@/components/SubscribeForm";
 import Pagination from "@/components/Pagination";
-import { paginate } from "@/lib/paginate";
+import { paginate, withPage } from "@/lib/paginate";
+import { canonical } from "@/lib/seo";
 
 /** Cards on the Latest view; the compact A–Z and by-author indexes fit more per page. */
 const PER_PAGE = { latest: 10, title: 30, author: 30 } as const;
 
-export const metadata: Metadata = {
-  title: "Daily lessons",
-  description:
-    "One engineering lesson a day, written from a talk or article worth knowing. Browse by topic (AI, ML and data science, system design), title or author.",
-};
-
 type View = "latest" | "title" | "author";
 type Props = { searchParams: Promise<{ view?: string; author?: string; topic?: string; page?: string }> };
+
+export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
+  const params = await searchParams;
+  const topic = parseTopic(params.topic);
+  const page = Number(params.page) || 1;
+  return {
+    title: `${topic ? `${topicLabel(topic)} lessons` : "Daily lessons"}${page > 1 ? ` · Page ${page}` : ""}`,
+    description:
+      "Short engineering lessons, each written from a talk, article or repository worth knowing. Browse by topic (AI, ML and data science, system design), title or author.",
+    alternates: canonical(withPage(`/daily/lessons${topic ? `?topic=${topic}` : ""}`, page)),
+    // Sorted and per-author views repeat the same lessons, so keep them out of search results.
+    ...(params.view || params.author ? { robots: { index: false, follow: true } } : {}),
+  };
+}
 
 const VIEWS: { id: View; label: string }[] = [
   { id: "latest", label: "Latest" },
@@ -98,8 +107,8 @@ export default async function LessonsPage({ searchParams }: Props) {
           {author ? `Lessons from ${author.author}` : topic ? `${topicLabel(topic)} lessons` : "Daily lessons"}
         </h1>
         <p className="lead">
-          One engineering lesson a day, written from a talk or article on my reading list, so it takes a few minutes to
-          read instead of an hour to watch.
+          Short engineering lessons, each written from a talk, article or repository on my reading list, so it takes a few
+          minutes to read instead of an hour to watch.
         </p>
       </section>
 

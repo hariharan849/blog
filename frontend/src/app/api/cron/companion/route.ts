@@ -21,5 +21,9 @@ export async function GET(req: Request) {
   if (!settings[kind]) return Response.json({ ok: true, skipped: `${kind} alerts are off` });
   const res = await runAlert(kind);
   if ("skipped" in res) return Response.json({ ok: true, skipped: res.skipped });
-  return Response.json({ ok: !res.record.error, channels: res.record.channels, error: res.record.error });
+  // A failed alert must not look like a success in Vercel's cron log.
+  return Response.json(
+    { ok: !res.record.error, channels: res.record.channels, error: res.record.error },
+    { status: res.record.error ? 500 : 200 },
+  );
 }

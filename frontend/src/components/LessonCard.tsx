@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { PostMeta } from "@/lib/posts";
-import { formatDate } from "@/lib/format";
+import { formatDate, todayInIndia } from "@/lib/format";
 import { topicLabel } from "@/lib/topics";
 import Cover from "./Cover";
 
@@ -16,7 +16,7 @@ export default function LessonCard({ lesson, featured = false }: { lesson: PostM
       )}
       <div className="card-body row-card-body">
         <p className="meta">
-          {featured && <span className="badge">Today&apos;s lesson</span>}
+          {featured && <span className="badge">{lesson.date === todayInIndia() ? "Today’s lesson" : "Latest lesson"}</span>}
           {lesson.topic && (
             <Link href={`/daily/lessons?topic=${lesson.topic}`} className="badge badge-muted">
               {topicLabel(lesson.topic)}

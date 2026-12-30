@@ -1,15 +1,24 @@
 import type { Metadata } from "next";
+import { canonical } from "@/lib/seo";
 import Link from "next/link";
 import { getPosts, getTags } from "@/lib/posts";
 import PostCard from "@/components/PostCard";
 import Pagination from "@/components/Pagination";
-import { paginate } from "@/lib/paginate";
+import { paginate, withPage } from "@/lib/paginate";
 
 const PER_PAGE = 10;
 
-export const metadata: Metadata = { title: "Blog" };
 
 type Props = { searchParams: Promise<{ page?: string }> };
+
+export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
+  const page = Number((await searchParams).page) || 1;
+  return {
+    title: `Blog${page > 1 ? ` · Page ${page}` : ""}`,
+    description: "Posts on what I build and how this site works.",
+    alternates: canonical(withPage("/blog", page)),
+  };
+}
 
 export default async function BlogPage({ searchParams }: Props) {
   const { items: posts, pager } = paginate(getPosts(), (await searchParams).page, PER_PAGE);

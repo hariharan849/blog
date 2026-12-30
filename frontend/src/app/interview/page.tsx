@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { canonical } from "@/lib/seo";
 import { getQuestions, rounds, type RoundId } from "@/lib/interview";
 import QuestionList from "@/components/QuestionList";
 import CategoryChips from "@/components/CategoryChips";
@@ -7,6 +8,7 @@ export const metadata: Metadata = {
   title: "Interview Prep",
   description:
     "AI engineering interview questions with written answers: LLM internals and RAG, AI system design at scale, agents, evals and AI security, plus system design fundamentals, ML system design, and ML breadth and coding.",
+  alternates: canonical("/interview"),
 };
 
 export default function InterviewPage() {

@@ -23,7 +23,8 @@ Classic **RLHF with PPO** still works but needs a reward model, a critic and a r
 | SFT | Prompt → response demos | None | Low | Teaching format and tasks |
 | RLHF (PPO) | Human preference labels | Reward model, critic, reference | High | Classic pipeline, maximum control |
 | DPO | Preference pairs | Reference model | Medium | Default offline alignment |
-| SimPO / ORPO / KTO | Pairs, demos, or thumbs up/down | None | Low to medium | Reference-free or cheaper variants |
+| SimPO / ORPO | Preference pairs | None | Low to medium | Reference-free, so less memory than DPO |
+| KTO | Single answers marked good or bad | Reference model | Medium | You have thumbs up/down, not pairs |
 | GRPO | Prompts plus a reward function | No critic | Medium | RL on reasoning tasks |
 | RLVR | Tasks with checkable answers | A verifier (tests, answer check) | Medium | Code, maths, structured output |
 

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { canonical } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getAnswer, getQuestions, rounds } from "@/lib/interview";
@@ -21,6 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `${answer.title} · Interview Prep`,
     description: answer.summary,
+    alternates: canonical(`/interview/${answer.slug}`),
     openGraph: { type: "article", title: answer.title, description: answer.summary },
   };
 }

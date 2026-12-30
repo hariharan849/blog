@@ -220,6 +220,7 @@ export const tracks: Track[] = [
       "The red-team report is on the blog",
     ],
     practice: [
+      { label: "Indirect prompt injection", href: "/interview/indirect-prompt-injection" },
       { label: "Least-privilege agent auth", href: "/interview/least-privilege-agent-auth" },
       { label: "Production-safe agent design", href: "/interview/production-safe-agent-design" },
     ],

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { canonical } from "@/lib/seo";
 import Link from "next/link";
 import { getLessons } from "@/lib/posts";
 import { getQuestions, rounds, type RoundId } from "@/lib/interview";
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
   title: "System Design",
   description:
     "System design in one place: Daily Dose lessons on real architectures, plus interview answers on system design fundamentals, AI systems at scale and ML system design.",
+  alternates: canonical("/system-design"),
 };
 
 /** Interview rounds that are about system design (see lib/interview.ts). */

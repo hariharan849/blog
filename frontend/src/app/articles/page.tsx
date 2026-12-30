@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { canonical } from "@/lib/seo";
 import { getArticles, MEDIUM_PROFILE_URL, type Article } from "@/lib/medium";
 import { formatDate } from "@/lib/format";
 import "./articles.css";
@@ -6,6 +7,7 @@ import "./articles.css";
 export const metadata: Metadata = {
   title: "Articles",
   description: "Articles I've written on Medium about RAG, agents and AI engineering.",
+  alternates: canonical("/articles"),
 };
 
 export const revalidate = 3600;

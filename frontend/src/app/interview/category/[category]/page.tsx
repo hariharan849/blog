@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { canonical } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getCategories, getQuestions } from "@/lib/interview";
@@ -17,7 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const slug = (await params).category;
   const cat = getCategories().find((c) => c.slug === slug);
   if (!cat) return {};
-  return { title: `${cat.name} · Interview Prep`, description: `Interview questions and answers on ${cat.name}.` };
+  return { title: `${cat.name} · Interview Prep`, description: `Interview questions and answers on ${cat.name}.`, alternates: canonical(`/interview/category/${slug}`) };
 }
 
 export default async function CategoryPage({ params }: Props) {

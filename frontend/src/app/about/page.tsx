@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { canonical } from "@/lib/seo";
 import Link from "next/link";
 import { profile } from "@/lib/profile";
 
-export const metadata: Metadata = { title: "About" };
+export const metadata: Metadata = { title: "About", alternates: canonical("/about") };
 
 export default function AboutPage() {
   const initials = profile.name

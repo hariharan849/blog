@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { canonical } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getProject, projectSlug, projects } from "@/lib/projects";
@@ -21,6 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: project.name,
     description: project.summary,
+    alternates: canonical(`/projects/${projectSlug(project)}`),
     openGraph: { type: "article", title: project.name, description: project.summary },
   };
 }
@@ -67,11 +69,11 @@ export default async function ProjectPage({ params }: Props) {
           </>
         ) : (
           <p className="muted">
-            The README on{" "}
+            There isn&apos;t a write-up for this project yet. The code is on{" "}
             <a href={project.repo} target="_blank" rel="noopener noreferrer">
               GitHub
-            </a>{" "}
-            has the full setup and design notes for this project.
+            </a>
+            .
           </p>
         )}
       </article>

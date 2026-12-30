@@ -18,21 +18,32 @@ summary: The four classic ways a cache fails under load, how to recognise each, 
 ## Stampede
 
 ```python
-def get_with_lock(key, load, ttl=300):
-    value = redis.get(key)
-    if value is not None:
-        return value
-    if redis.set(f"lock:{key}", "1", nx=True, ex=10):  # one rebuilder wins
-        try:
-            value = load()
-            redis.set(key, value, ex=ttl + random.randint(0, 30))  # jitter
-        finally:
-            redis.delete(f"lock:{key}")
-        return value
-    time.sleep(0.05)                     # others wait briefly, then retry the cache
-    return redis.get(key) or load()
+# Delete the lock only if we still own it.
+RELEASE = "if redis.call('get', KEYS[1]) == ARGV[1] then return redis.call('del', KEYS[1]) end return 0"
+
+def get_with_lock(key, load, ttl=300, lock_ttl=10, max_wait=2.0):
+    lock, token = f"lock:{key}", uuid.uuid4().hex
+    deadline = time.monotonic() + max_wait
+    while True:
+        value = redis.get(key)
+        if value is not None:
+            return value
+        if redis.set(lock, token, nx=True, ex=lock_ttl):      # one rebuilder wins
+            try:
+                value = redis.get(key)                        # rebuilt just before we got the lock?
+                if value is None:
+                    value = load()
+                    redis.set(key, value, ex=ttl + random.randint(0, 30))  # jitter
+                return value
+            finally:
+                redis.eval(RELEASE, 1, lock, token)
+        if time.monotonic() > deadline:
+            raise TimeoutError(f"{key} is still being rebuilt")  # or return a stale copy
+        time.sleep(random.uniform(0.02, 0.06))                # others wait for the new value
 ```
 
+- Waiting readers must **not** fall back to `load()` after a short sleep. If the rebuild takes longer than the sleep, they all hit the database and the stampede is back.
+- Set `lock_ttl` longer than the slowest load, or a second rebuilder starts while the first is still working. The owner token stops a slow rebuilder from deleting someone else's lock.
 - **Single-flight** inside each app instance collapses concurrent misses into one load.
 - **Probabilistic early expiration** (XFetch): each reader, as expiry nears, has a growing chance of refreshing early, so one request refreshes before everyone misses.
 - **Stale-while-revalidate**: return the old value and refresh in the background.

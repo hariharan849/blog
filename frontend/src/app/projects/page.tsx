@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { canonical } from "@/lib/seo";
 import Link from "next/link";
 import { projectCategories, projects, projectSlug } from "@/lib/projects";
 import { getProjectWriteup } from "@/lib/posts";
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
   title: "Projects",
   description:
     "Things I've built, from multi-agent systems and production RAG to MLOps pipelines and desktop tools. Everything is on GitHub.",
+  alternates: canonical("/projects"),
 };
 
 /** Short tab labels for the architecture switcher in the hero. */

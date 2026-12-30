@@ -70,7 +70,8 @@ Environment variables (Production):
 | `NEXTAUTH_SECRET` | now, for /admin | `openssl rand -base64 32` |
 | `NEXTAUTH_URL` | now, for /admin | same as `NEXT_PUBLIC_SITE_URL` |
 | `ADMIN_GITHUB_LOGINS` | now, for /admin | `hariharan849` |
-| `LESSONS_GITHUB_TOKEN` | for the /admin reading list | fine-grained GitHub token for this repo with **Actions: Read and write** |
+| `LESSONS_GITHUB_TOKEN` | for the 6 AM lesson run and the /admin reading list | fine-grained GitHub token for this repo with **Actions: Read and write** |
+| `CRON_SECRET` | for the 6 AM lesson run and the other cron jobs | `openssl rand -hex 32` |
 | `DISCORD_PUBLIC_KEY` | for the Discord /add command | Discord app → General Information → Public Key |
 | `DISCORD_ALLOWED_USER_IDS` | for the Discord /add command | your Discord user id (the command tells you it the first time) |
 | `KV_REST_API_URL`, `KV_REST_API_TOKEN` | for trackers and the /admin inbox | set by Vercel's Upstash for Redis integration |
@@ -78,8 +79,8 @@ Environment variables (Production):
 | `FEED_ADMIN_TOKEN` | after the backend deploy | SSM `/dailydose/admin-token` |
 | `REVALIDATE_SECRET` | after the backend deploy | SSM `/dailydose/revalidate-secret` |
 
-Without the backend the site still works: lessons and posts are Markdown, and the subscribe form says
-"Email subscriptions open soon." Preview deployments need their own OAuth callback URL if you want to sign in on them.
+Without the backend the site still works: lessons and posts are Markdown, and the subscribe card
+offers the RSS feed instead of the email form. Preview deployments need their own OAuth callback URL if you want to sign in on them.
 
 ## Discord /add command
 

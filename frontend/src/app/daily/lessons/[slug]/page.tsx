@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
+import { canonical } from "@/lib/seo";
 import Link from "next/link";
+import JsonLd from "@/components/JsonLd";
+import { profile } from "@/lib/profile";
 import { notFound } from "next/navigation";
 import { getLesson, getLessons, getRelated } from "@/lib/posts";
 import { formatDate, SITE_URL } from "@/lib/format";
@@ -25,6 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: lesson.title,
     description: lesson.summary,
+    alternates: canonical(`/daily/lessons/${lesson.slug}`),
     openGraph: { type: "article", title: lesson.title, description: lesson.summary, publishedTime: lesson.date },
   };
 }
@@ -35,6 +39,17 @@ export default async function LessonPage({ params }: Props) {
 
   return (
     <article className="narrow">
+      <JsonLd
+        data={{
+          "@type": "BlogPosting",
+          headline: lesson.title,
+          description: lesson.summary,
+          datePublished: lesson.date,
+          url: `${SITE_URL}/daily/lessons/${lesson.slug}`,
+          author: { "@type": "Person", name: profile.name, url: SITE_URL },
+          ...(lesson.sourceUrl ? { isBasedOn: lesson.sourceUrl } : {}),
+        }}
+      />
       <ReadingProgress minutes={lesson.readingMinutes} />
       <header className="hero">
         <p className="eyebrow">

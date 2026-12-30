@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { canonical } from "@/lib/seo";
 import { fullInstall, groundRules, phases, pluginById, plugins } from "@/lib/agenticSdlc";
 import CopyButton from "./CopyButton";
 import "./agentic-sdlc.css";
@@ -7,6 +8,7 @@ export const metadata: Metadata = {
   title: "Agentic SDLC",
   description:
     "The Claude Code plugins and skill packs I recommend for each phase of building software with agents: plan, build, polish, review, ship and learn.",
+  alternates: canonical("/agentic-sdlc"),
 };
 
 export default function AgenticSdlcPage() {

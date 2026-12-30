@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { profile } from "@/lib/profile";
+import { feedConfigured } from "@/lib/feed";
 import NavLinks from "./NavLinks";
 import HeaderSearch from "./HeaderSearch";
 
@@ -29,9 +30,9 @@ export default function Header() {
           </svg>
         </Link>
         <Link href="/daily#subscribe" className="button button-small header-cta">
-          Subscribe
+          {feedConfigured ? "Subscribe" : "Follow"}
         </Link>
-        <NavLinks />
+        <NavLinks followLabel={feedConfigured ? "Subscribe by email" : "Follow by RSS"} />
       </div>
     </header>
   );
